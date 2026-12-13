@@ -1,6 +1,6 @@
 {
-  "version": "0.26",
-  "notes": "New in 0.26: open layouts as tabs at the top, a + button for new layouts, and rename from the side panel.",
+  "version": "0.27",
+  "notes": "New in 0.27: tabs move to the top row, and closing an unsaved tab offers Save and Close or Lose It.",
   "history": [
     {
       "version": "0.04",
@@ -170,6 +170,15 @@
         "Each tab keeps its own Undo history. Loading a saved layout opens it in a tab, and Save saves the open tab under its name.",
         "Closing a tab with unsaved changes asks first.",
         "The top right shows only the version now."
+      ]
+    },
+    {
+      "version": "0.27",
+      "changes": [
+        "Layout tabs now sit in the top row. Custom, + Desk, + Door, + Outlet, Edit Walls, Undo, Redo and Snap moved below the grey line.",
+        "Closing a tab that's in Saved Layouts closes it right away.",
+        "Closing a tab that isn't saved opens a box where you can rename it and Save and Close, Lose It, or cancel.",
+        "Loading a layout from Saved Layouts opens it as the selected tab."
       ]
     }
   ]
