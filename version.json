@@ -1,6 +1,6 @@
 {
-  "version": "0.14",
-  "notes": "New in 0.14: desk names and sizes stay inside the desk and turn with it.",
+  "version": "0.15",
+  "notes": "New in 0.15: link desks into L-shapes, turn chair space on or off per desk, and add custom objects.",
   "history": [
     {
       "version": "0.04",
@@ -81,6 +81,15 @@
       "changes": [
         "Desk names and sizes now stay inside the desk, shrinking to fit smaller desks. Very small desks show only the size.",
         "The text turns with the desk when you rotate it, and flips so it never reads upside down."
+      ]
+    },
+    {
+      "version": "0.15",
+      "changes": [
+        "Link desks: select a desk that touches another and choose Link with\u2026 to join them into one shape, like an L-shaped desk. Linked desks move and rotate together, and Unlink this desk separates them.",
+        "Each desk has a Chair space switch, so you can turn the chair area off for one desk, like the side of an L-shaped desk.",
+        "New Custom button next to + Desk. Choose New to make an object with your own name, size and shape (box or round, default 1' \u00d7 1'). Your objects are listed under New for placing again, and \u00d7 removes one from the list.",
+        "Objects show up in the layout check, and new ones are placed in an open spot."
       ]
     }
   ]
