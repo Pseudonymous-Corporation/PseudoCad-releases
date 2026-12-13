@@ -1,6 +1,6 @@
 {
-  "version": "0.08",
-  "notes": "New in 0.08: the update window lists every change between your version and the newest one.",
+  "version": "0.09",
+  "notes": "New in 0.09: Update now installs updates automatically.",
   "history": [
     {
       "version": "0.04",
@@ -38,6 +38,14 @@
       "version": "0.08",
       "changes": [
         "The update window lists every change between your version and the newest one, not just the latest update."
+      ]
+    },
+    {
+      "version": "0.09",
+      "changes": [
+        "Update now: the update window downloads, extracts and installs the update for you. Click Open if Edge asks to open the PseudoCad updater.",
+        "The manual download link is still there as a backup.",
+        "Safety fix: only the installed PseudoCad app can start the uninstaller without Windows asking again."
       ]
     }
   ]
