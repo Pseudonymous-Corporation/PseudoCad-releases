@@ -1,6 +1,6 @@
 {
-  "version": "0.31",
-  "notes": "New in 0.31: rotate the whole plan 90\u00b0 left or right with the new buttons beside Edit Walls.",
+  "version": "0.32",
+  "notes": "New in 0.32: a Save button next to Rename, and a Saved menu to delete a saved layout.",
   "history": [
     {
       "version": "0.04",
@@ -204,6 +204,14 @@
       "version": "0.31",
       "changes": [
         "New Rotate Plan buttons (\u21ba 90\u00b0 and \u21bb 90\u00b0) beside Edit Walls turn the whole room 90\u00b0 at a time. Desks, objects, doors and outlets turn with it, and Undo puts it back."
+      ]
+    },
+    {
+      "version": "0.32",
+      "changes": [
+        "New Save button next to Rename. It shows Save when the layout isn't in Saved Layouts or has changes since it was loaded or last saved, and Saved when there's nothing to save.",
+        "Saved opens a menu with Delete Layout. After you confirm, the layout is removed from Saved Layouts and its tab closes.",
+        "If a new layout has the same name as one you already saved, Save asks for another name instead of replacing it."
       ]
     }
   ]
