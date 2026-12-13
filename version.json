@@ -1,4 +1,4 @@
 {
-  "version": "0.06",
-  "notes": "New in 0.06: the installer now closes any open PseudoCad window, opens the new version when it finishes, removes leftover installer files, and offers to delete the downloaded zip and extracted folder. The app also clears out the old pre-profiles copy of your layouts once they have been moved into Profile 1."
+  "version": "0.07",
+  "notes": "New in 0.07: Uninstall PseudoCad at the bottom of Settings (menu at the top left). It asks for confirmation, then erases all saved layouts, profiles and settings and removes the app and its shortcuts. PseudoCad also now appears in Windows Settings under Installed apps."
 }
