@@ -1,6 +1,6 @@
 {
-  "version": "0.21",
-  "notes": "New in 0.21: a legend under the plan, with a switch to hide or show each symbol.",
+  "version": "0.22",
+  "notes": "New in 0.22: the legend now covers only Utilities.",
   "history": [
     {
       "version": "0.04",
@@ -130,6 +130,14 @@
       "changes": [
         "New legend under the plan showing what each symbol means: desks, chair space, custom objects, doors, power outlets, network jacks, power + network, open walls and wall lengths.",
         "Each one has a switch to hide or show it on the plan. Your choices are saved per profile, and hidden things still count in the layout check."
+      ]
+    },
+    {
+      "version": "0.22",
+      "changes": [
+        "The legend now shows only Utilities: power outlets, network jacks and power + network, each with its own show/hide switch.",
+        "A Utilities switch hides or shows all three at once.",
+        "Desks, chair space, custom objects, doors, open walls and wall lengths are always shown again."
       ]
     }
   ]
