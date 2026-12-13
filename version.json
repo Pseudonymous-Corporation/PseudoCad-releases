@@ -1,6 +1,6 @@
 {
-  "version": "0.12",
-  "notes": "New in 0.12: wall measurements stay next to their own wall.",
+  "version": "0.13",
+  "notes": "New in 0.13: crowded wall measurements go in a box with an arrow to their wall.",
   "history": [
     {
       "version": "0.04",
@@ -67,6 +67,13 @@
       "changes": [
         "Fixed: wall length labels now sit next to their own wall. In tight spots, like a narrow notch, a label moves to the other side of its wall instead of drifting toward a neighboring wall.",
         "Wall length labels also stay clear of each other and of desk labels."
+      ]
+    },
+    {
+      "version": "0.13",
+      "changes": [
+        "When there's no room for a wall's length right beside it, the length goes in a box nearby with a dotted red arrow pointing to that wall.",
+        "Boxes pick the closest open spot whose arrow doesn't cross or brush past another wall or another arrow."
       ]
     }
   ]
