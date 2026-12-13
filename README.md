@@ -9,7 +9,7 @@ An office layout planner for Windows. Shape an odd-shaped room, place desks, doo
 ## Install or update
 
 1. Extract the zip.
-2. Double-click `Install PseudoCad.bat`.
+2. Double-click `Install PseudoCad.bat` (no need for "Run as administrator").
    If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**.
 3. Open PseudoCad from the desktop or the Start menu.
 
