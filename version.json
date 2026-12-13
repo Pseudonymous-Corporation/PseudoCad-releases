@@ -1,6 +1,6 @@
 {
-  "version": "0.17",
-  "notes": "New in 0.17: very short walls now show their length too.",
+  "version": "0.18",
+  "notes": "New in 0.18: the update button always checks for the newest version.",
   "history": [
     {
       "version": "0.04",
@@ -104,6 +104,13 @@
       "version": "0.17",
       "changes": [
         "Fixed: walls shorter than 6\" now show their length. It always appears in a box with a dotted red arrow pointing to the wall, so it's clear which small wall it belongs to."
+      ]
+    },
+    {
+      "version": "0.18",
+      "changes": [
+        "Fixed: clicking the update button now always checks GitHub first, so it can't offer an older update it saw earlier.",
+        "PseudoCad also checks for updates every 30 minutes while it's open, and when you come back to it after 10 minutes or more, not only when it starts."
       ]
     }
   ]
