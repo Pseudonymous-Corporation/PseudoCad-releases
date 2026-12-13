@@ -1,6 +1,6 @@
 {
-  "version": "0.19",
-  "notes": "New in 0.19: power outlets are yellow and network jacks are light blue.",
+  "version": "0.20",
+  "notes": "New in 0.20: power-and-network outlets show as a blue outlet symbol.",
   "history": [
     {
       "version": "0.04",
@@ -117,6 +117,12 @@
       "version": "0.19",
       "changes": [
         "Power outlets are now yellow and network jacks light blue, so they're easier to tell apart. Power-and-network outlets show both."
+      ]
+    },
+    {
+      "version": "0.20",
+      "changes": [
+        "Power-and-network outlets now show as one light blue outlet symbol, instead of a yellow outlet next to a blue square."
       ]
     }
   ]
