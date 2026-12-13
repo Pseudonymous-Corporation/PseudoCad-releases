@@ -1,6 +1,6 @@
 {
-  "version": "0.20",
-  "notes": "New in 0.20: power-and-network outlets show as a blue outlet symbol.",
+  "version": "0.21",
+  "notes": "New in 0.21: a legend under the plan, with a switch to hide or show each symbol.",
   "history": [
     {
       "version": "0.04",
@@ -123,6 +123,13 @@
       "version": "0.20",
       "changes": [
         "Power-and-network outlets now show as one light blue outlet symbol, instead of a yellow outlet next to a blue square."
+      ]
+    },
+    {
+      "version": "0.21",
+      "changes": [
+        "New legend under the plan showing what each symbol means: desks, chair space, custom objects, doors, power outlets, network jacks, power + network, open walls and wall lengths.",
+        "Each one has a switch to hide or show it on the plan. Your choices are saved per profile, and hidden things still count in the layout check."
       ]
     }
   ]
