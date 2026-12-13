@@ -4,7 +4,7 @@ An office layout planner for Windows. Shape an odd-shaped room, place desks, doo
 
 ## Download
 
-**[Download PseudoCad (latest)](https://github.com/SilentP187/PseudoCad-releases/raw/main/PseudoCad.zip)**
+**[Download PseudoCad (latest)](https://github.com/Pseudonymous-Corporation/PseudoCad-releases/raw/main/PseudoCad.zip)**
 
 ## Install or update
 

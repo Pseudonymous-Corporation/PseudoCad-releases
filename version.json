@@ -1,6 +1,6 @@
 {
-  "version": "0.29",
-  "notes": "New in 0.29: closing a saved layout with changes asks whether to save them.",
+  "version": "0.30",
+  "notes": "New in 0.30: PseudoCad now gets updates from the renamed GitHub account, Pseudonymous-Corporation.",
   "history": [
     {
       "version": "0.04",
@@ -191,6 +191,13 @@
       "version": "0.29",
       "changes": [
         "Fixed: closing a saved layout you've changed since it was saved now asks first. Choose Save Changes and Close, Close Without Saving, or Cancel. Saved layouts with no changes still close right away."
+      ]
+    },
+    {
+      "version": "0.30",
+      "changes": [
+        "Updates and downloads now come from the renamed GitHub account, Pseudonymous-Corporation.",
+        "Windows Settings > Installed apps now lists Pseudonymous-Corporation as the publisher."
       ]
     }
   ]
