@@ -1,6 +1,6 @@
 {
-  "version": "0.25",
-  "notes": "New in 0.25: room area shows in square meters when metric is on.",
+  "version": "0.26",
+  "notes": "New in 0.26: open layouts as tabs at the top, a + button for new layouts, and rename from the side panel.",
   "history": [
     {
       "version": "0.04",
@@ -158,6 +158,18 @@
       "version": "0.25",
       "changes": [
         "Fixed: with metric measurements on, the room's floor area now shows in square meters (m\u00b2), not square feet."
+      ]
+    },
+    {
+      "version": "0.26",
+      "changes": [
+        "Open layouts now appear as tabs to the right of Snap. The open one is black with white letters, and the others are white. Click a tab to switch, and \u00d7 to close one.",
+        "The white + opens a new default layout named Default, then Default 1, Default 2 and so on.",
+        "Tabs that don't fit go into a More dropdown at the end.",
+        "The side panel heading shows the open layout's name, with a Rename button. Renaming a saved layout renames its saved copy too.",
+        "Each tab keeps its own Undo history. Loading a saved layout opens it in a tab, and Save saves the open tab under its name.",
+        "Closing a tab with unsaved changes asks first.",
+        "The top right shows only the version now."
       ]
     }
   ]
