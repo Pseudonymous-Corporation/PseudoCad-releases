@@ -1,4 +1,44 @@
 {
-  "version": "0.07",
-  "notes": "New in 0.07: Uninstall PseudoCad at the bottom of Settings (menu at the top left). It asks for confirmation, then erases all saved layouts, profiles and settings and removes the app and its shortcuts. PseudoCad also now appears in Windows Settings under Installed apps."
+  "version": "0.08",
+  "notes": "New in 0.08: the update window lists every change between your version and the newest one.",
+  "history": [
+    {
+      "version": "0.04",
+      "changes": [
+        "Remove any wall and leave that side of the room open: tap a wall, then Remove wall, leave open.",
+        "Desks can extend through an open side, and Put wall back restores the wall.",
+        "Version numbers now count up in small pre-release steps until version 1."
+      ]
+    },
+    {
+      "version": "0.05",
+      "changes": [
+        "Profiles: the button at the top left opens a menu to switch profiles, add new ones and edit a profile's name and picture.",
+        "Each profile has its own private saved layouts. Mark a layout Public to let other profiles on the same computer open it.",
+        "Settings: full screen, window size, show or hide the grid, and feet-and-inches or inches-only measurements.",
+        "The top right shows the name of the layout you loaded."
+      ]
+    },
+    {
+      "version": "0.06",
+      "changes": [
+        "The installer closes any open PseudoCad window and opens the new version when it finishes.",
+        "It removes leftover installer files and offers to delete the downloaded zip and extracted folder.",
+        "The old pre-profiles copy of your layouts is cleared once it has been moved into Profile 1."
+      ]
+    },
+    {
+      "version": "0.07",
+      "changes": [
+        "Uninstall PseudoCad at the bottom of Settings, with a confirmation that warns it erases all saved layouts.",
+        "PseudoCad now appears in Windows Settings under Installed apps, where it can also be uninstalled."
+      ]
+    },
+    {
+      "version": "0.08",
+      "changes": [
+        "The update window lists every change between your version and the newest one, not just the latest update."
+      ]
+    }
+  ]
 }
