@@ -1,6 +1,6 @@
 {
-  "version": "0.15",
-  "notes": "New in 0.15: link desks into L-shapes, turn chair space on or off per desk, and add custom objects.",
+  "version": "0.16",
+  "notes": "New in 0.16: resizing a linked desk keeps the linked desks attached.",
   "history": [
     {
       "version": "0.04",
@@ -90,6 +90,14 @@
         "Each desk has a Chair space switch, so you can turn the chair area off for one desk, like the side of an L-shaped desk.",
         "New Custom button next to + Desk. Choose New to make an object with your own name, size and shape (box or round, default 1' \u00d7 1'). Your objects are listed under New for placing again, and \u00d7 removes one from the list.",
         "Objects show up in the layout check, and new ones are placed in an open spot."
+      ]
+    },
+    {
+      "version": "0.16",
+      "changes": [
+        "Fixed: changing the size of a linked desk no longer opens a gap. Linked desks move with the edge they're attached to, whether the desk gets smaller or bigger.",
+        "The resized desk keeps the edge opposite its linked desks in place, or the edge against a wall, so it doesn't pull away from walls.",
+        "Desks linked through another desk move along too."
       ]
     }
   ]
