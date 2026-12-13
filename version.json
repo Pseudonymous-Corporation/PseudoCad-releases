@@ -1,6 +1,6 @@
 {
-  "version": "0.16",
-  "notes": "New in 0.16: resizing a linked desk keeps the linked desks attached.",
+  "version": "0.17",
+  "notes": "New in 0.17: very short walls now show their length too.",
   "history": [
     {
       "version": "0.04",
@@ -98,6 +98,12 @@
         "Fixed: changing the size of a linked desk no longer opens a gap. Linked desks move with the edge they're attached to, whether the desk gets smaller or bigger.",
         "The resized desk keeps the edge opposite its linked desks in place, or the edge against a wall, so it doesn't pull away from walls.",
         "Desks linked through another desk move along too."
+      ]
+    },
+    {
+      "version": "0.17",
+      "changes": [
+        "Fixed: walls shorter than 6\" now show their length. It always appears in a box with a dotted red arrow pointing to the wall, so it's clear which small wall it belongs to."
       ]
     }
   ]
