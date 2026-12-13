@@ -1,6 +1,6 @@
 {
-  "version": "0.10",
-  "notes": "New in 0.10: Window size in Settings now works.",
+  "version": "0.11",
+  "notes": "New in 0.11: dragging a corner moves only that corner.",
   "history": [
     {
       "version": "0.04",
@@ -53,6 +53,13 @@
       "changes": [
         "Fixed: Window size in Settings now resizes PseudoCad (or fills the screen) and centers it. Click Open if Edge asks to open the PseudoCad window helper.",
         "PseudoCad keeps the new size the next time it opens."
+      ]
+    },
+    {
+      "version": "0.11",
+      "changes": [
+        "Fixed: dragging a corner dot now moves only that corner. Before, pressing slightly off a dot on a short wall could grab and slide the whole wall.",
+        "Corner dots have a larger grab area, so they are easier to pick up."
       ]
     }
   ]
