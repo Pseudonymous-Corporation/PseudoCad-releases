@@ -1,4 +1,4 @@
 {
-  "version": "0.05",
-  "notes": "New in 0.05: profiles. Use the button at the top left to switch or add profiles, set a name and picture, and open Settings (full screen, window size, grid, measurement style). Each profile has its own private layouts, and any layout can be made Public for other profiles on the same computer. The top right now shows the name of the layout you loaded."
+  "version": "0.06",
+  "notes": "New in 0.06: the installer now closes any open PseudoCad window, opens the new version when it finishes, removes leftover installer files, and offers to delete the downloaded zip and extracted folder. The app also clears out the old pre-profiles copy of your layouts once they have been moved into Profile 1."
 }
