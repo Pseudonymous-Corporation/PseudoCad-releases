@@ -1,6 +1,6 @@
 {
-  "version": "0.30",
-  "notes": "New in 0.30: PseudoCad now gets updates from the renamed GitHub account, Pseudonymous-Corporation.",
+  "version": "0.31",
+  "notes": "New in 0.31: rotate the whole plan 90\u00b0 left or right with the new buttons beside Edit Walls.",
   "history": [
     {
       "version": "0.04",
@@ -198,6 +198,12 @@
       "changes": [
         "Updates and downloads now come from the renamed GitHub account, Pseudonymous-Corporation.",
         "Windows Settings > Installed apps now lists Pseudonymous-Corporation as the publisher."
+      ]
+    },
+    {
+      "version": "0.31",
+      "changes": [
+        "New Rotate Plan buttons (\u21ba 90\u00b0 and \u21bb 90\u00b0) beside Edit Walls turn the whole room 90\u00b0 at a time. Desks, objects, doors and outlets turn with it, and Undo puts it back."
       ]
     }
   ]
