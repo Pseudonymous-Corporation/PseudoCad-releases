@@ -1,6 +1,6 @@
 {
-  "version": "0.35",
-  "notes": "New in 0.35: PseudoCad works on iPhone. Open it in Safari and add it to your Home Screen.",
+  "version": "0.36",
+  "notes": "New in 0.36: an install tip on iPhone, and a QR code that opens PseudoCad for iPhone.",
   "history": [
     {
       "version": "0.04",
@@ -234,6 +234,13 @@
         "PseudoCad now works on iPhone and other phones: open https://pseudonymous-corporation.github.io/PseudoCad-releases/app/ in Safari, tap Share, then Add to Home Screen. It works offline after the first visit.",
         "On phones the plan fills the screen, the tools sit in a bar along the bottom, and Details slides up when you tap a desk, door, outlet or wall.",
         "The Windows app looks and works the same as before."
+      ]
+    },
+    {
+      "version": "0.36",
+      "changes": [
+        "On iPhone, PseudoCad shows a tip explaining how to add it to the Home Screen, until it's added. Tap \u00d7 to hide it.",
+        "New QR code on the download page: scan it with an iPhone camera to open PseudoCad for iPhone."
       ]
     }
   ]

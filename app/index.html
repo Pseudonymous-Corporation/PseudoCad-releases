@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PseudoCad</title>
-<meta name="pseudocad-version" content="0.35">
+<meta name="pseudocad-version" content="0.36">
 <meta name="pseudocad-token" content="">
 <meta name="pseudocad-scheme" content="2">
 <link rel="manifest" href="manifest.webmanifest">
@@ -70,7 +70,7 @@ header p{margin:0;font-size:13px;font-family:var(--mono);color:var(--mut)}
 .bar .upd.new{background:var(--or);border-color:var(--or);color:#fff}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none}
 </style>
-<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.35</p></div>
+<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.36</p></div>
 <div id="menu" class="menu" role="menu" hidden></div>
 <div id="cmenu" class="menu" role="menu" hidden></div>
 <div id="tmenu" class="menu" role="menu" hidden></div>
@@ -201,6 +201,14 @@ body.ph .shh button{min-height:40px}
 body.ph .card,body.ph .legend{padding:12px}
 body.ph #cmenu{position:fixed;left:8px!important;top:auto!important;bottom:calc(var(--tbh,64px) + 6px);max-height:60dvh;overflow:auto}
 body.ph .box{max-height:85dvh}
+/* install tip, shown only in the web copy when PseudoCad isn't on the home screen yet */
+.itip{position:fixed;left:8px;right:8px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:7;max-width:480px;margin:auto;display:flex;align-items:center;gap:12px;background:#000;color:#fff;border:1px solid #fff;border-left:5px solid var(--or);border-radius:14px;padding:10px 6px 10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.7)}
+.itip[hidden],body.sheet .itip{display:none}
+.itip img{border-radius:10px;flex:none}
+.itip div{flex:1;font-size:14px;line-height:1.35}.itip b{display:block;font-family:var(--hd);font-size:15px}
+.itip svg{width:16px;height:16px;vertical-align:-3px;margin:0 2px}
+.itip #itipgo{background:var(--or);border-color:var(--or);color:#fff;font-weight:600;flex:none}
+body.ph .itip{bottom:calc(var(--tbh,64px) + 8px)}
 @media (max-height:500px){body.ph header{display:flex;align-items:center;gap:10px;padding:6px 10px}body.ph header .in{flex:none;margin:0}body.ph header h1{display:none}body.ph header .bar{flex:1;margin:0}body.ph .stage{min-height:150px}}
 </style>
 <aside id="side" aria-label="Details">
@@ -227,6 +235,7 @@ textarea{width:100%;height:180px;border-radius:10px;border:1px solid var(--line)
 .chg{margin:6px 0 0;padding-left:20px;font-size:15px}.chg li{margin:3px 0}
 </style>
 <div id="dlg" class="dlg" hidden><div class="box" id="box" role="dialog" aria-modal="true"></div></div>
+<div id="itip" class="itip" role="note" hidden><img id="itipi" alt="" width="44" height="44"><div><b>Install PseudoCad</b><span id="itipt"></span></div><button id="itipgo" data-a="itipgo" hidden>Install</button><button class="cx" data-a="itipx" aria-label="Hide this tip">×</button></div>
 
 <script>
 if(location.hash==='#pseudocad-erase'){window.__pcErase=true;try{for(const k of Object.keys(localStorage))if(/^(pseudocad|officeplan)/.test(k))localStorage.removeItem(k)}catch(e){}
@@ -755,6 +764,8 @@ function act(a,b){const o=selObj();
   case'tsave':{const t=curTab();if(!unsaved(t))return;const l=savedOf(t);if(l){l.data=JSON.parse(JSON.stringify(S));t.dirty=false;persist();all();toast(`Saved changes to "${l.name}"`);return}
    if(store.layouts.some(x=>x.owner===P.id&&x.name.toLowerCase()===t.name.toLowerCase())){openDlg(`<h2>Save Layout</h2><p class="note">One of your saved layouts is already named ${esc(t.name)}. Pick another name.</p><label style="margin-top:10px">Name<input id="tsn" maxlength="40" value="${esc(t.name)}"></label><div class="row"><button data-a="tsavego" class="p2">Save</button><button data-a="close">Cancel</button></div>`);return}
    saveNew(t,t.name);return}
+  case'itipx':$('#itip').hidden=true;try{localStorage.setItem('pseudocad.tipoff',String(Date.now()))}catch(e){}return;
+  case'itipgo':if(instEv){instEv.prompt();instEv.userChoice.then(c=>{if(c.outcome==='accepted')$('#itip').hidden=true}).catch(()=>{});instEv=null}return;
   case'sheet':sheet(!document.body.classList.contains('sheet'));return;
   case'tsmenu':smenuOpen($('#smenu').hidden);return;
   case'tdel':{smenuOpen(false);const t=curTab(),l=savedOf(t);if(!l)return;openDlg(`<h2>Delete ${esc(l.name)}?</h2><p class="note">Delete Layout removes ${esc(l.name)} from your Saved Layouts and closes its tab. This can't be undone. Close Tab only closes the tab and keeps the saved copy.</p>
@@ -831,6 +842,21 @@ function phLayout(){const on=PHQ.matches,lg=$('.legend'),as=$('#side');document.
  if(!on){sheet(false);document.body.style.removeProperty('--sth');document.body.style.removeProperty('--tbh')}phSize()}
 PHQ.addEventListener('change',()=>{phLayout();fit();draw()});addEventListener('resize',phSize);addEventListener('orientationchange',()=>setTimeout(()=>{phSize();fit();draw()},250));
 phLayout();
+/* install tip: only in the web copy (it links a manifest), only when not already opened from the home screen */
+const WEBAPP=!DESK&&!!document.querySelector('link[rel=manifest]'),
+ INSTALLED=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,
+ IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let instEv=null;
+const tipOff=()=>{try{return Date.now()-(+localStorage.getItem('pseudocad.tipoff')||0)<14*864e5}catch(e){return false}};
+function showTip(){if(!WEBAPP||INSTALLED||tipOff())return;
+ const share='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+ if(IOS)$('#itipt').innerHTML=`Tap <b style="display:inline;font:inherit;font-weight:700">•••</b> by the address bar, then Share ${share}, then <b style="display:inline;font:inherit;font-weight:700">Add to Home Screen</b>. On older iPhones, Share is at the bottom of Safari.`;
+ else if(instEv){$('#itipt').textContent='Add it to your home screen. It opens full screen and works offline.';$('#itipgo').hidden=false}
+ else return;
+ $('#itipi').src='icon-180.png';$('#itip').hidden=false}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;showTip()});
+addEventListener('appinstalled',()=>{$('#itip').hidden=true;instEv=null});
+setTimeout(showTip,1200);
 /* offline cache for the iPhone/web copy (only that copy links a manifest) */
 if(!DESK&&'serviceWorker' in navigator&&document.querySelector('link[rel=manifest]'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 const ro=new ResizeObserver(()=>{if(!fitted&&svg.clientWidth){fit();fitted=true}draw()});ro.observe(svg);

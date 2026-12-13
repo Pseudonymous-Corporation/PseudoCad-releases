@@ -10,7 +10,14 @@ Or get the [zip version](https://github.com/Pseudonymous-Corporation/PseudoCad-r
 
 ## iPhone
 
-Open **[PseudoCad for iPhone](https://pseudonymous-corporation.github.io/PseudoCad-releases/app/)** in Safari, tap **Share**, then **Add to Home Screen**. It opens full screen from its icon, works offline after the first visit, and updates itself when you're online. Layouts saved on the phone stay on the phone.
+<img src="PseudoCad-iPhone-QR.png" alt="QR code for PseudoCad for iPhone" width="200">
+
+Scan the code with your iPhone camera, or open **[PseudoCad for iPhone](https://pseudonymous-corporation.github.io/PseudoCad-releases/app/)** in Safari. Then:
+
+1. Tap **•••** next to the address bar, then **Share** (on older iPhones, Share is at the bottom of Safari).
+2. Scroll down and tap **Add to Home Screen**, then **Add**.
+
+It opens full screen from its icon, works offline after the first visit, and updates itself when you're online. Layouts saved on the phone stay on the phone. Printable QR code: [PNG](PseudoCad-iPhone-QR.png), [SVG](PseudoCad-iPhone-QR.svg).
 
 ## Install or update (Windows)
 
