@@ -1,4 +1,4 @@
 {
-  "version": "0.4",
-  "notes": "Pre-release 0.4. Remove any wall and leave that side of the room open (tap a wall, then Remove wall, leave open). Desks can extend through the opening, and Put wall back restores it."
+  "version": "0.04",
+  "notes": "Pre-release 0.04. Remove any wall and leave that side of the room open (tap a wall, then Remove wall, leave open). Desks can extend through the opening, and Put wall back restores it."
 }
