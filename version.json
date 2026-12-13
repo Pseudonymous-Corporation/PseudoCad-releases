@@ -1,6 +1,6 @@
 {
-  "version": "0.09",
-  "notes": "New in 0.09: Update now installs updates automatically.",
+  "version": "0.10",
+  "notes": "New in 0.10: Window size in Settings now works.",
   "history": [
     {
       "version": "0.04",
@@ -46,6 +46,13 @@
         "Update now: the update window downloads, extracts and installs the update for you. Click Open if Edge asks to open the PseudoCad updater.",
         "The manual download link is still there as a backup.",
         "Safety fix: only the installed PseudoCad app can start the uninstaller without Windows asking again."
+      ]
+    },
+    {
+      "version": "0.10",
+      "changes": [
+        "Fixed: Window size in Settings now resizes PseudoCad (or fills the screen) and centers it. Click Open if Edge asks to open the PseudoCad window helper.",
+        "PseudoCad keeps the new size the next time it opens."
       ]
     }
   ]
