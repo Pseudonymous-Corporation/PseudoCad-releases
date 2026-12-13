@@ -1,6 +1,6 @@
 {
-  "version": "0.22",
-  "notes": "New in 0.22: the legend now covers only Utilities.",
+  "version": "0.23",
+  "notes": "New in 0.23: the update button reads GitHub directly, so it sees a new release right away.",
   "history": [
     {
       "version": "0.04",
@@ -138,6 +138,13 @@
         "The legend now shows only Utilities: power outlets, network jacks and power + network, each with its own show/hide switch.",
         "A Utilities switch hides or shows all three at once.",
         "Desks, chair space, custom objects, doors, open walls and wall lengths are always shown again."
+      ]
+    },
+    {
+      "version": "0.23",
+      "changes": [
+        "Clicking the update button now reads the version straight from GitHub's main site, so it sees an update the moment it's published. Before, it could see an older version for up to 5 minutes.",
+        "If GitHub's main site can't be reached, it falls back to the regular check."
       ]
     }
   ]
