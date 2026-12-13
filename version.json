@@ -1,6 +1,6 @@
 {
-  "version": "0.24",
-  "notes": "New in 0.24: metric measurements, and Title Case labels throughout the app.",
+  "version": "0.25",
+  "notes": "New in 0.25: room area shows in square meters when metric is on.",
   "history": [
     {
       "version": "0.04",
@@ -152,6 +152,12 @@
       "changes": [
         "Metric option in Settings, under Measurements: lengths show in centimeters and meters, like 76 cm or 1.52 m. Type sizes as cm, m or mm, and a plain number means centimeters. Snap steps, size presets and the grid switch to metric too.",
         "Buttons, headings, labels and menu items now use Title Case throughout the app."
+      ]
+    },
+    {
+      "version": "0.25",
+      "changes": [
+        "Fixed: with metric measurements on, the room's floor area now shows in square meters (m\u00b2), not square feet."
       ]
     }
   ]
