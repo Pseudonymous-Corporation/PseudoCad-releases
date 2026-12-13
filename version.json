@@ -1,6 +1,6 @@
 {
-  "version": "0.18",
-  "notes": "New in 0.18: the update button always checks for the newest version.",
+  "version": "0.19",
+  "notes": "New in 0.19: power outlets are yellow and network jacks are light blue.",
   "history": [
     {
       "version": "0.04",
@@ -111,6 +111,12 @@
       "changes": [
         "Fixed: clicking the update button now always checks GitHub first, so it can't offer an older update it saw earlier.",
         "PseudoCad also checks for updates every 30 minutes while it's open, and when you come back to it after 10 minutes or more, not only when it starts."
+      ]
+    },
+    {
+      "version": "0.19",
+      "changes": [
+        "Power outlets are now yellow and network jacks light blue, so they're easier to tell apart. Power-and-network outlets show both."
       ]
     }
   ]
