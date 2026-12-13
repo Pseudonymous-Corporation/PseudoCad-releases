@@ -1,6 +1,6 @@
 {
-  "version": "0.33",
-  "notes": "New in 0.33: Close Tab in the delete box, and untouched default tabs close without asking.",
+  "version": "0.34",
+  "notes": "New in 0.34: install PseudoCad with one file, PseudoCad-Setup.exe. No zip to extract.",
   "history": [
     {
       "version": "0.04",
@@ -219,6 +219,13 @@
       "changes": [
         "The Delete Layout box now has a Close Tab button that closes the tab and keeps the layout in Saved Layouts.",
         "Closing a tab that isn't saved and is still the untouched default layout no longer asks first. Renamed or changed layouts still ask."
+      ]
+    },
+    {
+      "version": "0.34",
+      "changes": [
+        "New one-file installer: download PseudoCad-Setup.exe and double-click it. No zip to extract.",
+        "After installing, it offers to delete the downloaded setup file."
       ]
     }
   ]
