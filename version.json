@@ -1,6 +1,6 @@
 {
-  "version": "0.34",
-  "notes": "New in 0.34: install PseudoCad with one file, PseudoCad-Setup.exe. No zip to extract.",
+  "version": "0.35",
+  "notes": "New in 0.35: PseudoCad works on iPhone. Open it in Safari and add it to your Home Screen.",
   "history": [
     {
       "version": "0.04",
@@ -226,6 +226,14 @@
       "changes": [
         "New one-file installer: download PseudoCad-Setup.exe and double-click it. No zip to extract.",
         "After installing, it offers to delete the downloaded setup file."
+      ]
+    },
+    {
+      "version": "0.35",
+      "changes": [
+        "PseudoCad now works on iPhone and other phones: open https://pseudonymous-corporation.github.io/PseudoCad-releases/app/ in Safari, tap Share, then Add to Home Screen. It works offline after the first visit.",
+        "On phones the plan fills the screen, the tools sit in a bar along the bottom, and Details slides up when you tap a desk, door, outlet or wall.",
+        "The Windows app looks and works the same as before."
       ]
     }
   ]

@@ -8,7 +8,11 @@ An office layout planner for Windows. Shape an odd-shaped room, place desks, doo
 
 Or get the [zip version](https://github.com/Pseudonymous-Corporation/PseudoCad-releases/raw/main/PseudoCad.zip).
 
-## Install or update
+## iPhone
+
+Open **[PseudoCad for iPhone](https://pseudonymous-corporation.github.io/PseudoCad-releases/app/)** in Safari, tap **Share**, then **Add to Home Screen**. It opens full screen from its icon, works offline after the first visit, and updates itself when you're online. Layouts saved on the phone stay on the phone.
+
+## Install or update (Windows)
 
 1. Click **Download PseudoCad Setup** above, then open `PseudoCad-Setup.exe` (no need for "Run as administrator").
    If your browser asks whether to keep the file, choose **Keep**. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**.
