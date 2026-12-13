@@ -1,6 +1,6 @@
 {
-  "version": "0.27",
-  "notes": "New in 0.27: tabs move to the top row, and closing an unsaved tab offers Save and Close or Lose It.",
+  "version": "0.28",
+  "notes": "New in 0.28: name fields select the whole name, so typing replaces it.",
   "history": [
     {
       "version": "0.04",
@@ -179,6 +179,12 @@
         "Closing a tab that's in Saved Layouts closes it right away.",
         "Closing a tab that isn't saved opens a box where you can rename it and Save and Close, Lose It, or cancel.",
         "Loading a layout from Saved Layouts opens it as the selected tab."
+      ]
+    },
+    {
+      "version": "0.28",
+      "changes": [
+        "Renaming anything now selects the whole current name, so typing replaces it. This covers layouts, profiles, desks, custom objects, new objects, the save-before-closing box and the Saved Layouts name field."
       ]
     }
   ]
