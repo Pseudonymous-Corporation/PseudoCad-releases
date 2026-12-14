@@ -1,6 +1,6 @@
 {
-  "version": "0.36",
-  "notes": "New in 0.36: an install tip on iPhone, and a QR code that opens PseudoCad for iPhone.",
+  "version": "0.37",
+  "notes": "New in 0.37: the legend is now a dropdown under the Fit button.",
   "history": [
     {
       "version": "0.04",
@@ -241,6 +241,12 @@
       "changes": [
         "On iPhone, PseudoCad shows a tip explaining how to add it to the Home Screen, until it's added. Tap \u00d7 to hide it.",
         "New QR code on the download page: scan it with an iPhone camera to open PseudoCad for iPhone."
+      ]
+    },
+    {
+      "version": "0.37",
+      "changes": [
+        "The legend moved from under the plan to a Legend dropdown under the Fit button. Tap it to show or hide power outlets, network jacks and power + network."
       ]
     }
   ]

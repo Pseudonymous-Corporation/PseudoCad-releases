@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PseudoCad</title>
-<meta name="pseudocad-version" content="0.36">
+<meta name="pseudocad-version" content="0.37">
 <meta name="pseudocad-token" content="">
 <meta name="pseudocad-scheme" content="2">
 <link rel="manifest" href="manifest.webmanifest">
@@ -70,7 +70,7 @@ header p{margin:0;font-size:13px;font-family:var(--mono);color:var(--mut)}
 .bar .upd.new{background:var(--or);border-color:var(--or);color:#fff}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none}
 </style>
-<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.36</p></div>
+<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.37</p></div>
 <div id="menu" class="menu" role="menu" hidden></div>
 <div id="cmenu" class="menu" role="menu" hidden></div>
 <div id="tmenu" class="menu" role="menu" hidden></div>
@@ -131,15 +131,19 @@ main{max-width:1400px;margin:auto;padding-top:4px!important;display:grid;grid-te
 .rot{fill:var(--pt);stroke:#000;stroke-width:2;cursor:grab}.rotl{stroke:var(--pt);stroke-width:1.5;pointer-events:none}
 .hint{position:absolute;left:8px;right:64px;bottom:8px;font-size:13px;color:var(--mut);pointer-events:none}
 .hint span{background:var(--card);padding:2px 8px;border-radius:6px}
-.zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
-.zoom button{width:44px;padding:0;font-size:20px;font-weight:600}
+.zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.zoom>.lgb{width:auto;padding:0 10px;font-size:14px;font-weight:600}.zoom .lgb[aria-expanded=true]{border-color:#fff}
+.legm{position:absolute;top:100%;right:0;margin-top:6px;width:min(300px,calc(100vw - 40px));overflow:auto;z-index:3;box-shadow:0 12px 32px rgba(0,0,0,.6);border-color:#333}
+.legm[hidden]{display:none}.legm.side{top:0;right:calc(100% + 6px);margin-top:0}.legm .legs{grid-template-columns:1fr}.legm .note{font-size:12px}
+.zoom>button{width:44px;padding:0;font-size:20px;font-weight:600}
 .toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:var(--or);color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;max-width:90%}
 </style>
 <main>
 <div class="left"><div class="stage"><svg id="plan" role="application" aria-label="Floor plan"></svg>
-<div class="zoom"><button data-a="zin" aria-label="Zoom in">+</button><button data-a="zout" aria-label="Zoom out">−</button><button data-a="fit" aria-label="Fit room" style="font-size:14px">Fit</button></div>
+<div class="zoom"><button data-a="zin" aria-label="Zoom in">+</button><button data-a="zout" aria-label="Zoom out">−</button><button data-a="fit" aria-label="Fit room" style="font-size:14px">Fit</button><button id="lgb" class="lgb" data-a="legm" aria-haspopup="true" aria-expanded="false" aria-controls="legm">Legend ▾</button>
+<section id="legm" class="legend legm" aria-label="Legend" hidden><div id="leg"></div><p class="note">Tap a utility to hide or show it on the plan, or use the Utilities switch for all three. Hidden utilities still count in the layout check.</p></section></div>
 <div class="hint"><span id="hint"></span></div><div id="toast" class="toast" hidden></div></div>
-<section class="legend" aria-label="Legend"><h2>Legend</h2><div id="leg"></div><p class="note">Tap a utility to hide or show it on the plan, or use the Utilities switch for all three. Hidden utilities still count in the layout check.</p></section></div>
+</div>
 
 <style>
 aside{display:grid;gap:14px;align-content:start}
@@ -193,12 +197,12 @@ body.ph #det{position:sticky;left:0;z-index:1;background:#fff;color:#000;border-
 body.ph main{display:block;padding:8px 8px 0!important}
 body.ph .stage{height:var(--sth,60vh);min-height:240px;border-radius:12px}
 body.ph .hint{display:none}
-body.ph .zoom button{width:48px;min-height:48px}
+body.ph .zoom>button{width:48px;min-height:48px}
 body.ph aside{position:fixed;left:0;right:0;bottom:var(--tbh,64px);z-index:6;max-height:min(56dvh,calc(100dvh - var(--tbh,64px) - 90px));overflow:auto;overscroll-behavior:contain;background:#000;border-top:1px solid #555;border-radius:16px 16px 0 0;padding:0 8px 12px;gap:10px;box-shadow:0 -12px 30px rgba(0,0,0,.7);transform:translateY(calc(100% + var(--tbh,64px)));visibility:hidden;transition:transform .2s ease,visibility .2s}
 body.ph.sheet aside{transform:none;visibility:visible}
 body.ph .shh{position:sticky;top:0;z-index:1;justify-content:space-between;align-items:center;background:#000;padding:10px 4px 6px;font-family:var(--hd);font-size:18px}
 body.ph .shh button{min-height:40px}
-body.ph .card,body.ph .legend{padding:12px}
+body.ph .card{padding:12px}body.ph .zoom>.lgb{width:auto;padding:0 10px}
 body.ph #cmenu{position:fixed;left:8px!important;top:auto!important;bottom:calc(var(--tbh,64px) + 6px);max-height:60dvh;overflow:auto}
 body.ph .box{max-height:85dvh}
 /* install tip, shown only in the web copy when PseudoCad isn't on the home screen yet */
@@ -766,6 +770,7 @@ function act(a,b){const o=selObj();
    saveNew(t,t.name);return}
   case'itipx':$('#itip').hidden=true;try{localStorage.setItem('pseudocad.tipoff',String(Date.now()))}catch(e){}return;
   case'itipgo':if(instEv){instEv.prompt();instEv.userChoice.then(c=>{if(c.outcome==='accepted')$('#itip').hidden=true}).catch(()=>{});instEv=null}return;
+  case'legm':legOpen($('#legm').hidden);return;
   case'sheet':sheet(!document.body.classList.contains('sheet'));return;
   case'tsmenu':smenuOpen($('#smenu').hidden);return;
   case'tdel':{smenuOpen(false);const t=curTab(),l=savedOf(t);if(!l)return;openDlg(`<h2>Delete ${esc(l.name)}?</h2><p class="note">Delete Layout removes ${esc(l.name)} from your Saved Layouts and closes its tab. This can't be undone. Close Tab only closes the tab and keeps the saved copy.</p>
@@ -826,6 +831,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!$('#menu').hidden){menuOpen(false);$('#pm').focus();return}
  if(e.key==='Escape'&&!$('#cmenu').hidden){cmenuOpen(false);$('#cb').focus();return}
  if(e.key==='Escape'&&!$('#tmenu').hidden){tmenuOpen(false);return}
+ if(e.key==='Escape'&&!$('#legm').hidden){legOpen(false);$('#lgb').focus();return}
  if(e.key==='Escape'&&!$('#smenu').hidden){smenuOpen(false);$('#tsm')&&$('#tsm').focus();return}
  if(e.target.matches('input,select,textarea')||!dlg.hidden)return;
  if(e.key==='Escape'&&sel){sel=null;all();return}
@@ -834,11 +840,14 @@ document.addEventListener('keydown',e=>{
  if((e.key==='Delete'||e.key==='Backspace')&&sel){e.preventDefault();act('del');return}
  const o=selObj();if(o&&(sel.k==='desk'||sel.k==='item')&&e.key.startsWith('Arrow')){e.preventDefault();const s=e.shiftKey?12:(snap||1),dx=e.key==='ArrowLeft'?-s:e.key==='ArrowRight'?s:0,dy=e.key==='ArrowUp'?-s:e.key==='ArrowDown'?s:0;for(const x of(sel.k==='desk'?group(o):[o])){x.x+=dx;x.y+=dy}commit()}
  else if(o&&(sel.k==='desk'||sel.k==='item')&&e.key.toLowerCase()==='r')act('r90')});
-/* phone layout: switched on for small screens; moves the legend into the slide-up Details sheet */
+/* phone layout: switched on for small screens */
+/* legend dropdown under the Fit button; sized to stay inside the plan area */
+function legOpen(o){const m=$('#legm'),b=$('#lgb'),z=$('.zoom');if(o){const st=$('.stage'),below=st.clientHeight-(z.offsetTop+z.offsetHeight)-16,side=below<230;m.classList.toggle('side',side);
+ m.style.maxHeight=(side?st.clientHeight-16:below)+'px';m.style.width=Math.min(300,(side?st.clientWidth-z.offsetWidth-28:st.clientWidth-24))+'px'}m.hidden=!o;b.setAttribute('aria-expanded',String(!!o))}
+document.addEventListener('pointerdown',e=>{if(!$('#legm').hidden&&!e.target.closest('#legm,#lgb'))legOpen(false)});
 function sheet(o){document.body.classList.toggle('sheet',!!o);$('#det').setAttribute('aria-expanded',String(!!o));if(o)$('#side').scrollTop=0}
 function phSize(){const b=document.body;if(!b.classList.contains('ph'))return;const tb=$('.tools').offsetHeight;b.style.setProperty('--tbh',tb+'px');const top=$('.stage').getBoundingClientRect().top+scrollY;b.style.setProperty('--sth',Math.max(innerHeight<=500?150:240,Math.floor(innerHeight-top-tb-8))+'px')}
-function phLayout(){const on=PHQ.matches,lg=$('.legend'),as=$('#side');document.body.classList.toggle('ph',on);
- if(on&&lg.parentNode!==as)as.appendChild(lg);else if(!on&&lg.parentNode===as)$('.left').appendChild(lg);
+function phLayout(){const on=PHQ.matches;document.body.classList.toggle('ph',on);legOpen(false);
  if(!on){sheet(false);document.body.style.removeProperty('--sth');document.body.style.removeProperty('--tbh')}phSize()}
 PHQ.addEventListener('change',()=>{phLayout();fit();draw()});addEventListener('resize',phSize);addEventListener('orientationchange',()=>setTimeout(()=>{phSize();fit();draw()},250));
 phLayout();
