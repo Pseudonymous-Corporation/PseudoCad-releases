@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PseudoCad</title>
-<meta name="pseudocad-version" content="0.40">
+<meta name="pseudocad-version" content="0.41">
 <meta name="pseudocad-token" content="">
 <meta name="pseudocad-scheme" content="2">
 <link rel="manifest" href="manifest.webmanifest">
@@ -70,7 +70,7 @@ header p{margin:0;font-size:13px;font-family:var(--mono);color:var(--mut)}
 .bar .upd.new{background:var(--or);border-color:var(--or);color:#fff}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none}
 </style>
-<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.40</p></div>
+<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.41</p></div>
 <div id="menu" class="menu" role="menu" hidden></div>
 <div id="cmenu" class="menu" role="menu" hidden></div>
 <div id="tmenu" class="menu" role="menu" hidden></div>
@@ -339,7 +339,14 @@ const bx=b=>{const s=Math.round(b.rot/90)%2!==0,hx=(s?b.d:b.w)/2,hy=(s?b.w:b.d)/
 const area=()=>{let s=0;S.walls.forEach((a,i)=>{const b=S.walls[(i+1)%S.walls.length];s+=a[0]*b[1]-b[0]*a[1]});return Math.abs(s)/2};
 const byId=(arr,id)=>arr.find(x=>x.id===id);
 const solids=()=>[...S.desks,...(S.items||[])];
-const shapePoly=(o,sh)=>o.shape==='round'?Array.from({length:20},(_,k)=>{const a=k/20*2*Math.PI;return lw(o,Math.cos(a)*(o.w/2-sh),Math.sin(a)*(o.d/2-sh))}):rp(o,-o.w/2+sh,-o.d/2+sh,o.w/2-sh,o.d/2-sh);
+/* object shapes: key, label, round footprint, default 3D height, has a front (drawn like a desk front in 2D) */
+const SHAPES=[['box','Box',0,30,0],['round','Round',1,30,0],['table','Table',0,29,0],['rtable','Round Table',1,29,0],['chair','Chair',0,36,1],['cabinet','Cabinet',0,30,1],['shelf','Bookshelf',0,72,1],['couch','Couch',0,32,1],['plant','Plant',1,42,0]];
+const SH=k=>SHAPES.find(x=>x[0]===k)||SHAPES[0],ROUND=o=>!!SH(o.shape)[2];
+/* colors for 3D (objects, desks, walls, floors); '' = the default look */
+const COLS={black:['Black','#141414'],dark:['Dark Grey','#2a2a2a'],grey:['Grey','#5a5a5a'],light:['Light Grey','#a8a8a8'],white:['White','#e8e8e8'],wood:['Wood','#6b4528'],oak:['Light Wood','#a87d4f'],beige:['Beige','#c8b79a'],red:['Red','#b3261e'],blue:['Blue','#2f5d8a'],green:['Green','#3e6b3a']};
+const OBJC=['black','dark','grey','light','white','wood','oak','beige','red','blue','green'],WALLC=['white','beige','light','grey','dark','blue','green'],FLOORS={wood:['Wood','#4a3020'],oak:['Light Wood','#8a6a44'],carpet:['Grey Carpet','#3d3d42'],tile:['Light Tile','#cfcfcf'],concrete:['Concrete','#7d7d7d']};
+const colOpts=(keys,cur,def,map=COLS)=>`<option value="">${def}</option>`+keys.map(k=>`<option value="${k}"${cur===k?' selected':''}>${map[k][0]}</option>`).join('');
+const shapePoly=(o,sh)=>ROUND(o)?Array.from({length:20},(_,k)=>{const a=k/20*2*Math.PI;return lw(o,Math.cos(a)*(o.w/2-sh),Math.sin(a)*(o.d/2-sh))}):rp(o,-o.w/2+sh,-o.d/2+sh,o.w/2-sh,o.d/2-sh);
 const group=d=>d&&d.g?S.desks.filter(x=>x.g===d.g):d?[d]:[];
 const hasChair=d=>d.chair!==false&&S.clr>0;
 const touching=(a,b)=>sat(rp(a,-a.w/2-.75,-a.d/2-.75,a.w/2+.75,a.d/2+.75),rp(b,-b.w/2,-b.d/2,b.w/2,b.d/2))&&!sat(shapePoly(a,.25),shapePoly(b,.25));
@@ -400,7 +407,7 @@ const C=check(),pts=PTS(S.walls),fs=12*px,isS=(k,id)=>sel&&sel.k===k&&sel.id===i
  for(const d of DV){if(!hasChair(d)||!V('chair'))continue;const c=Math.min(d.w,30);h+=`<rect transform="translate(${d.x} ${d.y}) rotate(${d.rot})" x="${-c/2}" y="${d.d/2}" width="${c}" height="${S.clr}" class="chair${C.chair.has(d.id)?' bad':''}" data-k="desk" data-id="${d.id}"/>`}
  h+='</g>';
  /* custom objects */
- for(const o of IV){const tr=`translate(${o.x} ${o.y}) rotate(${o.rot})`;h+=`<g transform="${tr}" class="itm${C.bad.has(o.id)?' bad':''}${isS('item',o.id)?' sel':''}" data-k="item" data-id="${o.id}">${o.shape==='round'?`<ellipse rx="${o.w/2}" ry="${o.d/2}" class="ob"/>`:`<rect x="${-o.w/2}" y="${-o.d/2}" width="${o.w}" height="${o.d}" class="ob"/>`}</g>`}
+ for(const o of IV){const tr=`translate(${o.x} ${o.y}) rotate(${o.rot})`;h+=`<g transform="${tr}" class="itm${C.bad.has(o.id)?' bad':''}${isS('item',o.id)?' sel':''}" data-k="item" data-id="${o.id}">${ROUND(o)?`<ellipse rx="${o.w/2}" ry="${o.d/2}" class="ob"/>`:`<rect x="${-o.w/2}" y="${-o.d/2}" width="${o.w}" height="${o.d}" class="ob"/>`}${SH(o.shape)[4]?`<line x1="${-o.w/2}" y1="${o.d/2}" x2="${o.w/2}" y2="${o.d/2}" class="front"/>`:''}</g>`}
  /* desks: outlines, then a fill pass over linked desks so their shared edges disappear and they read as one shape, then fronts and monitors */
  const dg=d=>`transform="translate(${d.x} ${d.y}) rotate(${d.rot})" data-k="desk" data-id="${d.id}"`,dc=d=>`desk${C.bad.has(d.id)?' bad':''}${isS('desk',d.id)?' sel':''}${d.g?' lnk':''}`;
  for(const d of DV)h+=`<g ${dg(d)} class="${dc(d)}"><rect x="${-d.w/2}" y="${-d.d/2}" width="${d.w}" height="${d.d}" class="top"/></g>`;
@@ -506,15 +513,15 @@ function insp(){const o=selObj();let h='';
  if(!sel){let per=0;refresh();WS.forEach(w=>per+=w.L);
   h=`<div class="rh"><h2>${esc(curTab().name)}</h2><button data-a="trename">Rename</button>${unsaved(curTab())?'<button data-a="tsave" class="tsv">Save</button>':'<button id="tsm" data-a="tsmenu" class="tsv done" aria-haspopup="menu" aria-expanded="false">Saved ▾</button>'}</div><div class="stat"><div><b>${MET()?(area()*0.00064516).toFixed(2):(area()/144).toFixed(1)}</b>${MET()?'m²':'Sq Ft'}</div><div><b>${esc(fmt(per))}</b>Around</div><div><b>${S.open.filter(x=>!x).length}</b>Walls</div>${S.open.some(Boolean)?`<div><b>${S.open.filter(Boolean).length}</b>Open</div>`:''}</div>
   <div class="row"><button data-a="meas">Enter Wall Measurements</button><button data-a="walls">${wallMode?'Done with Walls':'Drag Walls by Hand'}</button></div>
-  <div class="f" style="margin-top:12px"><label>Chair Space Behind Each Desk<input data-f="clr" value="${fv(S.clr)}"></label><label>Wall Height (3D)<input data-f="wh" value="${fv(WALLH())}"></label></div>
+  <div class="f" style="margin-top:12px"><label>Chair Space Behind Each Desk<input data-f="clr" value="${fv(S.clr)}"></label><label>Wall Height (3D)<input data-f="wh" value="${fv(WALLH())}"></label><label>Wall Color (3D)<select data-f="wc">${colOpts(WALLC,S.wc||'','Light Grey')}</select></label><label>Floor (3D)<select data-f="fc">${colOpts(Object.keys(FLOORS),S.fc||'','Dark',FLOORS)}</select></label></div>
   <p class="note">Tap a desk, door, outlet or wall to change it. ${EX().hint}</p>`}
- else if(sel.k==='desk'&&o){h=`<h2>Desk</h2><div class="f"><label class="full">Name<input data-f="name" value="${esc(o.name)}"></label><label>Width (Side to Side)<input data-f="w" value="${fv(o.w)}"></label><label>Depth (Front to Back)<input data-f="d" value="${fv(o.d)}"></label><label>Rotation in Degrees<input data-f="rot" inputmode="decimal" value="${Math.round(o.rot*10)/10}"></label><label>Height (3D)<input data-f="oh" value="${fv(DESKH(o))}"></label></div>
+ else if(sel.k==='desk'&&o){h=`<h2>Desk</h2><div class="f"><label class="full">Name<input data-f="name" value="${esc(o.name)}"></label><label>Width (Side to Side)<input data-f="w" value="${fv(o.w)}"></label><label>Depth (Front to Back)<input data-f="d" value="${fv(o.d)}"></label><label>Rotation in Degrees<input data-f="rot" inputmode="decimal" value="${Math.round(o.rot*10)/10}"></label><label>Height (3D)<input data-f="oh" value="${fv(DESKH(o))}"></label><label>Color (3D)<select data-f="oc">${colOpts(OBJC,o.c||'','Default')}</select></label><label>Monitors (3D)<select data-f="mon">${[[0,'None'],[1,'One'],[2,'Two']].map(([v,l])=>`<option value="${v}"${(o.mon==null?1:o.mon)===v?' selected':''}>${l}</option>`).join('')}</select></label></div>
   <div class="chips">${PRE.map(([w,d])=>`<button data-a="pre" data-w="${w}" data-d="${d}">${MET()?`${Math.round(w*2.54)} × ${Math.round(d*2.54)} cm`:`${w}″ × ${d}″`}</button>`).join('')}</div>
   <label class="chk"><input type="checkbox" data-f="chair"${o.chair!==false?' checked':''}>Chair Space Behind This Desk</label>
   <div class="row"><button data-a="r90">Rotate 90°</button><button data-a="dup">Duplicate</button><button data-a="del" class="danger">Delete</button></div>
   ${linkUI(o)}
   <p class="note">The thick edge is the front, where you sit; the dashed box is chair space. Drag the grey dot to rotate. Desks snap flush to walls and other desks.</p>`}
- else if(sel.k==='item'&&o){h=`<h2>Object</h2><div class="f"><label class="full">Name<input data-f="name" value="${esc(o.name)}"></label><label>Width<input data-f="w" value="${fv(o.w)}"></label><label>Depth<input data-f="d" value="${fv(o.d)}"></label><label>Shape<select data-f="shape"><option value="box"${o.shape!=='round'?' selected':''}>Box</option><option value="round"${o.shape==='round'?' selected':''}>Round</option></select></label><label>Rotation in Degrees<input data-f="rot" inputmode="decimal" value="${Math.round(o.rot*10)/10}"></label><label>Height (3D)<input data-f="oh" value="${fv(ITEMH(o))}"></label></div>
+ else if(sel.k==='item'&&o){h=`<h2>Object</h2><div class="f"><label class="full">Name<input data-f="name" value="${esc(o.name)}"></label><label>Width<input data-f="w" value="${fv(o.w)}"></label><label>Depth<input data-f="d" value="${fv(o.d)}"></label><label>Shape<select data-f="shape">${SHAPES.map(([k,l])=>`<option value="${k}"${SH(o.shape)[0]===k?' selected':''}>${l}</option>`).join('')}</select></label><label>Color (3D)<select data-f="oc">${colOpts(OBJC,o.c||'','Default')}</select></label><label>Rotation in Degrees<input data-f="rot" inputmode="decimal" value="${Math.round(o.rot*10)/10}"></label><label>Height (3D)<input data-f="oh" value="${fv(ITEMH(o))}"></label></div>
   <div class="row"><button data-a="r90">Rotate 90°</button><button data-a="dup">Duplicate</button><button data-a="del" class="danger">Delete</button></div>
   <p class="note">Changes here affect only this object. To place another, use Custom at the top.</p>`}
  else if(sel.k==='door'&&o){const w=WS[o.wall],t=w?clampT(o,w,Math.min(o.w/2,w.L/2))-o.w/2:0;
@@ -553,12 +560,12 @@ function menuBtn(){$('#pm').innerHTML=`${av(P)}<span aria-hidden="true">▾</spa
 function menu(){const o=store.profiles.filter(p=>p!==P);
  $('#menu').innerHTML=`<button class="mi big" role="menuitem" data-a="prof">${av(P)}<span>${esc(P.name)}<small>Edit Name and Picture</small></span></button><div class="sep"></div>${o.map(p=>`<button class="mi" role="menuitem" data-a="swp" data-id="${esc(p.id)}">${av(p)}<span>Switch to ${esc(p.name)}</span></button>`).join('')}<button class="mi" role="menuitem" data-a="newp"><span class="av">+</span><span>New Profile</span></button><div class="sep"></div><button class="mi" role="menuitem" data-a="settings"><span class="av">${GEAR}</span><span>Settings</span></button>`}
 /* new objects go to the open spot nearest the middle of the room, not on top of something */
-function placeItem(lib){const c=center(),it={id:uid('i'),name:lib.name,w:lib.w,d:lib.d,shape:lib.shape,x:sn(c[0]),y:sn(c[1]),rot:0};refresh();
+function placeItem(lib){const c=center(),it={id:uid('i'),name:lib.name,w:lib.w,d:lib.d,shape:lib.shape,x:sn(c[0]),y:sn(c[1]),rot:0};if(lib.h>0)it.h=lib.h;if(lib.c)it.c=lib.c;refresh();
  const xs=S.walls.map(p=>p[0]),ys=S.walls.map(p=>p[1]),F=[...solids().map(o=>shapePoly(o,0)),...S.desks.filter(hasChair).map(d=>{const h2=Math.min(d.w,30)/2;return rp(d,-h2,d.d/2,h2,d.d/2+S.clr)})],st=Math.max(3,Math.min(12,Math.round(Math.min(lib.w,lib.d)/2)));let best=null,bd=Infinity;
  for(let x=Math.min(...xs);x<=Math.max(...xs);x+=st)for(let y=Math.min(...ys);y<=Math.max(...ys);y+=st){it.x=x;it.y=y;const Q=shapePoly(it,.25);if(!inside(Q)||F.some(q=>sat(Q,q)))continue;const dd=Math.hypot(x-c[0],y-c[1]);if(dd<bd){bd=dd;best=[x,y]}}
  if(best){it.x=sn(best[0]);it.y=sn(best[1])}else{it.x=sn(c[0]);it.y=sn(c[1]);toast('No open space was found, so it was placed in the middle.')}
  S.items.push(it);sel={k:'item',id:it.id}}
-const shapeIc=sh=>sh==='round'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14"/></svg>';
+const shapeIc=sh=>SH(sh)[2]?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14"/></svg>';
 function cmenu(){$('#cmenu').innerHTML=`<button class="mi" role="menuitem" data-a="cnew"><span class="av">+</span><span>New</span></button><div class="sep"></div>${P.objs.length?P.objs.map(x=>`<div class="crow"><button class="mi" role="menuitem" data-a="cadd" data-id="${esc(x.id)}"><span class="av">${shapeIc(x.shape)}</span><span>${esc(x.name)}<small>${esc(fmt(x.w)+' × '+fmt(x.d))}</small></span></button><button class="cx" data-a="cdel" data-id="${esc(x.id)}" aria-label="Remove ${esc(x.name)} from the list" title="Remove from list">×</button></div>`).join(''):'<p class="note" style="margin:6px 10px 8px">Objects you create show up here.</p>'}`}
 const cmenuOpen=o=>{const m=$('#cmenu'),b=$('#cb');if(o){cmenu();const r1=b.getBoundingClientRect(),h1=$('header').getBoundingClientRect();m.style.left=(r1.left-h1.left)+'px';m.style.top=(r1.bottom-h1.top+6)+'px';if(0)m.style.top=(b.offsetTop+b.offsetHeight+6)+'px'}m.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){const f=m.querySelector('.mi');if(f)f.focus()}};
 document.addEventListener('pointerdown',e=>{if(!$('#cmenu').hidden&&!e.target.closest('#cmenu,#cb'))cmenuOpen(false)});
@@ -733,10 +740,10 @@ function act(a,b){const o=selObj();
   case'unlink':if(o){delete o.g;toast(`${o.name} unlinked`)}break;
   case'cmenu':cmenuOpen($('#cmenu').hidden);return;
   case'cnew':{cmenuOpen(false);let n=1;while(P.objs.some(x=>x.name.toLowerCase()==='object '+n))n++;
-   openDlg(`<h2>New Custom Object</h2><div class="f" style="margin-top:10px"><label class="full">Name<input id="cn" maxlength="40" value="Object ${n}"></label><label>Width<input id="cw" value="${fv(12)}"></label><label>Depth<input id="cd" value="${fv(12)}"></label><label class="full">Shape<select id="cs"><option value="box">Box</option><option value="round">Round</option></select></label></div><p class="note">It's added to your Custom list and placed in the room. Sizes like ${esc(EX().size)}.</p><div class="row"><button data-a="ccreate" class="p2">Create</button><button data-a="close">Cancel</button></div>`);return}
+   openDlg(`<h2>New Custom Object</h2><div class="f" style="margin-top:10px"><label class="full">Name<input id="cn" maxlength="40" value="Object ${n}"></label><label>Width<input id="cw" value="${fv(12)}"></label><label>Depth<input id="cd" value="${fv(12)}"></label><label>Shape<select id="cs">${SHAPES.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label><label>Color (3D)<select id="cc">${colOpts(OBJC,'','Default')}</select></label><label class="full">Height (3D), Optional<input id="ch" placeholder="Leave blank for the usual height"></label></div><p class="note">It's added to your Custom list and placed in the room. Sizes like ${esc(EX().size)}.</p><div class="row"><button data-a="ccreate" class="p2">Create</button><button data-a="close">Cancel</button></div>`);return}
   case'ccreate':{const nm=$('#cn').value.trim().slice(0,40),w=parse($('#cw').value),dd=parse($('#cd').value);if(!nm){toast('Give the object a name.');return}if(!(w>0&&dd>0)){toast(`Try sizes like ${EX().size}.`);return}
    if(P.objs.some(x=>x.name.toLowerCase()===nm.toLowerCase())){toast('You already have an object with that name.');return}
-   const lib={id:uid('c'),name:nm,w,d:dd,shape:$('#cs').value==='round'?'round':'box'};P.objs.push(lib);closeDlg();placeItem(lib);break}
+   const lib={id:uid('c'),name:nm,w,d:dd,shape:SH($('#cs').value)[0]},hh=parse($('#ch').value);if($('#ch').value.trim()&&!(hh>0)){toast(`Try a height like ${MET()?'75 cm':'30'}`);return}if(hh>0)lib.h=hh;if(COLS[$('#cc').value])lib.c=$('#cc').value;P.objs.push(lib);closeDlg();placeItem(lib);break}
   case'cadd':{cmenuOpen(false);const lib=P.objs.find(x=>x.id===b.dataset.id);if(!lib)return;placeItem(lib);break}
   case'cdel':{const lib=P.objs.find(x=>x.id===b.dataset.id);if(!lib)return;P.objs=P.objs.filter(x=>x!==lib);persist();cmenu();toast(`Removed "${lib.name}" from the Custom list. Placed copies stay.`);return}
   case'del':if(!sel)return;if(sel.k==='vert')return act('delv');if(sel.k==='wall')return act('wopen');if(sel.k==='desk')S.desks=S.desks.filter(x=>x.id!==sel.id);else if(sel.k==='item')S.items=S.items.filter(x=>x.id!==sel.id);else if(sel.k==='door')S.doors=S.doors.filter(x=>x.id!==sel.id);else if(sel.k==='outlet')S.outlets=S.outlets.filter(x=>x.id!==sel.id);else return;sel=null;break;
@@ -827,7 +834,11 @@ panel.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f)return;cons
   case'oh':if(o&&n>0&&n<=600)o.h=n;else toast(`Try a height like ${MET()?'75 cm':'30'}`);break;
   case'name':if(o)o.name=v.trim().slice(0,40)||o.name;break;
   case'chair':if(o)o.chair=e.target.checked;break;
-  case'shape':if(o)o.shape=v==='round'?'round':'box';break;
+  case'shape':if(o)o.shape=SH(v)[0];break;
+  case'oc':if(o){if(COLS[v])o.c=v;else delete o.c}break;
+  case'mon':if(o){const m=+v;if(m===1)delete o.mon;else o.mon=m}break;
+  case'wc':if(COLS[v])S.wc=v;else delete S.wc;break;
+  case'fc':if(FLOORS[v])S.fc=v;else delete S.fc;break;
   case'w':case'd':if(o&&n>0){if(sel.k==='desk')resizeDesk(o,f==='w'?n:o.w,f==='d'?n:o.d);else o[f]=n}else toast(`Try a size like ${EX().size}`);break;
   case'rot':{const r=parseFloat(v);if(o&&isFinite(r))o.rot=((r%360)+360)%360;break}
   case'dw':if(o&&n>0)o.w=n;break;
@@ -853,7 +864,7 @@ document.addEventListener('keydown',e=>{
  else if(o&&(sel.k==='desk'||sel.k==='item')&&e.key.toLowerCase()==='r')act('r90')});
 /* ---------- 3D view (viewing only). Built from the 2D plan: walls raised with door openings, desks, chairs, objects and outlets
    as solids at their real sizes. Plan x -> 3D x, plan y -> 3D z, height -> 3D y. Inches throughout. ---------- */
-const DOORH=80,WALLT=4.5,WALLH=()=>S.h>0?S.h:96,DESKH=d=>d.h>0?d.h:29,ITEMH=o=>o.h>0?o.h:30;
+const DOORH=80,WALLT=4.5,WALLH=()=>S.h>0?S.h:96,DESKH=d=>d.h>0?d.h:29,ITEMH=o=>o.h>0?o.h:SH(o.shape)[3];
 let gl3=null,cv3=null,pr3=null,buf3=null,raf3=0,cam3=null,ptr3=new Map(),drag3=null;
 function r3(){if(view3&&!raf3)raf3=requestAnimationFrame(()=>{raf3=0;render3()})}
 function init3(){if(gl3)return true;cv3=document.createElement('canvas');cv3.id='plan3';cv3.setAttribute('aria-label','3D view of the room');cv3.hidden=true;$('.stage').insertBefore(cv3,svg.nextSibling);
@@ -885,6 +896,7 @@ function mat3(){const w=cv3.width,h=cv3.height,a=w/h,f=1/Math.tan(Math.PI/8),n=c
  const z=nz([eye[0]-t[0],eye[1]-t[1],eye[2]-t[2]]),x=nz(cr([0,1,0],z)),y=cr(z,x);
  const V=[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dt(x,eye),-dt(y,eye),-dt(z,eye),1],M=new Array(16);
  for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=P[k*4+r]*V[c*4+k];M[c*4+r]=s}return{M,eye}}
+const lum3=c=>0.2126*c[0]+0.7152*c[1]+0.0722*c[2],edge3=(c,def)=>lum3(c)>0.5?hex3('#2a2a2a'):def;
 const hex3=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
 /* triangulate a simple polygon (ear clipping), points are [x,z] */
 function tri3(poly){const n=poly.length,idx=[...Array(n).keys()],out=[];let ar=0;for(let i=0;i<n;i++){const a=poly[i],b=poly[(i+1)%n];ar+=a[0]*b[1]-b[0]*a[1]}
@@ -907,7 +919,7 @@ function render3(){if(!view3||!gl3||!cam3)return;refresh();
   if(edges&&ec&&n<=8)for(let i=0;i<n;i++)line(bot[i],top[i],ec)};
  const rect=(cx,cz,rot,lx0,lz0,lx1,lz1)=>{const r=rot*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return[[lx0,lz0],[lx1,lz0],[lx1,lz1],[lx0,lz1]].map(([x,z])=>[cx+x*c-z*s,cz+x*s+z*c])};
  const ell=(cx,cz,rot,rx,rz,n=28)=>{const r=rot*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return[...Array(n)].map((_,k)=>{const a=k/n*Math.PI*2,x=rx*Math.cos(a),z=rz*Math.sin(a);return[cx+x*c-z*s,cz+x*s+z*c]})};
- const WH=WALLH(),cW=hex3('#d6d6d6'),cWe=hex3('#5a5a5a'),cF=hex3('#121212'),cG=hex3('#262626'),cD=hex3('#2a2a2a'),cDe=hex3('#f0f0f0'),cR=hex3('#e90902'),cCh=hex3('#3c3c3c'),cChe=hex3('#9a9a9a'),cI=hex3('#202020'),cIe=hex3('#bdbdbd'),cGhost=hex3('#4a4a4a');
+ const WH=WALLH(),cW=hex3(S.wc&&COLS[S.wc]?COLS[S.wc][1]:'#d6d6d6'),cWe=hex3('#5a5a5a'),cF=hex3(S.fc&&FLOORS[S.fc]?FLOORS[S.fc][1]:'#121212'),cG=lum3(cF)>0.45?cF.map(x=>x*0.8):cF.map(x=>Math.min(1,x+0.08)),cD=hex3('#2a2a2a'),cDe=hex3('#f0f0f0'),cR=hex3('#e90902'),cCh=hex3('#3c3c3c'),cChe=hex3('#9a9a9a'),cI=hex3('#202020'),cIe=hex3('#bdbdbd'),cGhost=hex3('#4a4a4a');
  /* floor and grid (grid lines clipped to the room) */
  const fp=S.walls.map(p=>[p[0],p[1]]);for(const[i,j,k]of tri3(fp))tri([fp[i][0],0,fp[i][1]],[fp[j][0],0,fp[j][1]],[fp[k][0],0,fp[k][1]],[0,1,0],cF);
  if(P.set.grid){const G=MET()?19.685:12,b=bounds3(),cut=(axis,v)=>{const hits=[];for(let i=0;i<fp.length;i++){const a=fp[i],c=fp[(i+1)%fp.length],a0=a[axis],c0=c[axis];if((a0<=v)!==(c0<=v)){const t=(v-a0)/(c0-a0);hits.push(a[1-axis]+t*(c[1-axis]-a[1-axis]))}}return hits.sort((p,q)=>p-q)};
@@ -932,17 +944,37 @@ function render3(){if(!view3||!gl3||!cam3)return;refresh();
  for(const o of S.outlets){if(!V(o.kind==='both'?'both':o.kind==='data'?'data':'power'))continue;const q=opos(o);if(!q||S.open[o.wall])continue;const w=q.w,c=add(q.c,mul(w.n,0.3)),a=add(c,mul(w.u,-1.6)),b=add(c,mul(w.u,1.6));
   prism([a,b,add(b,mul(w.n,0.5)),add(a,mul(w.n,0.5))],12,17,hex3(o.kind==='power'?'#f5c518':'#8fd3ff'),isS('outlet',o.id)?cR:hex3('#000000'))}
  /* desks: top, two side panels, monitor; chair in front */
- if(V('desk'))for(const d of S.desks){const h=DESKH(d),ec=isS('desk',d.id)||C.bad.has(d.id)?cR:cDe,hw=d.w/2,hd=d.d/2,th=Math.min(1.5,h/4);
-  prism(rect(d.x,d.y,d.rot,-hw,-hd,hw,hd),h-th,h,cD,ec);
-  for(const sx of[-1,1])prism(rect(d.x,d.y,d.rot,sx>0?hw-1.2:-hw,-hd+1,sx>0?hw:-hw+1.2,hd-1),0,h-th,cD,ec);
-  const mw=Math.min(24,d.w*0.6);if(d.d>=14)prism(rect(d.x,d.y,d.rot,-mw/2,-hd+2,mw/2,-hd+3.2),h,h+Math.min(15,mw*0.6),hex3('#111111'),hex3('#cfcfcf'));
+ if(V('desk'))for(const d of S.desks){const h=DESKH(d),dc=d.c&&COLS[d.c]?hex3(COLS[d.c][1]):cD,ec=isS('desk',d.id)||C.bad.has(d.id)?cR:edge3(dc,cDe),hw=d.w/2,hd=d.d/2,th=Math.min(1.5,h/4);
+  prism(rect(d.x,d.y,d.rot,-hw,-hd,hw,hd),h-th,h,dc,ec);
+  for(const sx of[-1,1])prism(rect(d.x,d.y,d.rot,sx>0?hw-1.2:-hw,-hd+1,sx>0?hw:-hw+1.2,hd-1),0,h-th,dc,ec);
+  const nm=d.mon==null?1:d.mon,mw=Math.min(24,(d.w-4)/Math.max(1,nm)*0.9);if(d.d>=14&&nm>0)for(let k=0;k<nm;k++){const cx=nm===1?0:(k===0?-1:1)*(mw/2+0.8);
+   prism(rect(d.x,d.y,d.rot,cx-mw/2,-hd+2,cx+mw/2,-hd+3.2),h+3,h+3+Math.min(14,mw*0.6),hex3('#111111'),hex3('#cfcfcf'));prism(rect(d.x,d.y,d.rot,cx-1,-hd+2,cx+1,-hd+3.2),h,h+3,hex3('#111111'),null,false);prism(rect(d.x,d.y,d.rot,cx-4,-hd+1.5,cx+4,-hd+5.5),h,h+0.4,hex3('#111111'),null,false)}
   if(hasChair(d)&&V('chair')){const cy=hd+Math.min(S.clr,30)/2,ce=C.chair.has(d.id)?cR:cChe;
    prism(rect(d.x,d.y,d.rot,-9,cy-9,9,cy+9),16.5,19,cCh,ce);prism(rect(d.x,d.y,d.rot,-1.2,cy-1.2,1.2,cy+1.2),0,16.5,cCh,ce,false);
    prism(rect(d.x,d.y,d.rot,-9,cy+7.5,9,cy+9.5),19,35,cCh,ce)}}
  /* custom objects */
+ /* object models; the local front is +d/2 (like desks), backs of chairs/couches are at -d/2 */
+ const model3=(o,h,col,ec0)=>{const R=(x0,z0,x1,z1)=>rect(o.x,o.y,o.rot,x0,z0,x1,z1),E=(rx,rz,n=28)=>ell(o.x,o.y,o.rot,rx,rz,n),hw=o.w/2,hd=o.d/2,sh=SH(o.shape)[0];
+  const c=col||hex3({box:'#202020',round:'#202020',table:'#2a2a2a',rtable:'#2a2a2a',chair:'#3c3c3c',cabinet:'#333333',shelf:'#3a3a3a',couch:'#3c3c3c',plant:'#3a3a3a'}[sh]),ec=ec0===cR?cR:edge3(c,ec0),pr=(fp,y0,y1,cc=c,e=ec)=>prism(fp,y0,Math.max(y0+0.05,y1),cc,e);
+  const vline=e=>{for(let k=0;k<e.length;k+=7)line([e[k][0],0,e[k][1]],[e[k][0],h,e[k][1]],ec)};
+  if(sh==='round'){const e=E(hw,hd);pr(e,0,h);vline(e)}
+  else if(sh==='table'){const t=Math.min(1.5,h/6),l=Math.min(2,hw/4,hd/4);pr(R(-hw,-hd,hw,hd),h-t,h);for(const[sx,sz]of[[-1,-1],[1,-1],[1,1],[-1,1]])pr(R(sx>0?hw-l-1:-hw+1,sz>0?hd-l-1:-hd+1,sx>0?hw-1:-hw+l+1,sz>0?hd-1:-hd+l+1),0,h-t)}
+  else if(sh==='rtable'){const t=Math.min(1.5,h/6);pr(E(hw,hd),h-t,h);pr(E(1.6,1.6,10),0,h-t);pr(E(hw*0.45,hd*0.45,20),0,1)}
+  else if(sh==='chair'){const sy=Math.min(18,h*0.5),bt=Math.min(2.5,hd/3);pr(R(-hw+1,-hd+bt,hw-1,hd-1),sy-2.5,sy);pr(R(-hw+1,-hd,hw-1,-hd+bt),sy,h);pr(R(-1.2,-1.2,1.2,1.2),2,sy-2.5,c,null);
+   for(let k=0;k<5;k++){const a=k/5*Math.PI*2,r=Math.min(hw,hd)*0.9;const fx=Math.cos(a)*r,fz=Math.sin(a)*r,ft=rect(o.x,o.y,o.rot,fx,fz,fx,fz)[0];pr(R(fx-1,fz-1,fx+1,fz+1),0,2,c,null);line([o.x,1.5,o.y],[ft[0],1.5,ft[1]],ec)}}
+  else if(sh==='cabinet'){pr(R(-hw,-hd,hw,hd),0,h);const nD=Math.max(1,Math.min(4,Math.round(h/12))),f=hd+0.15;for(let k=1;k<nD;k++){const y=h*k/nD,a=R(-hw+0.5,f,hw-0.5,f);line([a[0][0],y,a[0][1]],[a[1][0],y,a[1][1]],ec)}
+   for(let k=0;k<nD;k++){const y=h*(k+0.5)/nD;pr(R(-Math.min(3,hw/3),hd,Math.min(3,hw/3),hd+0.8),y-0.4,y+0.4,hex3('#bdbdbd'),null)}}
+  else if(sh==='shelf'){const t=0.75,n=Math.max(2,Math.round(h/13));pr(R(-hw,-hd,-hw+t,hd),0,h);pr(R(hw-t,-hd,hw,hd),0,h);pr(R(-hw+t,-hd,hw-t,-hd+0.5),0,h);
+   for(let k=0;k<=n;k++){const y=k===n?h-t:k*(h-t)/n;pr(R(-hw+t,-hd+0.5,hw-t,hd),y,y+t)}
+   const bk=[hex3('#7a2e2a'),hex3('#2f4f6a'),hex3('#5a6b3a'),hex3('#8a7a5a'),hex3('#4a4a4a')];for(let k=0;k<n;k++){const y0=k*(h-t)/n+t,top=(k+1)*(h-t)/n-1.5;let x=-hw+t+0.5,j=k;while(x<hw-t-2.5){const bw=1+((j*7)%3)*0.5,bh=Math.max(4,(top-y0)*(0.65+((j*5)%4)*0.08));if(x+bw>hw-t-0.5)break;pr(R(x,-hd+1,x+bw,Math.min(hd-0.5,-hd+1+Math.max(5,o.d*0.75))),y0,y0+Math.min(bh,top-y0),bk[j%5],null);x+=bw+0.15;j++;if((j%9)===0)x+=2}}}
+  else if(sh==='couch'){const seat=Math.min(17,h*0.55),bt=Math.max(4,o.d*0.22),aw=Math.min(6,o.w*0.12);pr(R(-hw,-hd+bt,hw,hd),0,seat);pr(R(-hw,-hd,hw,-hd+bt),0,h);for(const sx of[-1,1])pr(R(sx>0?hw-aw:-hw,-hd+bt,sx>0?hw:-hw+aw,hd),0,Math.min(h,seat+8));
+   const nC=Math.max(1,Math.min(4,Math.round((o.w-2*aw)/26)));for(let k=1;k<nC;k++){const x=-hw+aw+(o.w-2*aw)*k/nC,a=R(x,-hd+bt,x,hd);line([a[0][0],seat+0.1,a[0][1]],[a[3][0],seat+0.1,a[3][1]],ec)}}
+  else if(sh==='plant'){const r=Math.min(hw,hd),ph=Math.min(h*0.32,16),pot=col||hex3('#3a3a3a'),lf=hex3('#2f6b33'),lfe=hex3('#7fbf6f');pr(E(r*0.55,r*0.55,16),0,ph,pot,edge3(pot,ec0));
+   const fr=(r0,r1,y0,y1)=>{const n=10,a=E(r0,r0,n),b=E(r1,r1,n);for(let k=0;k<n;k++){const j=(k+1)%n;quad([a[k][0],y0,a[k][1]],[a[j][0],y0,a[j][1]],[b[j][0],y1,b[j][1]],[b[k][0],y1,b[k][1]],lf);line([a[k][0],y0,a[k][1]],[b[k][0],y1,b[k][1]],ec0===cR?cR:lfe)}};
+   const H2=h-ph;fr(r*0.35,r*0.95,ph,ph+H2*0.4);fr(r*0.95,r*0.8,ph+H2*0.4,ph+H2*0.75);fr(r*0.8,r*0.12,ph+H2*0.75,h)}
+  else pr(R(-hw,-hd,hw,hd),0,h)};
  if(V('item'))for(const o of(S.items||[])){const h=ITEMH(o),ec=isS('item',o.id)||C.bad.has(o.id)?cR:cIe;
-  prism(o.shape==='round'?ell(o.x,o.y,o.rot,o.w/2,o.d/2):rect(o.x,o.y,o.rot,-o.w/2,-o.d/2,o.w/2,o.d/2),0,h,cI,ec);
-  if(o.shape==='round'){const e=ell(o.x,o.y,o.rot,o.w/2,o.d/2);for(let k=0;k<e.length;k+=7)line([e[k][0],0,e[k][1]],[e[k][0],h,e[k][1]],ec)}}
+  model3(o,h,o.c&&COLS[o.c]?hex3(COLS[o.c][1]):null,ec)}
  /* draw */
  gl3.viewport(0,0,W,H);gl3.clearColor(0.039,0.039,0.039,1);gl3.clear(gl3.COLOR_BUFFER_BIT|gl3.DEPTH_BUFFER_BIT);gl3.enable(gl3.DEPTH_TEST);gl3.useProgram(pr3);
  gl3.uniformMatrix4fv(gl3.getUniformLocation(pr3,'m'),false,new Float32Array(M));const uL=gl3.getUniformLocation(pr3,'L');
