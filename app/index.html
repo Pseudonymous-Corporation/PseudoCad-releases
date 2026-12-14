@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PseudoCad</title>
-<meta name="pseudocad-version" content="0.43">
+<meta name="pseudocad-version" content="0.44">
 <meta name="pseudocad-token" content="">
 <meta name="pseudocad-scheme" content="2">
 <link rel="manifest" href="manifest.webmanifest">
@@ -70,7 +70,7 @@ header p{margin:0;font-size:13px;font-family:var(--mono);color:var(--mut)}
 .bar .upd.new{background:var(--or);border-color:var(--or);color:#fff}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none}
 </style>
-<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.43</p></div>
+<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.44</p></div>
 <div id="menu" class="menu" role="menu" hidden></div>
 <div id="cmenu" class="menu" role="menu" hidden></div>
 <div id="tmenu" class="menu" role="menu" hidden></div>
@@ -892,7 +892,7 @@ function init3(){if(gl3)return true;cv3=document.createElement('canvas');cv3.id=
  const sh=(t,src)=>{const s=gl3.createShader(t);gl3.shaderSource(s,src);gl3.compileShader(s);return s};
  pr3=gl3.createProgram();
  gl3.attachShader(pr3,sh(gl3.VERTEX_SHADER,'attribute vec3 p;attribute vec3 n;attribute vec3 c;uniform mat4 m;uniform float L;varying vec3 vc;void main(){gl_Position=m*vec4(p,1.0);float d=abs(dot(n,normalize(vec3(0.35,1.0,0.55))));float e=abs(n.x)*0.12;vc=L>0.5?c:c*(0.38+0.52*d+e);}'));
- gl3.attachShader(pr3,sh(gl3.FRAGMENT_SHADER,'precision mediump float;varying vec3 vc;void main(){gl_FragColor=vec4(vc,1.0);}'));
+ gl3.attachShader(pr3,sh(gl3.FRAGMENT_SHADER,'precision mediump float;varying vec3 vc;uniform float A;void main(){gl_FragColor=vec4(vc,A);}'));
  gl3.linkProgram(pr3);buf3=gl3.createBuffer();
  cv3.addEventListener('pointerdown',e=>{try{cv3.setPointerCapture(e.pointerId)}catch(_){}ptr3.set(e.pointerId,[e.clientX,e.clientY]);
   if(ptr3.size===2){if(drag3&&drag3.obj&&drag3.moved)commit();const[a,b]=[...ptr3.values()];drag3={two:true,d0:Math.hypot(a[0]-b[0],a[1]-b[1]),m0:[(a[0]+b[0])/2,(a[1]+b[1])/2],dist0:cam3.dist,t0:cam3.t?[...cam3.t]:null}}
@@ -936,16 +936,21 @@ function tri3(poly){const n=poly.length,idx=[...Array(n).keys()],out=[];let ar=0
  if(idx.length===3)out.push(idx.slice());return out}
 function render3(){if(!view3||!gl3||!cam3)return;
  const dpr=Math.min(2,devicePixelRatio||1),W=Math.round(cv3.clientWidth*dpr),H=Math.round(cv3.clientHeight*dpr);if(!W||!H)return;if(cv3.width!==W||cv3.height!==H){cv3.width=W;cv3.height=H}
- const{M,eye}=mat3(),{T,Ln}=build3({eye,cut:!cam3.walk,grid:true,sel:true});
+ const{M,eye}=mat3(),{T,Ln,X,XL}=build3({eye,cut:!cam3.walk,grid:true,sel:true});
  /* draw */
  gl3.viewport(0,0,W,H);gl3.clearColor(0.039,0.039,0.039,1);gl3.clear(gl3.COLOR_BUFFER_BIT|gl3.DEPTH_BUFFER_BIT);gl3.enable(gl3.DEPTH_TEST);gl3.useProgram(pr3);
  gl3.uniformMatrix4fv(gl3.getUniformLocation(pr3,'m'),false,new Float32Array(M));const uL=gl3.getUniformLocation(pr3,'L');
  const pa=gl3.getAttribLocation(pr3,'p'),na=gl3.getAttribLocation(pr3,'n'),ca=gl3.getAttribLocation(pr3,'c');gl3.bindBuffer(gl3.ARRAY_BUFFER,buf3);
  const go=(arr,mode,isLine)=>{if(!arr.length)return;gl3.bufferData(gl3.ARRAY_BUFFER,new Float32Array(arr),gl3.STREAM_DRAW);
   for(const[a,o]of[[pa,0],[na,3],[ca,6]]){gl3.enableVertexAttribArray(a);gl3.vertexAttribPointer(a,3,gl3.FLOAT,false,36,o*4)}gl3.uniform1f(uL,isLine?1:0);gl3.drawArrays(mode,0,arr.length/9)};
- gl3.enable(gl3.POLYGON_OFFSET_FILL);gl3.polygonOffset(1,1);go(T,gl3.TRIANGLES,false);gl3.disable(gl3.POLYGON_OFFSET_FILL);go(Ln,gl3.LINES,true)}
+ const uA=gl3.getUniformLocation(pr3,'A');gl3.uniform1f(uA,1);
+ gl3.enable(gl3.POLYGON_OFFSET_FILL);gl3.polygonOffset(1,1);go(T,gl3.TRIANGLES,false);gl3.disable(gl3.POLYGON_OFFSET_FILL);go(Ln,gl3.LINES,true);
+ /* hidden outlets: show them through whatever is in front, in their own color */
+ if(X.length){gl3.depthFunc(gl3.GREATER);gl3.depthMask(false);gl3.enable(gl3.BLEND);gl3.blendFunc(gl3.SRC_ALPHA,gl3.ONE_MINUS_SRC_ALPHA);
+  gl3.uniform1f(uA,0.55);go(X,gl3.TRIANGLES,true);gl3.uniform1f(uA,1);go(XL,gl3.LINES,true);
+  gl3.disable(gl3.BLEND);gl3.depthMask(true);gl3.depthFunc(gl3.LESS)}}
 /* the 3D scene as triangles (x,y,z, normal, color) and edge lines; opt: eye, cut (see-through near walls), grid, sel (red selection) */
-function build3(opt){refresh();const eye=opt.eye||[0,1e6,0],T=[],Ln=[],C=check(),isS=(k,id)=>opt.sel&&sel&&sel.k===k&&sel.id===id;
+function build3(opt){refresh();const eye=opt.eye||[0,1e6,0],T=[],Ln=[],X=[],XL=[],C=check(),isS=(k,id)=>opt.sel&&sel&&sel.k===k&&sel.id===id;
  const tri=(a,b,c,n,col)=>{for(const p of[a,b,c])T.push(p[0],p[1],p[2],n[0],n[1],n[2],col[0],col[1],col[2])};
  const nrm=(a,b,c)=>{const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...n)||1;return n.map(x=>x/l)};
  const quad=(a,b,c,d,col)=>{const n=nrm(a,b,c);tri(a,b,c,n,col);tri(a,c,d,n,col)};
@@ -980,7 +985,11 @@ function build3(opt){refresh();const eye=opt.eye||[0,1e6,0],T=[],Ln=[],C=check()
   prism([add(g.H,nn),add(g.tip,nn),add(g.tip,mul(nn,-1)),add(g.H,mul(nn,-1))],0,Math.min(DOORH,WH)-0.5,hex3('#5c5c5c'),isS('door',o.id)?cR:cDe)}
  /* outlets: wall plates 14" up on the inside face */
  for(const o of S.outlets){if(!V(o.kind==='both'?'both':o.kind==='data'?'data':'power'))continue;const q=opos(o);if(!q||S.open[o.wall])continue;const w=q.w,c=add(q.c,mul(w.n,0.3)),a=add(c,mul(w.u,-1.6)),b=add(c,mul(w.u,1.6));
-  prism([a,b,add(b,mul(w.n,0.5)),add(a,mul(w.n,0.5))],12,17,hex3(o.kind==='power'?'#f5c518':'#8fd3ff'),isS('outlet',o.id)?cR:hex3('#000000'))}
+  const oc=hex3(o.kind==='power'?'#f5c518':'#8fd3ff');prism([a,b,add(b,mul(w.n,0.5)),add(a,mul(w.n,0.5))],12,17,oc,isS('outlet',o.id)?cR:hex3('#000000'));
+  /* x-ray highlight (drawn later only where something is in front of the outlet) */
+  const h0=add(q.c,mul(w.n,0.9)),p1=add(h0,mul(w.u,-3.5)),p2=add(h0,mul(w.u,3.5)),Q=[[p1[0],10,p1[1]],[p2[0],10,p2[1]],[p2[0],19,p2[1]],[p1[0],19,p1[1]]];
+  for(const[i,j,k]of[[0,1,2],[0,2,3]])for(const v of[Q[i],Q[j],Q[k]])X.push(v[0],v[1],v[2],0,1,0,oc[0],oc[1],oc[2]);
+  for(let k=0;k<4;k++){const u=Q[k],v=Q[(k+1)%4];XL.push(u[0],u[1],u[2],0,1,0,oc[0],oc[1],oc[2],v[0],v[1],v[2],0,1,0,oc[0],oc[1],oc[2])}}
  /* desks: top, two side panels, monitor; chair in front */
  if(V('desk'))for(const d of S.desks){const h=DESKH(d),dc=d.c&&COLS[d.c]?hex3(COLS[d.c][1]):cD,ec=isS('desk',d.id)||C.bad.has(d.id)?cR:edge3(dc,cDe),hw=d.w/2,hd=d.d/2,th=Math.min(1.5,h/4);
   prism(rect(d.x,d.y,d.rot,-hw,-hd,hw,hd),h-th,h,dc,ec);
@@ -1013,7 +1022,7 @@ function build3(opt){refresh();const eye=opt.eye||[0,1e6,0],T=[],Ln=[],C=check()
   else pr(R(-hw,-hd,hw,hd),0,h)};
  if(V('item'))for(const o of(S.items||[])){const h=ITEMH(o),ec=isS('item',o.id)||C.bad.has(o.id)?cR:cIe;
   model3(o,h,o.c&&COLS[o.c]?hex3(COLS[o.c][1]):null,ec)}
- return{T,Ln}}
+ return{T,Ln,X,XL}}
 /* picking in 3D: a ray from the camera through the pointer, tested against each thing's box; nearest hit wins */
 const MOV3={desk:1,item:1,door:1,outlet:1};
 function ray3(cx,cy){const r=cv3.getBoundingClientRect(),m=mat3(),nx=(cx-r.left)/r.width*2-1,ny=1-(cy-r.top)/r.height*2,dx=nx*m.a/m.f,dy=ny/m.f;

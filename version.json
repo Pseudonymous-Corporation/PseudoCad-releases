@@ -1,6 +1,6 @@
 {
-  "version": "0.43",
-  "notes": "New in 0.43: edit your layout right in 3D. Click to select, drag to move.",
+  "version": "0.44",
+  "notes": "New in 0.44: outlets hidden behind furniture show through in their color in 3D.",
   "history": [
     {
       "version": "0.04",
@@ -292,6 +292,12 @@
         "Edit in 3D: click or tap a desk, object, door, outlet or wall to select it. Drag desks and objects across the floor, and slide doors and outlets along their wall. Snapping and linked desks work like in 2D.",
         "A bar at the bottom of the 3D view rotates the selected desk or object 15\u00b0 at a time, duplicates it, or deletes it. R and Shift+R rotate too.",
         "Fixed: dragging the view while walking no longer causes an error."
+      ]
+    },
+    {
+      "version": "0.44",
+      "changes": [
+        "In 3D, outlets and network jacks hidden behind desks, cabinets or other objects now show through as a highlight in their own color (yellow for power, light blue for network)."
       ]
     }
   ]
