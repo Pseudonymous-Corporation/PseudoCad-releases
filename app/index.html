@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PseudoCad</title>
-<meta name="pseudocad-version" content="0.44">
+<meta name="pseudocad-version" content="0.45">
 <meta name="pseudocad-token" content="">
 <meta name="pseudocad-scheme" content="2">
 <link rel="manifest" href="manifest.webmanifest">
@@ -70,7 +70,7 @@ header p{margin:0;font-size:13px;font-family:var(--mono);color:var(--mut)}
 .bar .upd.new{background:var(--or);border-color:var(--or);color:#fff}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none}
 </style>
-<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.44</p></div>
+<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.45</p></div>
 <div id="menu" class="menu" role="menu" hidden></div>
 <div id="cmenu" class="menu" role="menu" hidden></div>
 <div id="tmenu" class="menu" role="menu" hidden></div>
@@ -985,10 +985,13 @@ function build3(opt){refresh();const eye=opt.eye||[0,1e6,0],T=[],Ln=[],X=[],XL=[
   prism([add(g.H,nn),add(g.tip,nn),add(g.tip,mul(nn,-1)),add(g.H,mul(nn,-1))],0,Math.min(DOORH,WH)-0.5,hex3('#5c5c5c'),isS('door',o.id)?cR:cDe)}
  /* outlets: wall plates 14" up on the inside face */
  for(const o of S.outlets){if(!V(o.kind==='both'?'both':o.kind==='data'?'data':'power'))continue;const q=opos(o);if(!q||S.open[o.wall])continue;const w=q.w,c=add(q.c,mul(w.n,0.3)),a=add(c,mul(w.u,-1.6)),b=add(c,mul(w.u,1.6));
-  const oc=hex3(o.kind==='power'?'#f5c518':'#8fd3ff');prism([a,b,add(b,mul(w.n,0.5)),add(a,mul(w.n,0.5))],12,17,oc,isS('outlet',o.id)?cR:hex3('#000000'));
+  const oc=hex3(o.kind==='power'?'#f5c518':'#8fd3ff'),yl=hex3('#f5c518'),both=o.kind==='both';prism([a,b,add(b,mul(w.n,0.5)),add(a,mul(w.n,0.5))],12,17,oc,isS('outlet',o.id)?cR:hex3('#000000'));
+  /* power + network: light blue plate with yellow stripes */
+  if(both)for(const sx of[-0.95,0.95]){const s0=add(c,mul(w.u,sx-0.28)),s1=add(c,mul(w.u,sx+0.28));prism([add(s0,mul(w.n,0.5)),add(s1,mul(w.n,0.5)),add(s1,mul(w.n,0.62)),add(s0,mul(w.n,0.62))],12.5,16.5,yl,null,false)}
   /* x-ray highlight (drawn later only where something is in front of the outlet) */
   const h0=add(q.c,mul(w.n,0.9)),p1=add(h0,mul(w.u,-3.5)),p2=add(h0,mul(w.u,3.5)),Q=[[p1[0],10,p1[1]],[p2[0],10,p2[1]],[p2[0],19,p2[1]],[p1[0],19,p1[1]]];
-  for(const[i,j,k]of[[0,1,2],[0,2,3]])for(const v of[Q[i],Q[j],Q[k]])X.push(v[0],v[1],v[2],0,1,0,oc[0],oc[1],oc[2]);
+  const nb=both?7:1;for(let k=0;k<nb;k++){const f0=k/nb,f1=(k+1)/nb,L=(f,y)=>[p1[0]+(p2[0]-p1[0])*f,y,p1[1]+(p2[1]-p1[1])*f],bc=both&&k%2?yl:oc,B=[L(f0,10),L(f1,10),L(f1,19),L(f0,19)];
+   for(const[i,j,m]of[[0,1,2],[0,2,3]])for(const v of[B[i],B[j],B[m]])X.push(v[0],v[1],v[2],0,1,0,bc[0],bc[1],bc[2])}
   for(let k=0;k<4;k++){const u=Q[k],v=Q[(k+1)%4];XL.push(u[0],u[1],u[2],0,1,0,oc[0],oc[1],oc[2],v[0],v[1],v[2],0,1,0,oc[0],oc[1],oc[2])}}
  /* desks: top, two side panels, monitor; chair in front */
  if(V('desk'))for(const d of S.desks){const h=DESKH(d),dc=d.c&&COLS[d.c]?hex3(COLS[d.c][1]):cD,ec=isS('desk',d.id)||C.bad.has(d.id)?cR:edge3(dc,cDe),hw=d.w/2,hd=d.d/2,th=Math.min(1.5,h/4);

@@ -1,6 +1,6 @@
 {
-  "version": "0.44",
-  "notes": "New in 0.44: outlets hidden behind furniture show through in their color in 3D.",
+  "version": "0.45",
+  "notes": "New in 0.45: in 3D, power + network outlets are light blue with yellow stripes, and hidden outlets show through in their own colors.",
   "history": [
     {
       "version": "0.04",
@@ -298,6 +298,12 @@
       "version": "0.44",
       "changes": [
         "In 3D, outlets and network jacks hidden behind desks, cabinets or other objects now show through as a highlight in their own color (yellow for power, light blue for network)."
+      ]
+    },
+    {
+      "version": "0.45",
+      "changes": [
+        "In 3D, power + network outlets are light blue with yellow stripes, and when they're hidden behind something they show through with the same stripes."
       ]
     }
   ]
