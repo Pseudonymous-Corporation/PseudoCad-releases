@@ -1,6 +1,6 @@
 {
-  "version": "0.37",
-  "notes": "New in 0.37: the legend is now a dropdown under the Fit button.",
+  "version": "0.38",
+  "notes": "New in 0.38: a welcome from Pseudo Corp for new users.",
   "history": [
     {
       "version": "0.04",
@@ -247,6 +247,12 @@
       "version": "0.37",
       "changes": [
         "The legend moved from under the plan to a Legend dropdown under the Fit button. Tap it to show or hide power outlets, network jacks and power + network."
+      ]
+    },
+    {
+      "version": "0.38",
+      "changes": [
+        "New users get a welcome from Pseudo Corp the first time they open PseudoCad."
       ]
     }
   ]

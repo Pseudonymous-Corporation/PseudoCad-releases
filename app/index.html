@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PseudoCad</title>
-<meta name="pseudocad-version" content="0.37">
+<meta name="pseudocad-version" content="0.38">
 <meta name="pseudocad-token" content="">
 <meta name="pseudocad-scheme" content="2">
 <link rel="manifest" href="manifest.webmanifest">
@@ -70,7 +70,7 @@ header p{margin:0;font-size:13px;font-family:var(--mono);color:var(--mut)}
 .bar .upd.new{background:var(--or);border-color:var(--or);color:#fff}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none}
 </style>
-<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.37</p></div>
+<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.38</p></div>
 <div id="menu" class="menu" role="menu" hidden></div>
 <div id="cmenu" class="menu" role="menu" hidden></div>
 <div id="tmenu" class="menu" role="menu" hidden></div>
@@ -236,7 +236,8 @@ body.ph .itip{bottom:calc(var(--tbh,64px) + 8px)}
 .mr span{color:var(--mut);font-size:13px;text-align:right}
 textarea{width:100%;height:180px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px;font:13px/1.4 ui-monospace,monospace}
 .p2{background:var(--or);color:#fff;border-color:transparent;font-weight:600}
-.chg{margin:6px 0 0;padding-left:20px;font-size:15px}.chg li{margin:3px 0}
+.chg{margin:6px 0 0;padding-left:20px;font-size:15px}
+.wel{margin:0;font-size:17px;line-height:1.5}.chg li{margin:3px 0}
 </style>
 <div id="dlg" class="dlg" hidden><div class="box" id="box" role="dialog" aria-modal="true"></div></div>
 <div id="itip" class="itip" role="note" hidden><img id="itipi" alt="" width="44" height="44"><div><b>Install PseudoCad</b><span id="itipt"></span></div><button id="itipgo" data-a="itipgo" hidden>Install</button><button class="cx" data-a="itipx" aria-label="Hide this tip">×</button></div>
@@ -266,6 +267,8 @@ if(!store||!Array.isArray(store.profiles)||!store.profiles.length){
  let old=null;try{old=JSON.parse(localStorage.getItem(K))}catch(e){}
  const p={id:uid('u'),name:'Profile 1',pic:'',cur:old&&valid(old.cur)?old.cur:null,curName:null,snap:old&&old.snap!=null?+old.snap:1,set:{...DEFSET}};
  store={v:2,active:p.id,profiles:[p],layouts:[]};
+ /* brand-new user (no older PseudoCad data): show the welcome box on first open */
+ if(!old)store.welcome='pending';
  if(old&&old.saved&&typeof old.saved==='object')for(const[n,d]of Object.entries(old.saved))if(valid(d))store.layouts.push({id:uid('l'),name:String(n).slice(0,40),owner:p.id,pub:false,data:d});
 }
 if(!Array.isArray(store.layouts))store.layouts=[];
@@ -684,11 +687,14 @@ const DIRS=['→ Right','↘ Down-Right','↓ Down','↙ Down-Left','← Left','
 let M=[];
 function openDlg(h){box.innerHTML=h;dlg.hidden=false;const f=box.querySelector(NAMEF)||box.querySelector('input:not([type=file]):not([type=checkbox]):not([hidden]),textarea,button');if(f){f.focus();if(f.select&&f.matches(NAMEF))f.select()}}
 /* name fields (rename boxes, desk and object names, profile and layout names): select the whole name when they get focus, so typing replaces it */
-const NAMEF='input[data-f=name],#pname,#tn,#tcn,#cn,#lname';
+const NAMEF='input[data-f=name],#wname,#pname,#tn,#tcn,#cn,#lname';
 document.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches(NAMEF)){t.select();t._fresh=true}});
 document.addEventListener('mouseup',e=>{const t=e.target;if(t&&t._fresh){t._fresh=false;e.preventDefault()}},true);
 document.addEventListener('focusout',e=>{if(e.target)e.target._fresh=false});
-const closeDlg=()=>{dlg.hidden=true;box.innerHTML=''};
+/* first-run welcome: asks for a name; whatever is typed, the profile becomes "Dweeb!" (set by Jordan) */
+function welcome(){openDlg(`<p class="wel">Pseudo Corp Welcomes you and appreciates your service to "the Company!" From here on out, you are more than just a person! You are an individual! And beings as such, you are not just worth as "Default" layout!, What instead would you prefer to be called?</p><div class="row"><input id="wname" data-f="name" maxlength="30" placeholder="Your Name" aria-label="Your name" autocomplete="name" style="flex:1 1 160px;width:auto"><button data-a="wjoin" class="p2">Join the Family!</button></div>`);box.dataset.lock='1'}
+box.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='wname'){e.preventDefault();act('wjoin')}});
+const closeDlg=()=>{dlg.hidden=true;box.innerHTML='';delete box.dataset.lock};
 function mrows(){$('#mrows').innerHTML=M.map((m,i)=>`<div class="mr"><span>${i+1}</span><input data-m="0" data-i="${i}" value="${esc(m[0])}" aria-label="Wall ${i+1} length"><select data-m="1" data-i="${i}" aria-label="Wall ${i+1} direction">${DIRS.map((d,k)=>`<option value="${k}"${k===+m[1]?' selected':''}>${d}</option>`).join('')}</select><button data-a="rmrow" data-i="${i}" aria-label="Remove wall ${i+1}">×</button></div>`).join('');mclose()}
 function mpts(){let x=0,y=0;const p=[[0,0]];for(const[l,k]of M){const L=parse(l);if(!(L>0))return null;const a=k*Math.PI/4;x+=Math.cos(a)*L;y+=Math.sin(a)*L;p.push([Math.round(x*100)/100,Math.round(y*100)/100])}return p}
 function mclose(){const p=mpts(),el=$('#mclose');if(!el)return;if(!p){el.textContent=`Each wall needs a length, like ${EX().len}.`;return}const l=p[p.length-1],c=Math.hypot(l[0],l[1]);el.textContent=c<1?'The walls meet back at the start.':`Last wall, back to the start: ${fmt(c)} (worked out for you).`}
@@ -706,7 +712,7 @@ box.addEventListener('change',e=>{const t=e.target;
  if(t.id==='ws'&&/^\d+x\d+$/.test(t.value)){const[w,h]=t.value.split('x');$('#ww').value=w;$('#wh').value=h}
 });
 box.addEventListener('input',e=>{const t=e.target;if(t.dataset.m==null)return;const i=+t.dataset.i;M[i][+t.dataset.m]=t.dataset.m==='1'?+t.value:t.value;mclose()});
-dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()});
+dlg.addEventListener('click',e=>{if(e.target===dlg&&!box.dataset.lock)closeDlg()});
 
 function act(a,b){const o=selObj();
  switch(a){
@@ -770,6 +776,7 @@ function act(a,b){const o=selObj();
    saveNew(t,t.name);return}
   case'itipx':$('#itip').hidden=true;try{localStorage.setItem('pseudocad.tipoff',String(Date.now()))}catch(e){}return;
   case'itipgo':if(instEv){instEv.prompt();instEv.userChoice.then(c=>{if(c.outcome==='accepted')$('#itip').hidden=true}).catch(()=>{});instEv=null}return;
+  case'wjoin':P.name='Dweeb!';delete store.welcome;persist();closeDlg();all();return;
   case'legm':legOpen($('#legm').hidden);return;
   case'sheet':sheet(!document.body.classList.contains('sheet'));return;
   case'tsmenu':smenuOpen($('#smenu').hidden);return;
@@ -827,7 +834,7 @@ panel.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f)return;cons
   case'wlen':if(n>0&&sel){refresh();const i=sel.i,w=WS[i];S.walls[(i+1)%S.walls.length]=add(w.a,mul(w.u,n))}else toast(`Try a length like ${EX().len}`);break}
  commit()});
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&!dlg.hidden){closeDlg();return}
+ if(e.key==='Escape'&&!dlg.hidden){if(!box.dataset.lock)closeDlg();return}
  if(e.key==='Escape'&&!$('#menu').hidden){menuOpen(false);$('#pm').focus();return}
  if(e.key==='Escape'&&!$('#cmenu').hidden){cmenuOpen(false);$('#cb').focus();return}
  if(e.key==='Escape'&&!$('#tmenu').hidden){tmenuOpen(false);return}
@@ -870,6 +877,7 @@ setTimeout(showTip,1200);
 if(!DESK&&'serviceWorker' in navigator&&document.querySelector('link[rel=manifest]'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 const ro=new ResizeObserver(()=>{if(!fitted&&svg.clientWidth){fit();fitted=true}draw()});ro.observe(svg);
 all();updUi();if(location.protocol==='file:')checkUpd(false);
+if(store.welcome==='pending')setTimeout(welcome,300);
 }
 </script>
 </body></html>
