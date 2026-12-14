@@ -1,6 +1,6 @@
 {
-  "version": "0.39",
-  "notes": "New in 0.39: everyone gets a welcome from Pseudo Corp.",
+  "version": "0.40",
+  "notes": "New in 0.40: see your room in 3D. Tap the 3D button above the zoom buttons.",
   "history": [
     {
       "version": "0.04",
@@ -259,6 +259,14 @@
       "version": "0.39",
       "changes": [
         "Pseudo Corp now welcomes everyone, not just new users. You'll see it once."
+      ]
+    },
+    {
+      "version": "0.40",
+      "changes": [
+        "New 3D view: tap 3D (top right of the plan) to see the room with walls, door openings, desks, chairs, objects and outlets at their real sizes. Drag to turn it, right-drag or two fingers to move, scroll or pinch to zoom. Tap 2D to go back.",
+        "New Wall Height, desk Height and object Height fields set how tall things are in 3D (defaults: 8' walls, 29\" desks, 30\" objects).",
+        "Walls between you and the room turn see-through in 3D so you can see inside."
       ]
     }
   ]
