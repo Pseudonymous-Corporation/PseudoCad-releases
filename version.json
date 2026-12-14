@@ -1,6 +1,6 @@
 {
-  "version": "0.41",
-  "notes": "New in 0.41: tables, chairs, cabinets, bookshelves, couches and plants in 3D, plus colors.",
+  "version": "0.42",
+  "notes": "New in 0.42: walk through your room in 3D, save pictures, and export 3D models.",
   "history": [
     {
       "version": "0.04",
@@ -276,6 +276,14 @@
         "Pick colors for objects and desks, a wall color, and a floor (wood, light wood, carpet, tile or concrete) for the 3D view.",
         "Desks can have no monitor, one, or two.",
         "Chairs, cabinets, bookshelves and couches show their front edge in 2D, like desks."
+      ]
+    },
+    {
+      "version": "0.42",
+      "changes": [
+        "Walk Through: in 3D, walk around the room at eye height. Drag to look around; move with W A S D, the arrow keys, or the arrows on screen. Esc stops.",
+        "Save Picture saves the 3D view as an image.",
+        "Export the room as a 3D model: .glb (with colors, for Blender, Windows 3D Viewer and most 3D apps) or .stl (shape only, works almost anywhere, including SketchUp)."
       ]
     }
   ]

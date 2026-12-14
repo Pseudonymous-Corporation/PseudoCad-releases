@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PseudoCad</title>
-<meta name="pseudocad-version" content="0.41">
+<meta name="pseudocad-version" content="0.42">
 <meta name="pseudocad-token" content="">
 <meta name="pseudocad-scheme" content="2">
 <link rel="manifest" href="manifest.webmanifest">
@@ -70,7 +70,7 @@ header p{margin:0;font-size:13px;font-family:var(--mono);color:var(--mut)}
 .bar .upd.new{background:var(--or);border-color:var(--or);color:#fff}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none}
 </style>
-<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.41</p></div>
+<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.42</p></div>
 <div id="menu" class="menu" role="menu" hidden></div>
 <div id="cmenu" class="menu" role="menu" hidden></div>
 <div id="tmenu" class="menu" role="menu" hidden></div>
@@ -134,6 +134,12 @@ main{max-width:1400px;margin:auto;padding-top:4px!important;display:grid;grid-te
 .zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .zoom>.v3b{font-size:15px;font-weight:700;background:#fff;color:#000;border-color:#fff}.zoom>.v3b[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
 #plan3{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#plan3[hidden]{display:none}
+.v3bar{position:absolute;left:8px;top:8px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 84px);z-index:2}.v3bar[hidden]{display:none}
+.v3bar>button{min-height:40px;font-size:14px;padding:0 10px;background:#161616;border-color:#333;color:#fff;font-weight:600}.v3bar>button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.v3bar .expm{position:absolute;left:0;top:calc(100% + 6px);width:min(320px,calc(100vw - 40px))}.v3bar .expm[hidden]{display:none}
+.wpad{position:absolute;right:8px;bottom:8px;display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:6px;z-index:2;user-select:none;-webkit-user-select:none}.wpad[hidden]{display:none}
+.wpad button{min-height:52px;padding:0;font-size:20px;background:rgba(22,22,22,.9);border-color:#444;color:#fff;touch-action:none}.wpad button.on{background:#fff;color:#000}
+.stage.walking .hint{right:190px}
 .zoom>.lgb{width:auto;padding:0 10px;font-size:14px;font-weight:600}.zoom .lgb[aria-expanded=true]{border-color:#fff}
 .legm{position:absolute;top:100%;right:0;margin-top:6px;width:min(300px,calc(100vw - 40px));overflow:auto;z-index:3;box-shadow:0 12px 32px rgba(0,0,0,.6);border-color:#333}
 .legm[hidden]{display:none}.legm.side{top:0;right:calc(100% + 6px);margin-top:0}.legm .legs{grid-template-columns:1fr}.legm .note{font-size:12px}
@@ -144,6 +150,9 @@ main{max-width:1400px;margin:auto;padding-top:4px!important;display:grid;grid-te
 <div class="left"><div class="stage"><svg id="plan" role="application" aria-label="Floor plan"></svg>
 <div class="zoom"><button id="v3b" class="v3b" data-a="v3" aria-pressed="false" aria-label="Show the room in 3D">3D</button><button data-a="zin" aria-label="Zoom in">+</button><button data-a="zout" aria-label="Zoom out">−</button><button data-a="fit" aria-label="Fit room" style="font-size:14px">Fit</button><button id="lgb" class="lgb" data-a="legm" aria-haspopup="true" aria-expanded="false" aria-controls="legm">Legend ▾</button>
 <section id="legm" class="legend legm" aria-label="Legend" hidden><div id="leg"></div><p class="note">Tap a utility to hide or show it on the plan, or use the Utilities switch for all three. Hidden utilities still count in the layout check.</p></section></div>
+<div class="v3bar" id="v3bar" hidden><button id="wkb" data-a="walk" aria-pressed="false">Walk Through</button><button data-a="pic">Save Picture</button><button id="exb" data-a="expm" aria-haspopup="menu" aria-expanded="false" aria-controls="expm">Export ▾</button>
+<div id="expm" class="menu expm" role="menu" hidden><button class="mi" role="menuitem" data-a="exglb"><span>3D Model (.glb)<small>With colors. Opens in Blender, Windows 3D Viewer and most 3D apps. Meters.</small></span></button><button class="mi" role="menuitem" data-a="exstl"><span>Shape Only (.stl)<small>No colors. Works in nearly any 3D app, including SketchUp. Millimeters.</small></span></button></div></div>
+<div class="wpad" id="wpad" hidden><button data-k="f" aria-label="Walk forward" style="grid-area:1/2">▲</button><button data-k="l" aria-label="Turn left" style="grid-area:2/1">◀</button><button data-k="b" aria-label="Walk back" style="grid-area:2/2">▼</button><button data-k="r" aria-label="Turn right" style="grid-area:2/3">▶</button></div>
 <div class="hint"><span id="hint"></span></div><div id="toast" class="toast" hidden></div></div>
 </div>
 
@@ -387,7 +396,7 @@ function DL(d,fs,item){const dims=fmt(d.w)+' × '+fmt(d.d),aw=Math.max(1,(d.shap
  return{f,lines,trot,bw:c*lw2+sn3*lh,bh:sn3*lw2+c*lh}}
 const UTIL=['power','data','both'];
 const V=k=>!(UTIL.includes(k)&&P.set.hide&&P.set.hide[k]);
-function draw(){if(view3){r3();$('#hint').textContent='3D view: drag to turn, right-drag or two fingers to move, scroll or pinch to zoom. Edit in 2D.';return}
+function draw(){if(view3){r3();hint3();return}
  const cw=svg.clientWidth,ch=svg.clientHeight;if(!cw||!ch)return;
  vb.h=vb.w*ch/cw;px=vb.w/cw;
  svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
@@ -730,8 +739,13 @@ function act(a,b){const o=selObj();
   case'walls':if(view3)setView3(false);wallMode=!wallMode;if(!wallMode&&sel&&sel.k==='vert')sel=null;all();return;
   case'undo':doUndo();return;case'redo':doRedo();return;
   case'v3':setView3(!view3);return;
-  case'fit':if(view3){fit3(false);r3();return}fit();draw();return;
-  case'zin':case'zout':if(view3){cam3.dist=clampD(cam3.dist*(a==='zin'?.8:1.25));r3();return}{const r=svg.getBoundingClientRect();zoomAt([vb.x+vb.w/2,vb.y+vb.h/2],a==='zin'?.8:1.25,r.width/2,r.height/2);return}
+  case'walk':walk3(!(cam3&&cam3.walk));return;
+  case'pic':pic3();return;
+  case'expm':expOpen($('#expm').hidden);return;
+  case'exglb':expOpen(false);saveBlob(glb3(),fileName3('glb'));return;
+  case'exstl':expOpen(false);saveBlob(stl3(),fileName3('stl'));return;
+  case'fit':if(view3){if(cam3&&cam3.walk)walk3(false);fit3(false);r3();return}fit();draw();return;
+  case'zin':case'zout':if(view3&&cam3.walk){step3(a==='zin'?24:-24,0);return}if(view3){cam3.dist=clampD(cam3.dist*(a==='zin'?.8:1.25));r3();return}{const r=svg.getBoundingClientRect();zoomAt([vb.x+vb.w/2,vb.y+vb.h/2],a==='zin'?.8:1.25,r.width/2,r.height/2);return}
   case'desel':sel=null;all();return;
   case'r90':if(o){const G=sel.k==='desk'?group(o):[o];if(G.length>1)rotGroup(G,gCenter(G),G.map(x=>[x.x,x.y,x.rot]),90);else o.rot=(o.rot+90)%360}break;
   case'dup':if(o){const it=sel.k==='item',d={...o,id:uid(it?'i':'d'),name:o.name+' copy',x:o.x+12,y:o.y+12};delete d.g;(it?S.items:S.desks).push(d);sel={k:sel.k,id:d.id}}break;
@@ -876,22 +890,24 @@ function init3(){if(gl3)return true;cv3=document.createElement('canvas');cv3.id=
  gl3.linkProgram(pr3);buf3=gl3.createBuffer();
  cv3.addEventListener('pointerdown',e=>{try{cv3.setPointerCapture(e.pointerId)}catch(_){}ptr3.set(e.pointerId,[e.clientX,e.clientY]);
   if(ptr3.size===2){const[a,b]=[...ptr3.values()];drag3={two:true,d0:Math.hypot(a[0]-b[0],a[1]-b[1]),m0:[(a[0]+b[0])/2,(a[1]+b[1])/2],dist0:cam3.dist,t0:[...cam3.t]}}
-  else if(ptr3.size===1)drag3={pan:e.button===2||e.shiftKey||e.ctrlKey,x:e.clientX,y:e.clientY,yaw:cam3.yaw,pitch:cam3.pitch,t0:[...cam3.t]}});
+  else if(ptr3.size===1)drag3={pan:!cam3.walk&&(e.button===2||e.shiftKey||e.ctrlKey),x:e.clientX,y:e.clientY,yaw:cam3.yaw,pitch:cam3.pitch,t0:[...cam3.t]}});
  cv3.addEventListener('pointermove',e=>{if(!ptr3.has(e.pointerId)||!drag3)return;ptr3.set(e.pointerId,[e.clientX,e.clientY]);
+  if(drag3.two&&cam3.walk)return;
   if(drag3.two){if(ptr3.size<2)return;const[a,b]=[...ptr3.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];cam3.dist=clampD(drag3.dist0*drag3.d0/Math.max(d,1));pan3(drag3.t0,m[0]-drag3.m0[0],m[1]-drag3.m0[1]);r3();return}
-  const dx=e.clientX-drag3.x,dy=e.clientY-drag3.y;if(drag3.pan)pan3(drag3.t0,dx,dy);else{cam3.yaw=drag3.yaw-dx*0.008;cam3.pitch=Math.max(0.06,Math.min(1.53,drag3.pitch+dy*0.008))}r3()});
+  const dx=e.clientX-drag3.x,dy=e.clientY-drag3.y;if(cam3.walk){cam3.yaw=drag3.yaw+dx*0.005;cam3.pitch=Math.max(-1.1,Math.min(1.1,drag3.pitch-dy*0.005))}else if(drag3.pan)pan3(drag3.t0,dx,dy);else{cam3.yaw=drag3.yaw-dx*0.008;cam3.pitch=Math.max(0.06,Math.min(1.53,drag3.pitch+dy*0.008))}r3()});
  const up3=e=>{ptr3.delete(e.pointerId);if(ptr3.size===1){const[q]=[...ptr3.values()];drag3={pan:false,x:q[0],y:q[1],yaw:cam3.yaw,pitch:cam3.pitch,t0:[...cam3.t]}}else if(!ptr3.size)drag3=null};
  cv3.addEventListener('pointerup',up3);cv3.addEventListener('pointercancel',up3);cv3.addEventListener('contextmenu',e=>e.preventDefault());
- cv3.addEventListener('wheel',e=>{e.preventDefault();cam3.dist=clampD(cam3.dist*Math.exp(e.deltaY*0.0015));r3()},{passive:false});
+ cv3.addEventListener('wheel',e=>{e.preventDefault();if(cam3.walk){step3(-Math.sign(e.deltaY)*18,0);return}cam3.dist=clampD(cam3.dist*Math.exp(e.deltaY*0.0015));r3()},{passive:false});
  new ResizeObserver(()=>r3()).observe($('.stage'));return true}
 const bounds3=()=>{const xs=S.walls.map(p=>p[0]),zs=S.walls.map(p=>p[1]);return{x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs)}};
 const clampD=d=>{const b=bounds3(),r=Math.hypot(b.x1-b.x0,b.z1-b.z0)||200;return Math.max(r*0.15,Math.min(r*6,d))};
 function fit3(keepAngle){const b=bounds3(),r=Math.hypot(b.x1-b.x0,b.z1-b.z0,WALLH())/2||120,a=cv3&&cv3.clientWidth?cv3.clientWidth/cv3.clientHeight:1.5;
  const fit=r/Math.sin(Math.PI/8)/Math.min(1,a)*(a<1?1.15:0.95);cam3={yaw:keepAngle&&cam3?cam3.yaw:-0.55,pitch:keepAngle&&cam3?cam3.pitch:0.72,dist:fit,t:[(b.x0+b.x1)/2,WALLH()*0.3,(b.z0+b.z1)/2]}}
 function pan3(t0,dx,dy){const s=cam3.dist*0.0016,cy=Math.cos(cam3.yaw),sy=Math.sin(cam3.yaw);cam3.t=[t0[0]-dx*s*cy-dy*s*sy,t0[1],t0[2]+dx*s*sy-dy*s*cy]}
-function mat3(){const w=cv3.width,h=cv3.height,a=w/h,f=1/Math.tan(Math.PI/8),n=cam3.dist/200,fa=cam3.dist*20;
+function mat3(){const w=cv3.width,h=cv3.height,a=w/h,f=1/Math.tan(Math.PI/8),wk=cam3.walk,n=wk?1:cam3.dist/200,fa=wk?8000:cam3.dist*20;
  const P=[f/a,0,0,0,0,f,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0];
- const cp=Math.cos(cam3.pitch),t=cam3.t,eye=[t[0]+cam3.dist*cp*Math.sin(cam3.yaw),t[1]+cam3.dist*Math.sin(cam3.pitch),t[2]+cam3.dist*cp*Math.cos(cam3.yaw)];
+ const cp=Math.cos(cam3.pitch);let t,eye;if(wk){eye=cam3.p;t=[eye[0]-cp*Math.sin(cam3.yaw),eye[1]-Math.sin(cam3.pitch),eye[2]-cp*Math.cos(cam3.yaw)]}
+ else{t=cam3.t;eye=[t[0]+cam3.dist*cp*Math.sin(cam3.yaw),t[1]+cam3.dist*Math.sin(cam3.pitch),t[2]+cam3.dist*cp*Math.cos(cam3.yaw)]}
  const nz=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
  const z=nz([eye[0]-t[0],eye[1]-t[1],eye[2]-t[2]]),x=nz(cr([0,1,0],z)),y=cr(z,x);
  const V=[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dt(x,eye),-dt(y,eye),-dt(z,eye),1],M=new Array(16);
@@ -905,9 +921,18 @@ function tri3(poly){const n=poly.length,idx=[...Array(n).keys()],out=[];let ar=0
   if(crs(a,b,c)<=1e-9)continue;let ok=true;for(const j of idx)if(j!==ia&&j!==ib&&j!==ic&&inT(poly[j],a,b,c)){ok=false;break}
   if(ok){out.push([ia,ib,ic]);idx.splice(i,1);cut=true;break}}if(!cut)break}
  if(idx.length===3)out.push(idx.slice());return out}
-function render3(){if(!view3||!gl3||!cam3)return;refresh();
+function render3(){if(!view3||!gl3||!cam3)return;
  const dpr=Math.min(2,devicePixelRatio||1),W=Math.round(cv3.clientWidth*dpr),H=Math.round(cv3.clientHeight*dpr);if(!W||!H)return;if(cv3.width!==W||cv3.height!==H){cv3.width=W;cv3.height=H}
- const{M,eye}=mat3(),T=[],Ln=[],C=check(),isS=(k,id)=>sel&&sel.k===k&&sel.id===id;
+ const{M,eye}=mat3(),{T,Ln}=build3({eye,cut:!cam3.walk,grid:true,sel:true});
+ /* draw */
+ gl3.viewport(0,0,W,H);gl3.clearColor(0.039,0.039,0.039,1);gl3.clear(gl3.COLOR_BUFFER_BIT|gl3.DEPTH_BUFFER_BIT);gl3.enable(gl3.DEPTH_TEST);gl3.useProgram(pr3);
+ gl3.uniformMatrix4fv(gl3.getUniformLocation(pr3,'m'),false,new Float32Array(M));const uL=gl3.getUniformLocation(pr3,'L');
+ const pa=gl3.getAttribLocation(pr3,'p'),na=gl3.getAttribLocation(pr3,'n'),ca=gl3.getAttribLocation(pr3,'c');gl3.bindBuffer(gl3.ARRAY_BUFFER,buf3);
+ const go=(arr,mode,isLine)=>{if(!arr.length)return;gl3.bufferData(gl3.ARRAY_BUFFER,new Float32Array(arr),gl3.STREAM_DRAW);
+  for(const[a,o]of[[pa,0],[na,3],[ca,6]]){gl3.enableVertexAttribArray(a);gl3.vertexAttribPointer(a,3,gl3.FLOAT,false,36,o*4)}gl3.uniform1f(uL,isLine?1:0);gl3.drawArrays(mode,0,arr.length/9)};
+ gl3.enable(gl3.POLYGON_OFFSET_FILL);gl3.polygonOffset(1,1);go(T,gl3.TRIANGLES,false);gl3.disable(gl3.POLYGON_OFFSET_FILL);go(Ln,gl3.LINES,true)}
+/* the 3D scene as triangles (x,y,z, normal, color) and edge lines; opt: eye, cut (see-through near walls), grid, sel (red selection) */
+function build3(opt){refresh();const eye=opt.eye||[0,1e6,0],T=[],Ln=[],C=check(),isS=(k,id)=>opt.sel&&sel&&sel.k===k&&sel.id===id;
  const tri=(a,b,c,n,col)=>{for(const p of[a,b,c])T.push(p[0],p[1],p[2],n[0],n[1],n[2],col[0],col[1],col[2])};
  const nrm=(a,b,c)=>{const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...n)||1;return n.map(x=>x/l)};
  const quad=(a,b,c,d,col)=>{const n=nrm(a,b,c);tri(a,b,c,n,col);tri(a,c,d,n,col)};
@@ -922,7 +947,7 @@ function render3(){if(!view3||!gl3||!cam3)return;refresh();
  const WH=WALLH(),cW=hex3(S.wc&&COLS[S.wc]?COLS[S.wc][1]:'#d6d6d6'),cWe=hex3('#5a5a5a'),cF=hex3(S.fc&&FLOORS[S.fc]?FLOORS[S.fc][1]:'#121212'),cG=lum3(cF)>0.45?cF.map(x=>x*0.8):cF.map(x=>Math.min(1,x+0.08)),cD=hex3('#2a2a2a'),cDe=hex3('#f0f0f0'),cR=hex3('#e90902'),cCh=hex3('#3c3c3c'),cChe=hex3('#9a9a9a'),cI=hex3('#202020'),cIe=hex3('#bdbdbd'),cGhost=hex3('#4a4a4a');
  /* floor and grid (grid lines clipped to the room) */
  const fp=S.walls.map(p=>[p[0],p[1]]);for(const[i,j,k]of tri3(fp))tri([fp[i][0],0,fp[i][1]],[fp[j][0],0,fp[j][1]],[fp[k][0],0,fp[k][1]],[0,1,0],cF);
- if(P.set.grid){const G=MET()?19.685:12,b=bounds3(),cut=(axis,v)=>{const hits=[];for(let i=0;i<fp.length;i++){const a=fp[i],c=fp[(i+1)%fp.length],a0=a[axis],c0=c[axis];if((a0<=v)!==(c0<=v)){const t=(v-a0)/(c0-a0);hits.push(a[1-axis]+t*(c[1-axis]-a[1-axis]))}}return hits.sort((p,q)=>p-q)};
+ if(opt.grid&&P.set.grid){const G=MET()?19.685:12,b=bounds3(),cut=(axis,v)=>{const hits=[];for(let i=0;i<fp.length;i++){const a=fp[i],c=fp[(i+1)%fp.length],a0=a[axis],c0=c[axis];if((a0<=v)!==(c0<=v)){const t=(v-a0)/(c0-a0);hits.push(a[1-axis]+t*(c[1-axis]-a[1-axis]))}}return hits.sort((p,q)=>p-q)};
   for(let x=Math.ceil(b.x0/G)*G;x<=b.x1;x+=G){const h=cut(0,x);for(let k=0;k+1<h.length;k+=2)line([x,0.15,h[k]],[x,0.15,h[k+1]],cG)}
   for(let z=Math.ceil(b.z0/G)*G;z<=b.z1;z+=G){const h=cut(1,z);for(let k=0;k+1<h.length;k+=2)line([h[k],0.15,z],[h[k+1],0.15,z],cG)}}
  /* walls: mitered outer corners, door openings cut out, camera-facing walls drawn see-through */
@@ -930,7 +955,7 @@ function render3(){if(!view3||!gl3||!cam3)return;refresh();
   if(Math.abs(den)<1e-6){outer.push(pb);continue}const t=((pb[0]-pa[0])*B.u[1]-(pb[1]-pa[1])*B.u[0])/den;const q=add(pa,mul(A.u,t));outer.push(Math.hypot(q[0]-B.a[0],q[1]-B.a[1])>WALLT*4?pb:q)}
  const DG=S.doors.map(o=>[o,doorG(o)]).filter(x=>x[1]);
  WS.forEach((w,i)=>{if(S.open[i]){line([w.a[0],0.2,w.a[1]],[w.b[0],0.2,w.b[1]],cGhost);return}
-  const mid=[(w.a[0]+w.b[0])/2,(w.a[1]+w.b[1])/2],facing=(eye[0]-mid[0])*-w.n[0]+(eye[2]-mid[1])*-w.n[1]>0,wsel=sel&&sel.k==='wall'&&sel.i===i;
+  const mid=[(w.a[0]+w.b[0])/2,(w.a[1]+w.b[1])/2],facing=opt.cut&&(eye[0]-mid[0])*-w.n[0]+(eye[2]-mid[1])*-w.n[1]>0,wsel=opt.sel&&sel&&sel.k==='wall'&&sel.i===i;
   const P0=t=>add(w.a,mul(w.u,t)),O=t=>t<=0.001?outer[i]:t>=w.L-0.001?outer[(i+1)%n]:add(P0(t),mul(w.n,-WALLT));
   const gaps=DG.filter(([o])=>o.wall===i).map(([o,g])=>[Math.max(0,g.t-o.w/2),Math.min(w.L,g.t+o.w/2)]).sort((a,b)=>a[0]-b[0]);
   const piece=(t0,t1,y0,y1)=>{if(t1-t0<0.01||y1-y0<0.01)return;const f=[P0(t0),P0(t1),O(t1),O(t0)];
@@ -975,15 +1000,59 @@ function render3(){if(!view3||!gl3||!cam3)return;refresh();
   else pr(R(-hw,-hd,hw,hd),0,h)};
  if(V('item'))for(const o of(S.items||[])){const h=ITEMH(o),ec=isS('item',o.id)||C.bad.has(o.id)?cR:cIe;
   model3(o,h,o.c&&COLS[o.c]?hex3(COLS[o.c][1]):null,ec)}
- /* draw */
- gl3.viewport(0,0,W,H);gl3.clearColor(0.039,0.039,0.039,1);gl3.clear(gl3.COLOR_BUFFER_BIT|gl3.DEPTH_BUFFER_BIT);gl3.enable(gl3.DEPTH_TEST);gl3.useProgram(pr3);
- gl3.uniformMatrix4fv(gl3.getUniformLocation(pr3,'m'),false,new Float32Array(M));const uL=gl3.getUniformLocation(pr3,'L');
- const pa=gl3.getAttribLocation(pr3,'p'),na=gl3.getAttribLocation(pr3,'n'),ca=gl3.getAttribLocation(pr3,'c');gl3.bindBuffer(gl3.ARRAY_BUFFER,buf3);
- const go=(arr,mode,isLine)=>{if(!arr.length)return;gl3.bufferData(gl3.ARRAY_BUFFER,new Float32Array(arr),gl3.STREAM_DRAW);
-  for(const[a,o]of[[pa,0],[na,3],[ca,6]]){gl3.enableVertexAttribArray(a);gl3.vertexAttribPointer(a,3,gl3.FLOAT,false,36,o*4)}gl3.uniform1f(uL,isLine?1:0);gl3.drawArrays(mode,0,arr.length/9)};
- gl3.enable(gl3.POLYGON_OFFSET_FILL);gl3.polygonOffset(1,1);go(T,gl3.TRIANGLES,false);gl3.disable(gl3.POLYGON_OFFSET_FILL);go(Ln,gl3.LINES,true)}
+ return{T,Ln}}
+/* walk-through: eye height, stays inside the room and away from walls */
+const EYE3=()=>Math.min(64,WALLH()-6),keys3=new Set();let walkRaf=0,walkT=0;
+function okPos3(x,z){if(!inPoly([x,z],S.walls))return false;for(const w of WS){if(S.open[WS.indexOf(w)])continue;const t=Math.max(0,Math.min(w.L,(x-w.a[0])*w.u[0]+(z-w.a[1])*w.u[1])),q=add(w.a,mul(w.u,t));if(Math.hypot(x-q[0],z-q[1])<10)return false}return true}
+function step3(fw,st){const sy=Math.sin(cam3.yaw),cy=Math.cos(cam3.yaw),p=cam3.p,nx=p[0]-sy*fw+cy*st,nz=p[2]-cy*fw-sy*st;
+ if(okPos3(nx,nz)){p[0]=nx;p[2]=nz}else if(okPos3(nx,p[2]))p[0]=nx;else if(okPos3(p[0],nz))p[2]=nz;r3()}
+function walk3(on){if(!view3)return;refresh();
+ if(on&&!cam3.walk){const o={...cam3};let x,z,yaw=0;const d=S.doors.find(o=>!S.open[o.wall]&&doorG(o));
+  if(d){const g=doorG(d),w=WS[d.wall];x=g.c[0]+w.n[0]*30;z=g.c[1]+w.n[1]*30;yaw=Math.atan2(-w.n[0],-w.n[1])}
+  if(x==null||!okPos3(x,z)){const b=bounds3(),c=[(b.x0+b.x1)/2,(b.z0+b.z1)/2];let best=null,bd=1e9;for(let gx=b.x0;gx<=b.x1;gx+=6)for(let gz=b.z0;gz<=b.z1;gz+=6)if(okPos3(gx,gz)){const dd=Math.hypot(gx-c[0],gz-c[1]);if(dd<bd){bd=dd;best=[gx,gz]}}if(!best){toast('There is no room to stand in this layout.');return}[x,z]=best}
+  cam3={walk:true,p:[x,EYE3(),z],yaw,pitch:0.08,orbit:o}}
+ else if(!on&&cam3.walk)cam3=cam3.orbit||cam3;
+ const w=!!cam3.walk;$('#wkb').textContent=w?'Stop Walking':'Walk Through';$('#wkb').setAttribute('aria-pressed',String(w));$('#wpad').hidden=!w;$('.stage').classList.toggle('walking',w);keys3.clear();hint3();r3()}
+function hint3(){$('#hint').textContent=cam3&&cam3.walk?'Walking: drag to look around. W A S D or the arrow keys (or the arrows on screen) to move. Esc to stop.':'3D view: drag to turn, right-drag or two fingers to move, scroll or pinch to zoom. Edit in 2D.'}
+function walkLoop(ts){walkRaf=0;if(!view3||!cam3||!cam3.walk||!keys3.size){walkT=0;return}const dt=walkT?Math.min(0.05,(ts-walkT)/1000):0.016;walkT=ts;
+ const fw=(keys3.has('f')?1:0)-(keys3.has('b')?1:0),st=(keys3.has('sr')?1:0)-(keys3.has('sl')?1:0),tn=(keys3.has('r')?1:0)-(keys3.has('l')?1:0);
+ if(tn)cam3.yaw-=tn*1.7*dt;if(fw||st)step3(fw*54*dt,st*40*dt);else r3();walkRaf=requestAnimationFrame(walkLoop)}
+const keyMap3={ArrowUp:'f',KeyW:'f',ArrowDown:'b',KeyS:'b',ArrowLeft:'l',ArrowRight:'r',KeyA:'sl',KeyD:'sr',KeyQ:'l',KeyE:'r'};
+document.addEventListener('keydown',e=>{if(!view3||!cam3||!cam3.walk||!dlg.hidden||e.target.matches('input,select,textarea'))return;
+ if(e.key==='Escape'){walk3(false);e.preventDefault();e.stopImmediatePropagation();return}const k=keyMap3[e.code];if(!k||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();keys3.add(k);if(!walkRaf)walkRaf=requestAnimationFrame(walkLoop)},true);
+document.addEventListener('keyup',e=>{const k=keyMap3[e.code];if(k)keys3.delete(k)});
+addEventListener('blur',()=>keys3.clear());
+/* saving files: share sheet on phones when available, otherwise a normal download */
+const fileName3=(ext,extra='')=>(String(curTab().name).replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'PseudoCad')+extra+'.'+ext;
+async function saveBlob(blob,name){try{const f=new File([blob],name,{type:blob.type});if(PHQ.matches&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(`Saved ${name} to your downloads.`)}
+function pic3(){if(!view3||!gl3)return;render3();const u=cv3.toDataURL('image/png'),bin=atob(u.split(',')[1]),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);saveBlob(new Blob([arr],{type:'image/png'}),fileName3('png',' 3D'))}
+/* export: GLB (glTF 2.0 binary, meters, y up, one material per color) and STL (binary, millimeters, z up) */
+function tris3(){const{T}=build3({cut:false,grid:false,sel:false});return T}
+function glb3(){const T=tris3(),groups=new Map();for(let i=0;i<T.length;i+=27){const k=T.slice(i+6,i+9).map(x=>x.toFixed(3)).join(',');if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i)}
+ const IN=0.0254,lin=c=>Math.pow(Math.max(0,Math.min(1,c)),2.2),views=[],accs=[],mats=[],prims=[],chunks=[];let off=0;
+ for(const[k,list]of groups){const n=list.length*3,pos=new Float32Array(n*3),nor=new Float32Array(n*3);let j=0;const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
+  for(const i of list)for(let v=0;v<3;v++){const b=i+v*9;for(let a=0;a<3;a++){const p=T[b+a]*IN;pos[j*3+a]=p;nor[j*3+a]=T[b+3+a];if(p<mn[a])mn[a]=p;if(p>mx[a])mx[a]=p}j++}
+  for(const arr of[pos,nor]){views.push({buffer:0,byteOffset:off,byteLength:arr.byteLength,target:34962});chunks.push(arr);off+=arr.byteLength}
+  accs.push({bufferView:views.length-2,componentType:5126,count:n,type:'VEC3',min:mn,max:mx},{bufferView:views.length-1,componentType:5126,count:n,type:'VEC3'});
+  const c=k.split(',').map(Number);mats.push({pbrMetallicRoughness:{baseColorFactor:[lin(c[0]),lin(c[1]),lin(c[2]),1],metallicFactor:0,roughnessFactor:0.9},doubleSided:true});
+  prims.push({attributes:{POSITION:accs.length-2,NORMAL:accs.length-1},material:mats.length-1})}
+ const json={asset:{version:'2.0',generator:'PseudoCad '+VER},scene:0,scenes:[{nodes:[0]}],nodes:[{mesh:0,name:String(curTab().name)}],meshes:[{name:String(curTab().name),primitives:prims}],materials:mats,accessors:accs,bufferViews:views,buffers:[{byteLength:off}]};
+ let js=new TextEncoder().encode(JSON.stringify(json));const jp=(4-js.length%4)%4;if(jp){const t=new Uint8Array(js.length+jp);t.set(js);t.fill(32,js.length);js=t}
+ const total=12+8+js.length+8+off,buf=new ArrayBuffer(total),dv=new DataView(buf),u8=new Uint8Array(buf);
+ dv.setUint32(0,0x46546C67,true);dv.setUint32(4,2,true);dv.setUint32(8,total,true);dv.setUint32(12,js.length,true);dv.setUint32(16,0x4E4F534A,true);u8.set(js,20);
+ let o=20+js.length;dv.setUint32(o,off,true);dv.setUint32(o+4,0x004E4942,true);o+=8;for(const c of chunks){u8.set(new Uint8Array(c.buffer),o);o+=c.byteLength}
+ return new Blob([buf],{type:'model/gltf-binary'})}
+function stl3(){const T=tris3(),n=T.length/27,buf=new ArrayBuffer(84+n*50),dv=new DataView(buf),MM=25.4;
+ const hdr='PseudoCad '+VER+' - millimeters, Z up';for(let i=0;i<80;i++)dv.setUint8(i,i<hdr.length?hdr.charCodeAt(i):32);dv.setUint32(80,n,true);
+ let o=84;for(let i=0;i<T.length;i+=27){const nx=T[i+3],ny=T[i+4],nz=T[i+5];dv.setFloat32(o,nx,true);dv.setFloat32(o+4,-nz,true);dv.setFloat32(o+8,ny,true);o+=12;
+  for(let v=0;v<3;v++){const b=i+v*9;dv.setFloat32(o,T[b]*MM,true);dv.setFloat32(o+4,-T[b+2]*MM,true);dv.setFloat32(o+8,T[b+1]*MM,true);o+=12}dv.setUint16(o,0,true);o+=2}
+ return new Blob([buf],{type:'model/stl'})}
+function expOpen(o){const m=$('#expm'),b=$('#exb');m.hidden=!o;b.setAttribute('aria-expanded',String(!!o));if(o)m.querySelector('.mi').focus()}
+document.addEventListener('pointerdown',e=>{if(!$('#expm').hidden&&!e.target.closest('#expm,#exb'))expOpen(false)});
 function setView3(on){if(on&&!init3()){toast("3D needs WebGL, which is turned off in this browser.");on=false}
- view3=!!on;if(view3&&wallMode){wallMode=false}svg.style.display=view3?'none':'';if(cv3)cv3.hidden=!view3;
+ if(!on&&cam3&&cam3.walk)cam3=cam3.orbit||cam3;
+ view3=!!on;if(view3&&wallMode){wallMode=false}$('#v3bar').hidden=!view3;$('#wpad').hidden=true;$('.stage').classList.remove('walking');keys3.clear();expOpen(false);$('#wkb').textContent='Walk Through';$('#wkb').setAttribute('aria-pressed','false');svg.style.display=view3?'none':'';if(cv3)cv3.hidden=!view3;
  const b=$('#v3b');b.textContent=view3?'2D':'3D';b.setAttribute('aria-label',view3?'Back to the 2D plan':'Show the room in 3D');b.setAttribute('aria-pressed',String(view3));
  if(view3){fit3(false);r3()}all()}
 /* phone layout: switched on for small screens */
@@ -997,6 +1066,8 @@ function phLayout(){const on=PHQ.matches;document.body.classList.toggle('ph',on)
  if(!on){sheet(false);document.body.style.removeProperty('--sth');document.body.style.removeProperty('--tbh')}phSize()}
 PHQ.addEventListener('change',()=>{phLayout();fit();draw()});addEventListener('resize',phSize);addEventListener('orientationchange',()=>setTimeout(()=>{phSize();fit();draw()},250));
 phLayout();
+for(const b of document.querySelectorAll('#wpad button')){const k=b.dataset.k,on=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}keys3.add(k);b.classList.add('on');if(!walkRaf)walkRaf=requestAnimationFrame(walkLoop)},off=()=>{keys3.delete(k);b.classList.remove('on')};
+ b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('lostpointercapture',off)}
 /* install tip: only in the web copy (it links a manifest), only when not already opened from the home screen */
 const WEBAPP=!DESK&&!!document.querySelector('link[rel=manifest]'),
  INSTALLED=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,
