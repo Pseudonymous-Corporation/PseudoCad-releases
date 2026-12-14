@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PseudoCad</title>
-<meta name="pseudocad-version" content="0.38">
+<meta name="pseudocad-version" content="0.39">
 <meta name="pseudocad-token" content="">
 <meta name="pseudocad-scheme" content="2">
 <link rel="manifest" href="manifest.webmanifest">
@@ -70,7 +70,7 @@ header p{margin:0;font-size:13px;font-family:var(--mono);color:var(--mut)}
 .bar .upd.new{background:var(--or);border-color:var(--or);color:#fff}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none}
 </style>
-<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.38</p></div>
+<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.39</p></div>
 <div id="menu" class="menu" role="menu" hidden></div>
 <div id="cmenu" class="menu" role="menu" hidden></div>
 <div id="tmenu" class="menu" role="menu" hidden></div>
@@ -267,8 +267,6 @@ if(!store||!Array.isArray(store.profiles)||!store.profiles.length){
  let old=null;try{old=JSON.parse(localStorage.getItem(K))}catch(e){}
  const p={id:uid('u'),name:'Profile 1',pic:'',cur:old&&valid(old.cur)?old.cur:null,curName:null,snap:old&&old.snap!=null?+old.snap:1,set:{...DEFSET}};
  store={v:2,active:p.id,profiles:[p],layouts:[]};
- /* brand-new user (no older PseudoCad data): show the welcome box on first open */
- if(!old)store.welcome='pending';
  if(old&&old.saved&&typeof old.saved==='object')for(const[n,d]of Object.entries(old.saved))if(valid(d))store.layouts.push({id:uid('l'),name:String(n).slice(0,40),owner:p.id,pub:false,data:d});
 }
 if(!Array.isArray(store.layouts))store.layouts=[];
@@ -776,7 +774,7 @@ function act(a,b){const o=selObj();
    saveNew(t,t.name);return}
   case'itipx':$('#itip').hidden=true;try{localStorage.setItem('pseudocad.tipoff',String(Date.now()))}catch(e){}return;
   case'itipgo':if(instEv){instEv.prompt();instEv.userChoice.then(c=>{if(c.outcome==='accepted')$('#itip').hidden=true}).catch(()=>{});instEv=null}return;
-  case'wjoin':P.name='Dweeb!';delete store.welcome;persist();closeDlg();all();return;
+  case'wjoin':P.name='Dweeb!';store.welcomed=true;delete store.welcome;persist();closeDlg();all();return;
   case'legm':legOpen($('#legm').hidden);return;
   case'sheet':sheet(!document.body.classList.contains('sheet'));return;
   case'tsmenu':smenuOpen($('#smenu').hidden);return;
@@ -877,7 +875,9 @@ setTimeout(showTip,1200);
 if(!DESK&&'serviceWorker' in navigator&&document.querySelector('link[rel=manifest]'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 const ro=new ResizeObserver(()=>{if(!fitted&&svg.clientWidth){fit();fitted=true}draw()});ro.observe(svg);
 all();updUi();if(location.protocol==='file:')checkUpd(false);
-if(store.welcome==='pending')setTimeout(welcome,300);
+/* the welcome shows once per computer (or phone), for new and existing users alike; 0.38 users who already joined have a "Dweeb!" profile */
+if(!store.welcomed&&store.profiles.some(p=>p.name==='Dweeb!')){store.welcomed=true;delete store.welcome;persist()}
+if(!store.welcomed)setTimeout(welcome,300);
 }
 </script>
 </body></html>

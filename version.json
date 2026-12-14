@@ -1,6 +1,6 @@
 {
-  "version": "0.38",
-  "notes": "New in 0.38: a welcome from Pseudo Corp for new users.",
+  "version": "0.39",
+  "notes": "New in 0.39: everyone gets a welcome from Pseudo Corp.",
   "history": [
     {
       "version": "0.04",
@@ -253,6 +253,12 @@
       "version": "0.38",
       "changes": [
         "New users get a welcome from Pseudo Corp the first time they open PseudoCad."
+      ]
+    },
+    {
+      "version": "0.39",
+      "changes": [
+        "Pseudo Corp now welcomes everyone, not just new users. You'll see it once."
       ]
     }
   ]
