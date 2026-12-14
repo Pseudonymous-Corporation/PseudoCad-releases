@@ -1,6 +1,6 @@
 {
-  "version": "0.42",
-  "notes": "New in 0.42: walk through your room in 3D, save pictures, and export 3D models.",
+  "version": "0.43",
+  "notes": "New in 0.43: edit your layout right in 3D. Click to select, drag to move.",
   "history": [
     {
       "version": "0.04",
@@ -284,6 +284,14 @@
         "Walk Through: in 3D, walk around the room at eye height. Drag to look around; move with W A S D, the arrow keys, or the arrows on screen. Esc stops.",
         "Save Picture saves the 3D view as an image.",
         "Export the room as a 3D model: .glb (with colors, for Blender, Windows 3D Viewer and most 3D apps) or .stl (shape only, works almost anywhere, including SketchUp)."
+      ]
+    },
+    {
+      "version": "0.43",
+      "changes": [
+        "Edit in 3D: click or tap a desk, object, door, outlet or wall to select it. Drag desks and objects across the floor, and slide doors and outlets along their wall. Snapping and linked desks work like in 2D.",
+        "A bar at the bottom of the 3D view rotates the selected desk or object 15\u00b0 at a time, duplicates it, or deletes it. R and Shift+R rotate too.",
+        "Fixed: dragging the view while walking no longer causes an error."
       ]
     }
   ]
