@@ -1,6 +1,6 @@
 {
-  "version": "0.46",
-  "notes": "New in 0.46: Walk Through now controls like a first-person game.",
+  "version": "0.47",
+  "notes": "New in 0.47: shoot paintballs in Walk Through.",
   "history": [
     {
       "version": "0.04",
@@ -312,6 +312,14 @@
         "Walk Through now works like a first-person game: click the view and move the mouse to look around (Esc frees the mouse, Esc again stops walking). W A S D or the arrow keys walk and step sideways, Shift runs, Q and E turn.",
         "Movement speeds up and slows down smoothly, there's a crosshair and a wider view, and you bump into desks, chairs and furniture instead of walking through them.",
         "On phones, a joystick at the bottom left moves you and dragging anywhere else looks around."
+      ]
+    },
+    {
+      "version": "0.47",
+      "changes": [
+        "Paintball: while walking, click (or press Space) to shoot a paintball at the crosshair. It splats in random rainbow colors on walls, the floor, desks and furniture. On phones, use the Fire button or tap the view.",
+        "Clear Paint removes the splats. Paint is just for fun: it isn't saved with the layout or included in 3D exports.",
+        "Fixed: lifting one finger during a two-finger touch while walking no longer causes an error."
       ]
     }
   ]
