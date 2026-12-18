@@ -1,6 +1,6 @@
 {
-  "version": "0.56",
-  "notes": "New in 0.56: right-click menu with Insert and Delete, spawn points for Pshooter, and left-click wall drawing.",
+  "version": "0.57",
+  "notes": "New in 0.57: Save to File, Open File and Back Up Everything; outlets are back as cosmetic items under Insert.",
   "history": [
     {
       "version": "0.04",
@@ -382,10 +382,17 @@
     {
       "version": "0.56",
       "changes": [
-        "Right-click (or press and hold on a phone) for Place Dot, Insert and Delete. Insert has everything in categories: Spawn Points, Walls & Doors, Desks, Tables, Seating, Storage, Decor, Shapes and Custom. The toolbar's Insert button opens the same list.",
+        "Right-click (or press and hold on a phone) for Place Dot, Insert and Delete. Insert has everything in categories: Spawn Points, Walls & Doors, Desks, Tables, Seating, Storage, Decor, Shapes and Custom.",
         "After Place Dot, left-click to add corners. Right-click while drawing for Close Room, Stop Here and more.",
-        "Spawn points: place Player and NPC spawns. Pshooter starts you at the player spawn and NPCs appear at NPC spawns. The Legend now shows spawn points.",
-        "Power and network outlets were removed."
+        "Spawn points: place Player and NPC spawns. Pshooter starts you at the player spawn and NPCs appear at NPC spawns. The Legend now shows spawn points."
+      ]
+    },
+    {
+      "version": "0.57",
+      "changes": [
+        "Save to File, Open File and Back Up Everything (in the side panel). Your layouts no longer live only in the browser. Opening a backup adds its layouts without replacing anything.",
+        "Outlets are back as cosmetic items: right-click > Insert > Outlets.",
+        "On a computer, Insert is in the right-click menu. Phones keep the Insert button in the toolbar."
       ]
     }
   ]

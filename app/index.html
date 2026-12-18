@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PseudoCad</title>
-<meta name="pseudocad-version" content="0.56">
+<meta name="pseudocad-version" content="0.57">
 <meta name="pseudocad-token" content="">
 <meta name="pseudocad-scheme" content="2">
 <link rel="manifest" href="manifest.webmanifest">
@@ -70,7 +70,7 @@ header p{margin:0;font-size:13px;font-family:var(--mono);color:var(--mut)}
 .bar .upd.new{background:var(--or);border-color:var(--or);color:#fff}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none}
 </style>
-<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.56</p></div>
+<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.57</p></div>
 <div id="menu" class="menu" role="menu" hidden></div>
 <div id="cmenu" class="menu" role="menu" hidden></div>
 <div id="tmenu" class="menu" role="menu" hidden></div>
@@ -80,7 +80,7 @@ header p{margin:0;font-size:13px;font-family:var(--mono);color:var(--mut)}
 <button id="upd" class="upd" data-a="upd">Check for Updates</button>
 </div></header>
 <div class="bar tools">
-<button id="det" class="ph-only" data-a="sheet" aria-expanded="false" aria-controls="side">Details ▴</button><button id="insb" class="p" data-a="insm" aria-haspopup="menu">Insert ▾</button>
+<button id="det" class="ph-only" data-a="sheet" aria-expanded="false" aria-controls="side">Details ▴</button><button id="insb" class="p ph-only" data-a="insm" aria-haspopup="menu">Insert ▾</button>
 <button id="wb" data-a="walls">Edit Walls</button>
 <button data-a="rotl" title="Rotate Plan Left 90°" aria-label="Rotate Plan Left 90°">↺ 90°</button><button data-a="rotr" title="Rotate Plan Right 90°" aria-label="Rotate Plan Right 90°">↻ 90°</button>
 <button id="ub" data-a="undo">Undo</button><button id="rb" data-a="redo">Redo</button>
@@ -265,7 +265,8 @@ body.ph .itip{bottom:calc(var(--tbh,64px) + 8px)}
 <div class="row"><input id="lname" placeholder="Layout Name" style="flex:1 1 140px;width:auto"><button data-a="save">Save</button></div>
 <ul id="lays"></ul>
 <div id="shared"></div>
-<div class="row"><button data-a="export">Copy as Text</button><button data-a="import">Paste Text</button><button data-a="reset">Start Over</button></div></div>
+<div class="row"><button data-a="fsave">Save to File</button><button data-a="fopen">Open File</button><button data-a="fbackup">Back Up Everything</button></div>
+<div class="row"><button data-a="export">Copy as Text</button><button data-a="import">Paste Text</button><button data-a="reset">Start Over</button></div><input type="file" id="fileIn" accept=".pslevel,.json,application/json" hidden></div>
 </aside>
 </main>
 
@@ -405,9 +406,8 @@ const hasChair=d=>d.chair!==false&&S.clr>0;
 const touching=(a,b)=>sat(rp(a,-a.w/2-.75,-a.d/2-.75,a.w/2+.75,a.d/2+.75),rp(b,-b.w/2,-b.d/2,b.w/2,b.d/2))&&!sat(shapePoly(a,.25),shapePoly(b,.25));
 const gCenter=G=>[G.reduce((t,o)=>t+o.x,0)/G.length,G.reduce((t,o)=>t+o.y,0)/G.length];
 function rotGroup(G,c,orig,da){const r=da*Math.PI/180,cs=Math.cos(r),sn4=Math.sin(r);G.forEach((o,k)=>{const[ox,oy,orot]=orig[k],vx=ox-c[0],vy=oy-c[1];o.x=c[0]+vx*cs-vy*sn4;o.y=c[1]+vx*sn4+vy*cs;o.rot=(((orot+da)%360)+360)%360})}
-/* power/network outlets were retired in 0.56 (Jordan: replaced by spawn points). Old layouts keep them in S.outlets, untouched, but nothing shows or uses them. */
-const RETIRED=[];
-const SPW=()=>S.spawns||(S.spawns=[]);
+/* power/network outlets are cosmetic since 0.57 (Insert ▸ Outlets): drawn and movable, but no rules, checks or game logic use them. */
+const NOSPW=[],SPW=()=>S.spawns||NOSPW; /* read-only view; insertSpawn creates S.spawns so old layouts aren't changed just by looking */
 const selObj=()=>!sel?null:sel.k==='spawn'?byId(SPW(),sel.id):sel.k==='item'?byId(S.items||[],sel.id):sel.k==='desk'?byId(S.desks,sel.id):sel.k==='door'?byId(S.doors,sel.id):sel.k==='outlet'?byId(S.outlets,sel.id):null;
 
 function magnet(d,skip){if(!isAx(d.rot))return;const tol=Math.max(1.5,10*px),F=[];
@@ -452,7 +452,7 @@ function draw(){if(view3){r3();hint3();return}
  vb.h=vb.w*ch/cw;px=vb.w/cw;
  svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
  svg.classList.toggle('wm',wallMode);
-const vis=sk=>{if(!sk)return true;const k=sk.k,o=selObj();return k==='desk'?V('desk'):k==='item'?V('item'):k==='door'?V('door'):k==='spawn'?(o?V(o.kind):true):k==='outlet'?false:true};
+const vis=sk=>{if(!sk)return true;const k=sk.k,o=selObj();return k==='desk'?V('desk'):k==='item'?V('item'):k==='door'?V('door'):k==='spawn'?(o?V(o.kind):true):true};
  if(sel&&!vis(sel))sel=null;
  refresh();const DV=V('desk')?S.desks:[],IV=V('item')?S.items:[];
 const C=check(),fs=12*px,isS=(k,id)=>sel&&sel.k===k&&sel.id===id;
@@ -480,7 +480,7 @@ const C=check(),fs=12*px,isS=(k,id)=>sel&&sel.k===k&&sel.id===id;
  for(const[o,g]of DG)h+=`<line ${Ln(g.e0,g.e1)} class="gap" stroke-width="7"/><line ${Ln(g.e0,g.e1)} class="hit" data-k="door" data-id="${o.id}"/>`;
  if(sel&&(sel.k==='wall')&&WS[sel.i]){const w=WS[sel.i];h+=S.open[sel.i]===2?`<line ${Ln(w.a,w.b)} class="gapsel"/><circle cx="${w.a[0]}" cy="${w.a[1]}" r="${14*px}" class="gapring"/><circle cx="${w.b[0]}" cy="${w.b[1]}" r="${14*px}" class="gapring"/>`:`<line ${Ln(w.a,w.b)} class="wsel"/><circle cx="${w.b[0]}" cy="${w.b[1]}" r="${6*px}" class="endv"/>`}
  const r=Math.max(2.5,7*px);
- for(const o of RETIRED){if(!V(o.kind==='both'?'both':o.kind==='data'?'data':'power'))continue;const q=opos(o);if(!q)continue;const c=add(q.c,mul(q.w.n,Math.max(3,r+2)));
+ for(const o of S.outlets){if(!V(o.kind==='both'?'both':o.kind==='data'?'data':'power'))continue;const q=opos(o);if(!q)continue;const c=add(q.c,mul(q.w.n,Math.max(3,r+2)));
   let g='';if(o.kind!=='data')g+=`<circle r="${r}" class="${o.kind==='both'?'pwn':'pw'}"/><line ${Ln([-r*.35,-r*.4],[-r*.35,r*.4])} class="slot"/><line ${Ln([r*.35,-r*.4],[r*.35,r*.4])} class="slot"/>`;
   if(o.kind==='data'){const x=0;g+=`<rect x="${x-r*.85}" y="${-r*.85}" width="${r*1.7}" height="${r*1.7}" rx="${r*.2}" class="dj"/>`}
   if(isS('outlet',o.id))g+=`<circle r="${r*2.2}" class="ring"/>`;
@@ -760,6 +760,7 @@ const mi=(label,fn,sub,o={})=>({label,fn,sub,...o});
 function insertTree(){const obj=(name,shape,w,d)=>mi(name,c=>insertObj({name,shape,w,d},c.w));
  return[mi('Spawn Points',null,[mi('Player Spawn',c=>insertSpawn('player',c.w),null,{small:'Where Pshooter starts you'}),mi('NPC Spawn',c=>insertSpawn('npc',c.w),null,{small:'Where NPCs appear'})]),
   mi('Walls & Doors',null,[...(rmCtx&&rmCtx.c?[mi('Walls (Place Dots)',c=>addDot(c.c[0],c.c[1]),null,{small:'Then click to add corners'})]:[]),mi('Door',c=>insertDoor(c.w),null,{small:'On the nearest wall'})]),
+  mi('Outlets',null,[mi('Power Outlet',c=>insertOutlet('power',c.w)),mi('Network Jack',c=>insertOutlet('data',c.w)),mi('Power + Network',c=>insertOutlet('both',c.w))],{small:'Cosmetic'}),
   mi('Desks',null,[[48,24],[60,30],[72,30]].map(([w,d])=>mi(`Desk ${fmt(w)} × ${fmt(d)}`,c=>insertDesk(w,d,c.w)))),
   mi('Tables',null,[obj('Table','table',60,30),obj('Round Table','rtable',42,42),obj('Conference Table','table',96,42)]),
   mi('Seating',null,[obj('Chair','chair',20,20),obj('Couch','couch',72,34)]),
@@ -797,9 +798,12 @@ function delWall(i){refresh();const[s0,k]=rOf(i);if(S.open[i]){toast('There is n
  if(k===2||others===0){if(RS().length<2){toast('This is the only room. Drag its walls or use Start Over instead.');return}act('delroom');toast(k===2?'Wall deleted.':'Room deleted (that was its last wall).');return}
  S.doors=S.doors.filter(o=>o.wall!==i);topo(()=>{S.open[i]=true});sel=null;commit();toast('Wall deleted. That side of the room is open now.')}
 /* inserting things at the spot you right-clicked (w = plan point), or in the middle of the room from the toolbar (w = null) */
-function insertSpawn(kind,w){const c=w||center(),o={id:uid('s'),kind,x:sn(c[0]),y:sn(c[1]),rot:0};SPW().push(o);if(!V(kind)){P.set.hide={...(P.set.hide||{}),[kind]:false};persist()}sel={k:'spawn',id:o.id};commit();if(PHQ.matches)sheet(true)}
+function insertSpawn(kind,w){const c=w||center(),o={id:uid('s'),kind,x:sn(c[0]),y:sn(c[1]),rot:0};(S.spawns||(S.spawns=[])).push(o);if(!V(kind)){P.set.hide={...(P.set.hide||{}),[kind]:false};persist()}sel={k:'spawn',id:o.id};commit();if(PHQ.matches)sheet(true)}
 function insertDesk(w,d,at){const c=at||center(),o={id:uid('d'),name:'Desk '+(S.desks.length+1),w,d,x:sn(c[0]),y:sn(c[1]),rot:0};S.desks.push(o);sel={k:'desk',id:o.id};commit();if(PHQ.matches)sheet(true)}
 function insertObj(lib,at){placeItem(lib,at);commit();if(PHQ.matches)sheet(true)}
+function nearestWall(at){refresh();let i=-1,t=0,bd=1e12;if(at)WS.forEach((w,k)=>{if(!solid(k))return;const tt=Math.max(0,Math.min(w.L,(at[0]-w.a[0])*w.u[0]+(at[1]-w.a[1])*w.u[1])),q=add(w.a,mul(w.u,tt)),d=Math.hypot(at[0]-q[0],at[1]-q[1]);if(d<bd){bd=d;i=k;t=tt}});return[i,t]}
+function insertOutlet(kind,at){let[i,t]=nearestWall(at);if(i<0){i=sel&&sel.k==='wall'&&solid(sel.i)?sel.i:longest();t=WS[i]?WS[i].L/2:0}if(!WS[i]){toast('Add a wall first.');return}
+ const o={id:uid('p'),wall:i,t:sn(t),kind};S.outlets.push(o);sel={k:'outlet',id:o.id};commit();if(PHQ.matches)sheet(true)}
 function insertDoor(at){refresh();let i=-1,t=0;if(at){let bd=1e12;WS.forEach((w,k)=>{if(!solid(k))return;const tt=Math.max(0,Math.min(w.L,(at[0]-w.a[0])*w.u[0]+(at[1]-w.a[1])*w.u[1])),q=add(w.a,mul(w.u,tt)),d=Math.hypot(at[0]-q[0],at[1]-q[1]);if(d<bd){bd=d;i=k;t=tt}})}
  if(i<0){i=sel&&sel.k==='wall'&&solid(sel.i)?sel.i:longest();t=WS[i].L/2}const w=WS[i];if(!w){toast('Add a wall first.');return}const dw=Math.min(32,w.L);t=Math.max(dw/2,Math.min(w.L-dw/2,t));
  const o={id:uid('o'),wall:i,t:sn(t),w:dw,swing:'in',hinge:0};S.doors.push(o);sel={k:'door',id:o.id};commit();if(PHQ.matches)sheet(true)}
@@ -871,7 +875,7 @@ const up=e=>{ptrs.delete(e.pointerId);clearTimeout(lpT);if(!drag)return;
 svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
 svg.addEventListener('contextmenu',e=>{e.preventDefault();if(e.pointerType==='touch'||e.sourceCapabilities&&e.sourceCapabilities.firesTouchEvents)return;
  /* right-clicking a thing selects it first, so Delete in the menu acts on it */
- const t=!draft&&e.target.closest('[data-k]');if(t){const k=t.dataset.k,id=t.dataset.id;if(k==='desk'||k==='item'||k==='door'||k==='spawn')sel={k,id};else if(k==='wall'||k==='vert')sel={k,i:+id};draw();insp()}
+ const t=!draft&&e.target.closest('[data-k]');if(t){const k=t.dataset.k,id=t.dataset.id;if(k==='desk'||k==='item'||k==='door'||k==='spawn'||k==='outlet')sel={k,id};else if(k==='wall'||k==='vert')sel={k,i:+id};draw();insp()}
  rmenu(e.clientX,e.clientY)});
 svg.addEventListener('wheel',()=>rmenu(),{passive:true});
 svg.addEventListener('pointermove',e=>{if(!draft||view3||e.pointerType!=='mouse'||(drag&&drag.moved))return;const s=dsnap(toW(e.clientX,e.clientY));draft.cur=s.p;draft.close=!!s.close;draw()});
@@ -1018,6 +1022,10 @@ function act(a,b){const o=selObj();
   case'uningo':{openDlg(`<h2>Uninstalling…</h2><p>If a box asks to open the <b>PseudoCad uninstaller</b>, click <b>Open</b>. PseudoCad will close and remove itself.</p><p class="note">If nothing happens within a few seconds, open Windows Settings, go to Apps, then Installed apps, find PseudoCad and choose Uninstall.</p><div class="row"><button data-a="close">Close</button></div>`);const a=document.createElement('a');a.href='pseudocad-uninstall:'+(((document.querySelector('meta[name=pseudocad-token]')||{}).content)||'run');a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return}
   case'fs':{try{const pr=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(pr&&pr.catch)pr.catch(()=>toast('Full screen is not available here. Try F11.'))}catch(_){toast('Full screen is not available here. Try F11.')}return}
   case'wsz':{const v=$('#ws').value,w=parseInt($('#ww').value,10),h=parseInt($('#wh').value,10);if(v==='custom'&&!(w>=480&&h>=360)){toast('Use at least 480 × 360 pixels.');return}P.set.win=v;if(v==='custom'){P.set.winW=w;P.set.winH=h}else if(/x/.test(v)){[P.set.winW,P.set.winH]=v.split('x').map(Number)}persist();if(v)applyWin();else toast('PseudoCad will keep whatever size you leave the window at.');return}
+  case'fsave':saveBlob(new Blob([JSON.stringify(level3(),null,1)],{type:'application/json'}),fileName3('pslevel'));toast('Saved as a file. Open File brings it back, and the Pshooter game can load it.');return;
+  case'fopen':$('#fileIn').value='';$('#fileIn').click();return;
+  case'fbackup':{const d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+   saveBlob(new Blob([JSON.stringify({format:'pseudocad-backup',version:1,app:'PseudoCad '+(document.querySelector('meta[name=pseudocad-version]')||{}).content,saved:day,store})],{type:'application/json'}),`PseudoCad Backup ${day}.json`);toast('Backup saved: every profile, open tab and saved layout.');return}
   case'export':openDlg(`<h2>Copy as Text</h2><p class="note">Keep this text somewhere safe as a backup, or paste it into this page on another device.</p><textarea id="tx" readonly>${esc(JSON.stringify({cur:S,saved:Object.fromEntries(store.layouts.filter(l=>l.owner===P.id).map(l=>[l.name,l.data]))}))}</textarea><div class="row"><button data-a="copy" class="p2">Copy</button><button data-a="close">Close</button></div>`);return;
   case'copy':{const t=$('#tx');t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast('Copied'),()=>toast('Text selected. Copy it from the box.'))}catch(_){toast('Text selected. Copy it from the box.')}return}
   case'import':openDlg(`<h2>Paste Text</h2><p class="note">Paste text you copied from this page. It replaces the current plan and adds its saved layouts to this profile.</p><textarea id="tx"></textarea><div class="row"><button data-a="importgo" class="p2">Load</button><button data-a="close">Cancel</button></div>`);return;
@@ -1077,6 +1085,19 @@ document.addEventListener('keydown',e=>{
  if((e.key==='Delete'||e.key==='Backspace')&&sel){e.preventDefault();act('del');return}
  const o=selObj();if(o&&(sel.k==='desk'||sel.k==='item')&&e.key.startsWith('Arrow')){e.preventDefault();const s=e.shiftKey?12:(snap||1),dx=e.key==='ArrowLeft'?-s:e.key==='ArrowRight'?s:0,dy=e.key==='ArrowUp'?-s:e.key==='ArrowDown'?s:0;for(const x of(sel.k==='desk'?group(o):[o])){x.x+=dx;x.y+=dy}commit()}
  else if(o&&(sel.k==='desk'||sel.k==='item')&&e.key.toLowerCase()==='r')act('r90')});
+/* Open File: a .pslevel opens as a new tab; a PseudoCad backup adds its layouts to Saved Layouts (nothing is replaced);
+   text saved from Copy as Text opens too */
+$('#fileIn').addEventListener('change',async()=>{const f=$('#fileIn').files[0];if(!f)return;let j;try{j=JSON.parse(await f.text())}catch(_){toast("That file isn't a PseudoCad file.");return}
+ const tabName=n=>{const has=x=>P.tabs.some(t=>t.name.toLowerCase()===x.toLowerCase());const base=String(n||'').trim().slice(0,40)||'Opened Layout';let nm=base,k=1;while(has(nm))nm=base+' '+(k++);return nm};
+ const open1=(name,data)=>{const t={id:uid('t'),name:tabName(name),data:JSON.parse(JSON.stringify(data)),lid:null};P.tabs.push(t);openTab(t);toast(`Opened "${t.name}".`)};
+ if(j&&j.format==='pseudocad-level'){if(valid(j.layout)){open1(j.name,j.layout);return}toast("That level file is missing its layout.");return}
+ if(j&&j.format==='pseudocad-backup'&&j.store&&Array.isArray(j.store.layouts)){let n=0;const names=new Set(store.layouts.filter(l=>l.owner===P.id).map(l=>l.name.toLowerCase()));
+  const add=(name,data)=>{if(!valid(data))return;const b=String(name||'Layout').slice(0,34);let nm=b,k=1;while(names.has(nm.toLowerCase()))nm=b+' ('+(k++)+')';names.add(nm.toLowerCase());store.layouts.push({id:uid('l'),name:nm,owner:P.id,pub:false,data:JSON.parse(JSON.stringify(data))});n++};
+  for(const l of j.store.layouts)add(l.name,l.data);
+  for(const pr of j.store.profiles||[])for(const t of pr.tabs||[])if(!t.lid)add(t.name,t.data);
+  persist();all();toast(n?`Restored ${n} layout${n>1?'s':''} into Saved Layouts. Nothing was replaced.`:'That backup has no layouts.');return}
+ const cur=valid(j)?j:j&&valid(j.cur)?j.cur:null;if(cur){open1(f.name.replace(/\.[^.]+$/,''),cur);return}
+ toast("That file isn't a PseudoCad file.")});
 /* ---------- 3D view (viewing only). Built from the 2D plan: walls raised with door openings, desks, chairs, objects and outlets
    as solids at their real sizes. Plan x -> 3D x, plan y -> 3D z, height -> 3D y. Inches throughout. ---------- */
 const DOORH=80,WALLT=4.5,WALLH=()=>S.h>0?S.h:96,DESKH=d=>d.h>0?d.h:29,ITEMH=o=>o.h>0?o.h:SH(o.shape)[3];
@@ -1200,7 +1221,7 @@ function build3(opt){refresh();const eye=opt.eye||[0,1e6,0],T=[],Ln=[],X=[],XL=[
  if(V('door'))for(const[o,g]of DG){if(o.swing==='none')continue;const d=[g.tip[0]-g.H[0],g.tip[1]-g.H[1]],l=Math.hypot(...d)||1,u=[d[0]/l,d[1]/l],nn=[-u[1]*0.75,u[0]*0.75];
   prism([add(g.H,nn),add(g.tip,nn),add(g.tip,mul(nn,-1)),add(g.H,mul(nn,-1))],0,Math.min(DOORH,WH)-0.5,hex3('#5c5c5c'),isS('door',o.id)?cR:cDe)}
  /* outlets: wall plates 14" up on the inside face */
- for(const o of RETIRED){if(!V(o.kind==='both'?'both':o.kind==='data'?'data':'power'))continue;const q=opos(o);if(!q||S.open[o.wall])continue;const w=q.w,c=add(q.c,mul(w.n,0.3)),a=add(c,mul(w.u,-1.6)),b=add(c,mul(w.u,1.6));
+ for(const o of S.outlets){if(!V(o.kind==='both'?'both':o.kind==='data'?'data':'power'))continue;const q=opos(o);if(!q||S.open[o.wall])continue;const w=q.w,c=add(q.c,mul(w.n,0.3)),a=add(c,mul(w.u,-1.6)),b=add(c,mul(w.u,1.6));
   const oc=hex3(o.kind==='power'?'#f5c518':'#8fd3ff'),yl=hex3('#f5c518'),both=o.kind==='both';prism([a,b,add(b,mul(w.n,0.5)),add(a,mul(w.n,0.5))],12,17,oc,isS('outlet',o.id)?cR:hex3('#000000'));
   /* power + network: light blue plate with yellow stripes */
   if(both)for(const sx of[-0.95,0.95]){const s0=add(c,mul(w.u,sx-0.28)),s1=add(c,mul(w.u,sx+0.28));prism([add(s0,mul(w.n,0.5)),add(s1,mul(w.n,0.5)),add(s1,mul(w.n,0.62)),add(s0,mul(w.n,0.62))],12.5,16.5,yl,null,false)}
@@ -1259,7 +1280,7 @@ function pick3(cx,cy){if(!cam3||!gl3)return null;refresh();const R=ray3(cx,cy),e
  if(V('item'))for(const o of S.items||[])hit(obb3(R,o.x,o.y,o.rot,o.w/2,o.d/2,0,ITEMH(o)),{k:'item',id:o.id});
  if(V('door'))for(const o of S.doors){const g=doorG(o);if(!g)continue;if(o.swing==='none'){hit(obb3(R,g.c[0],g.c[1],Math.atan2(g.w.u[1],g.w.u[0])*180/Math.PI,o.w/2,WALLT,0,DOORH),{k:'door',id:o.id});continue}
   const mx=(g.H[0]+g.tip[0])/2,mz=(g.H[1]+g.tip[1])/2;hit(obb3(R,mx,mz,Math.atan2(g.tip[1]-g.H[1],g.tip[0]-g.H[0])*180/Math.PI,o.w/2,2,0,DOORH),{k:'door',id:o.id})}
- for(const o of RETIRED){if(!V(o.kind==='both'?'both':o.kind==='data'?'data':'power'))continue;const q=opos(o);if(!q||S.open[o.wall])continue;const c=add(q.c,mul(q.w.n,0.5));hit(obb3(R,c[0],c[1],Math.atan2(q.w.u[1],q.w.u[0])*180/Math.PI,4,2,9,20),{k:'outlet',id:o.id})}
+ for(const o of S.outlets){if(!V(o.kind==='both'?'both':o.kind==='data'?'data':'power'))continue;const q=opos(o);if(!q||S.open[o.wall])continue;const c=add(q.c,mul(q.w.n,0.5));hit(obb3(R,c[0],c[1],Math.atan2(q.w.u[1],q.w.u[0])*180/Math.PI,4,2,9,20),{k:'outlet',id:o.id})}
  const SP3=spans3([]);WS.forEach((w,i)=>{if(S.open[i])return;const mid=[(w.a[0]+w.b[0])/2,(w.a[1]+w.b[1])/2];const away=!cam3.walk&&(eye[0]-mid[0])*-w.n[0]+(eye[2]-mid[1])*-w.n[1]>0;
   for(const sp of SP3[i]){if(away&&!sp.sh)continue;const o0=sp.sh?-WALLT/2:-WALLT,o1=sp.sh?WALLT/2:0,c=add(add(w.a,mul(w.u,(sp.t0+sp.t1)/2)),mul(w.n,(o0+o1)/2));hit(obb3(R,c[0],c[1],Math.atan2(w.u[1],w.u[0])*180/Math.PI,(sp.t1-sp.t0)/2,(o1-o0)/2,0,WALLH()),{k:'wall',i})}});
  return best}
@@ -1545,6 +1566,7 @@ function level3(){refresh();const r3_=v=>+(+v).toFixed(3),pt=p=>[r3_(p[0]),r3_(p
  const pieces=[];build3({cut:false,grid:false,sel:false,pieces});
  const rooms=polys().map((P,r)=>{let s0=0;for(let k=0;k<r;k++)s0+=RS()[k];return{corners:P.map(pt),sides:P.map((_,j)=>{const v=S.open[s0+j];return v===2?'gap':v===3?'shared':v?'open':'wall'}),floor:P.length>2&&!gapIn(r)}});
  const doors=S.doors.map(o=>{const g=doorG(o),w=WS[o.wall];if(!g||!w)return null;return{center:pt(g.c),width:r3_(o.w),height:DOORH,along:pt(w.u),into:pt(o.swing==='out'?mul(w.n,-1):w.n),hinge:o.hinge?'end':'start',swing:o.swing==='out'?'out':'in'}}).filter(Boolean);
+ const outlets=S.outlets.map(o=>{const w=WS[o.wall];if(!w)return null;const c=add(w.a,mul(w.u,Math.min(o.t,w.L)));return{kind:o.kind||'power',pos:pt(c),facing:pt(w.n),y0:12,y1:17}}).filter(Boolean);
  const spawns=SPW().map(sp=>{const r=(sp.rot||0)*Math.PI/180;return{kind:sp.kind,pos:pt([sp.x,sp.y]),facing:pt([-Math.sin(r),Math.cos(r)])}});
  const desks=S.desks.map(d=>({name:d.name,pos:pt([d.x,d.y]),w:r3_(d.w),d:r3_(d.d),rot:r3_(d.rot||0),h:DESKH(d),color:hx(d.c,'#2a2a2a'),monitors:d.mon==null?1:d.mon,chair:d.chair!==false,chairSpace:r3_(S.clr)}));
  const objects=(S.items||[]).map(o=>({name:o.name,shape:o.shape||'box',pos:pt([o.x,o.y]),w:r3_(o.w),d:r3_(o.d),rot:r3_(o.rot||0),h:ITEMH(o),color:hx(o.c,'#202020')}));
@@ -1553,7 +1575,7 @@ function level3(){refresh();const r3_=v=>+(+v).toFixed(3),pt=p=>[r3_(p[0]),r3_(p
   units:'inches',axes:'x = plan x (right), z = plan y (down the plan), y = up. rot is degrees on the plan; in a y-up engine use yaw = -rot.',
   wallHeight:WALLH(),wallThickness:WALLT,doorHeight:DOORH,wallColor:hx(S.wc,'#d6d6d6'),floorColor:S.fc&&FLOORS[S.fc]?FLOORS[S.fc][1]:'#121212',
   spawn:st?{pos:pt([st.x,st.z]),facing:pt([-Math.sin(st.yaw),-Math.cos(st.yaw)])}:null,
-  rooms,wallPieces:pieces,doors,spawns,desks,objects,layout:JSON.parse(JSON.stringify(S))}}
+  rooms,wallPieces:pieces,doors,spawns,outlets,desks,objects,layout:JSON.parse(JSON.stringify(S))}}
 function walk3(on){if(!view3)return;refresh();
  if(on&&!cam3.walk){const o={...cam3},st=walkStart3();if(!st){toast('There is no room to stand in this layout.');return}let{x,z,yaw}=st;
   cam3={walk:true,p:[x,EYE3(),z],yaw,pitch:0.05,orbit:o};vel3=[0,0];joy3=[0,0]}
