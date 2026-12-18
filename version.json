@@ -1,6 +1,6 @@
 {
-  "version": "0.50",
-  "notes": "New in 0.50: unclosed rooms are flagged before Pshooter, with Take Me There to fix them, and new rooms reuse walls that are already there.",
+  "version": "0.51",
+  "notes": "New in 0.51: the Pshooter button now jumps straight into walking, and a 3D/2D switch sits above the zoom buttons.",
   "history": [
     {
       "version": "0.04",
@@ -344,6 +344,13 @@
         "Stopping a drawing with Esc now leaves the room unclosed. Unclosed rooms get no floor and show a red dashed gap.",
         "A ! on the Pshooter button means something needs fixing. Clicking it lists the problems (unclosed rooms, desks in the wall, and so on) with Take Me There to jump to each one, or Start Anyway.",
         "A new room drawn against an existing wall uses that wall instead of adding a second one."
+      ]
+    },
+    {
+      "version": "0.51",
+      "changes": [
+        "The red Pshooter button now starts the walk-through (and paintball) right away. While you're walking it says Pschematics and takes you back to where you were.",
+        "The 3D button is back above the zoom buttons and switches between 2D and 3D. Together, 2D and 3D are called Pschematics."
       ]
     }
   ]

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PseudoCad</title>
-<meta name="pseudocad-version" content="0.50">
+<meta name="pseudocad-version" content="0.51">
 <meta name="pseudocad-token" content="">
 <meta name="pseudocad-scheme" content="2">
 <link rel="manifest" href="manifest.webmanifest">
@@ -70,7 +70,7 @@ header p{margin:0;font-size:13px;font-family:var(--mono);color:var(--mut)}
 .bar .upd.new{background:var(--or);border-color:var(--or);color:#fff}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none}
 </style>
-<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.50</p></div>
+<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.51</p></div>
 <div id="menu" class="menu" role="menu" hidden></div>
 <div id="cmenu" class="menu" role="menu" hidden></div>
 <div id="tmenu" class="menu" role="menu" hidden></div>
@@ -84,7 +84,7 @@ header p{margin:0;font-size:13px;font-family:var(--mono);color:var(--mut)}
 <button id="wb" data-a="walls">Edit Walls</button>
 <button data-a="rotl" title="Rotate Plan Left 90°" aria-label="Rotate Plan Left 90°">↺ 90°</button><button data-a="rotr" title="Rotate Plan Right 90°" aria-label="Rotate Plan Right 90°">↻ 90°</button>
 <button id="ub" data-a="undo">Undo</button><button id="rb" data-a="redo">Redo</button>
-<select id="snap" aria-label="Snap to grid"></select><span class="v3w"><button id="v3b" class="v3b" data-a="v3" aria-pressed="false" aria-label="Open Pshooter">Pshooter</button><span id="v3x" class="v3x" hidden aria-hidden="true">!</span></span>
+<select id="snap" aria-label="Snap to grid"></select><span class="v3w"><button id="v3b" class="v3b" data-a="psh" aria-pressed="false" aria-label="Open Pshooter (walk through)">Pshooter</button><span id="v3x" class="v3x" hidden aria-hidden="true">!</span></span>
 </div>
 
 <style>
@@ -156,13 +156,14 @@ body.ph .selbar{bottom:8px;flex-wrap:nowrap;gap:4px;padding:4px}body.ph .selbar 
 .legm{position:absolute;top:100%;right:0;margin-top:6px;width:min(300px,calc(100vw - 40px));overflow:auto;z-index:3;box-shadow:0 12px 32px rgba(0,0,0,.6);border-color:#333}
 .legm[hidden]{display:none}.legm.side{top:0;right:calc(100% + 6px);margin-top:0}.legm .legs{grid-template-columns:1fr}.legm .note{font-size:12px}
 .zoom>button{width:44px;padding:0;font-size:20px;font-weight:600}
+.zoom>.d3b{font-size:15px;font-weight:700;background:#fff;color:#000;border-color:#fff}.zoom>.d3b[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
 .toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:var(--or);color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;max-width:90%}
 </style>
 <main>
 <div class="left"><div class="stage"><svg id="plan" role="application" aria-label="Floor plan"></svg>
-<div class="zoom"><button data-a="zin" aria-label="Zoom in">+</button><button data-a="zout" aria-label="Zoom out">−</button><button data-a="fit" aria-label="Fit room" style="font-size:14px">Fit</button><button id="lgb" class="lgb" data-a="legm" aria-haspopup="true" aria-expanded="false" aria-controls="legm">Legend ▾</button>
+<div class="zoom"><button id="d3b" class="d3b" data-a="v3" aria-pressed="false" aria-label="3D view">3D</button><button data-a="zin" aria-label="Zoom in">+</button><button data-a="zout" aria-label="Zoom out">−</button><button data-a="fit" aria-label="Fit room" style="font-size:14px">Fit</button><button id="lgb" class="lgb" data-a="legm" aria-haspopup="true" aria-expanded="false" aria-controls="legm">Legend ▾</button>
 <section id="legm" class="legend legm" aria-label="Legend" hidden><div id="leg"></div><p class="note">Tap a utility to hide or show it on the plan, or use the Utilities switch for all three. Hidden utilities still count in the layout check.</p></section></div>
-<div class="v3bar" id="v3bar" hidden><button id="wkb" data-a="walk" aria-pressed="false">Walk Through</button><button data-a="pic">Save Picture</button><button id="clrp" data-a="clrp" hidden>Clear Paint</button><button id="exb" data-a="expm" aria-haspopup="menu" aria-expanded="false" aria-controls="expm">Export ▾</button>
+<div class="v3bar" id="v3bar" hidden><button data-a="pic">Save Picture</button><button id="clrp" data-a="clrp" hidden>Clear Paint</button><button id="exb" data-a="expm" aria-haspopup="menu" aria-expanded="false" aria-controls="expm">Export ▾</button>
 <div id="expm" class="menu expm" role="menu" hidden><button class="mi" role="menuitem" data-a="exglb"><span>3D Model (.glb)<small>With colors. Opens in Blender, Windows 3D Viewer and most 3D apps. Meters.</small></span></button><button class="mi" role="menuitem" data-a="exstl"><span>Shape Only (.stl)<small>No colors. Works in nearly any 3D app, including SketchUp. Millimeters.</small></span></button></div></div>
 <div id="rmenu" class="menu rmenu" role="menu" hidden><button class="mi" role="menuitem" data-a="rdot">Place Dot</button></div><div class="selbar" id="dbar" hidden><span id="dcount"></span><button data-a="dundo">Undo Corner</button><button data-a="dclose" id="dcl">Close Room</button><button data-a="dopen" id="dop">Leave Last Side Open</button><button data-a="dcancel" class="danger">Cancel</button></div><div class="selbar" id="selbar" hidden><span id="selname"></span><button data-a="r15" data-d="-15" aria-label="Rotate left 15 degrees">↺ 15°</button><button data-a="r15" data-d="15" aria-label="Rotate right 15 degrees">↻ 15°</button><button data-a="dup">Duplicate</button><button data-a="del" class="danger">Delete</button></div>
 <div class="xhair" id="xhair" hidden></div><div class="wlock" id="wlock" hidden><b>Click to Look Around</b><span>W A S D or arrows to move · Shift to run · Esc frees the mouse</span></div>
@@ -503,7 +504,7 @@ const C=check(),fs=12*px,isS=(k,id)=>sel&&sel.k===k&&sel.id===id;
   h+=`<g class="draft">${d}</g>`}
  dbar();
  svg.innerHTML=h;
- $('#hint').textContent=view3?'Pshooter: drag to turn, right-drag or two fingers to move, scroll or pinch to zoom. Edit in Pschematics.':draft?(TOUCH()?'New room: tap to add corners. Tap the first corner (or Close) to close the room.':'New room: right-click to add corners. Right-click the first corner or press Enter to close it. Esc stops and keeps what you placed, Backspace removes the last corner.'):wallMode?'Drag corners, or drag a wall to slide it. Double-tap a wall to add a corner.':'Drag desks, doors and outlets. Drag empty space to pan, pinch or scroll to zoom. '+(TOUCH()?'Press and hold for Place Dot to draw walls.':'Right-click for Place Dot to draw walls.');
+ $('#hint').textContent=view3?'3D view: drag to turn, right-drag or two fingers to move, scroll or pinch to zoom. Edit in 2D.':draft?(TOUCH()?'New room: tap to add corners. Tap the first corner (or Close) to close the room.':'New room: right-click to add corners. Right-click the first corner or press Enter to close it. Esc stops and keeps what you placed, Backspace removes the last corner.'):wallMode?'Drag corners, or drag a wall to slide it. Double-tap a wall to add a corner.':'Drag desks, doors and outlets. Drag empty space to pan, pinch or scroll to zoom. '+(TOUCH()?'Press and hold for Place Dot to draw walls.':'Right-click for Place Dot to draw walls.');
 }
 
 /* updates: reads version.json in the public releases repo; only in the installed (offline) copy */
@@ -558,15 +559,15 @@ function insp(){const o=selObj();let h='';
  if(!sel){let per=0;refresh();WS.forEach(w=>per+=w.L);
   h=`<div class="rh"><h2>${esc(curTab().name)}</h2><button data-a="trename">Rename</button>${unsaved(curTab())?'<button data-a="tsave" class="tsv">Save</button>':'<button id="tsm" data-a="tsmenu" class="tsv done" aria-haspopup="menu" aria-expanded="false">Saved ▾</button>'}</div><div class="stat"><div><b>${MET()?(area()*0.00064516).toFixed(2):(area()/144).toFixed(1)}</b>${MET()?'m²':'Sq Ft'}</div><div><b>${esc(fmt(per))}</b>Around</div><div><b>${S.open.filter(x=>!x).length}</b>Walls</div>${S.open.some(x=>x===true)?`<div><b>${S.open.filter(x=>x===true).length}</b>Open</div>`:''}${RS().length>1?`<div><b>${RS().length}</b>Rooms</div>`:''}</div>
   <div class="row"><button data-a="meas">Enter Wall Measurements</button><button data-a="walls">${wallMode?'Done with Walls':'Drag Walls by Hand'}</button></div>
-  <div class="f" style="margin-top:12px"><label>Chair Space Behind Each Desk<input data-f="clr" value="${fv(S.clr)}"></label><label>Wall Height (Pshooter)<input data-f="wh" value="${fv(WALLH())}"></label><label>Wall Color (Pshooter)<select data-f="wc">${colOpts(WALLC,S.wc||'','Light Grey')}</select></label><label>Floor (Pshooter)<select data-f="fc">${colOpts(Object.keys(FLOORS),S.fc||'','Dark',FLOORS)}</select></label></div>
+  <div class="f" style="margin-top:12px"><label>Chair Space Behind Each Desk<input data-f="clr" value="${fv(S.clr)}"></label><label>Wall Height (3D)<input data-f="wh" value="${fv(WALLH())}"></label><label>Wall Color (3D)<select data-f="wc">${colOpts(WALLC,S.wc||'','Light Grey')}</select></label><label>Floor (3D)<select data-f="fc">${colOpts(Object.keys(FLOORS),S.fc||'','Dark',FLOORS)}</select></label></div>
   <p class="note">Tap a desk, door, outlet or wall to change it. ${EX().hint}</p>`}
- else if(sel.k==='desk'&&o){h=`<h2>Desk</h2><div class="f"><label class="full">Name<input data-f="name" value="${esc(o.name)}"></label><label>Width (Side to Side)<input data-f="w" value="${fv(o.w)}"></label><label>Depth (Front to Back)<input data-f="d" value="${fv(o.d)}"></label><label>Rotation in Degrees<input data-f="rot" inputmode="decimal" value="${Math.round(o.rot*10)/10}"></label><label>Height (Pshooter)<input data-f="oh" value="${fv(DESKH(o))}"></label><label>Color (3D)<select data-f="oc">${colOpts(OBJC,o.c||'','Default')}</select></label><label>Monitors (Pshooter)<select data-f="mon">${[[0,'None'],[1,'One'],[2,'Two']].map(([v,l])=>`<option value="${v}"${(o.mon==null?1:o.mon)===v?' selected':''}>${l}</option>`).join('')}</select></label></div>
+ else if(sel.k==='desk'&&o){h=`<h2>Desk</h2><div class="f"><label class="full">Name<input data-f="name" value="${esc(o.name)}"></label><label>Width (Side to Side)<input data-f="w" value="${fv(o.w)}"></label><label>Depth (Front to Back)<input data-f="d" value="${fv(o.d)}"></label><label>Rotation in Degrees<input data-f="rot" inputmode="decimal" value="${Math.round(o.rot*10)/10}"></label><label>Height (3D)<input data-f="oh" value="${fv(DESKH(o))}"></label><label>Color (3D)<select data-f="oc">${colOpts(OBJC,o.c||'','Default')}</select></label><label>Monitors (3D)<select data-f="mon">${[[0,'None'],[1,'One'],[2,'Two']].map(([v,l])=>`<option value="${v}"${(o.mon==null?1:o.mon)===v?' selected':''}>${l}</option>`).join('')}</select></label></div>
   <div class="chips">${PRE.map(([w,d])=>`<button data-a="pre" data-w="${w}" data-d="${d}">${MET()?`${Math.round(w*2.54)} × ${Math.round(d*2.54)} cm`:`${w}″ × ${d}″`}</button>`).join('')}</div>
   <label class="chk"><input type="checkbox" data-f="chair"${o.chair!==false?' checked':''}>Chair Space Behind This Desk</label>
   <div class="row"><button data-a="r90">Rotate 90°</button><button data-a="dup">Duplicate</button><button data-a="del" class="danger">Delete</button></div>
   ${linkUI(o)}
   <p class="note">The thick edge is the front, where you sit; the dashed box is chair space. Drag the grey dot to rotate. Desks snap flush to walls and other desks.</p>`}
- else if(sel.k==='item'&&o){h=`<h2>Object</h2><div class="f"><label class="full">Name<input data-f="name" value="${esc(o.name)}"></label><label>Width<input data-f="w" value="${fv(o.w)}"></label><label>Depth<input data-f="d" value="${fv(o.d)}"></label><label>Shape<select data-f="shape">${SHAPES.map(([k,l])=>`<option value="${k}"${SH(o.shape)[0]===k?' selected':''}>${l}</option>`).join('')}</select></label><label>Color (3D)<select data-f="oc">${colOpts(OBJC,o.c||'','Default')}</select></label><label>Rotation in Degrees<input data-f="rot" inputmode="decimal" value="${Math.round(o.rot*10)/10}"></label><label>Height (Pshooter)<input data-f="oh" value="${fv(ITEMH(o))}"></label></div>
+ else if(sel.k==='item'&&o){h=`<h2>Object</h2><div class="f"><label class="full">Name<input data-f="name" value="${esc(o.name)}"></label><label>Width<input data-f="w" value="${fv(o.w)}"></label><label>Depth<input data-f="d" value="${fv(o.d)}"></label><label>Shape<select data-f="shape">${SHAPES.map(([k,l])=>`<option value="${k}"${SH(o.shape)[0]===k?' selected':''}>${l}</option>`).join('')}</select></label><label>Color (3D)<select data-f="oc">${colOpts(OBJC,o.c||'','Default')}</select></label><label>Rotation in Degrees<input data-f="rot" inputmode="decimal" value="${Math.round(o.rot*10)/10}"></label><label>Height (3D)<input data-f="oh" value="${fv(ITEMH(o))}"></label></div>
   <div class="row"><button data-a="r90">Rotate 90°</button><button data-a="dup">Duplicate</button><button data-a="del" class="danger">Delete</button></div>
   <p class="note">Changes here affect only this object. To place another, use Custom at the top.</p>`}
  else if(sel.k==='door'&&o){const w=WS[o.wall],t=w?clampT(o,w,Math.min(o.w/2,w.L/2))-o.w/2:0;
@@ -835,8 +836,9 @@ function act(a,b){const o=selObj();
   case'rotl':case'rotr':rotPlan(a==='rotr'?1:-1);fit();break;
   case'walls':if(view3)setView3(false);wallMode=!wallMode;if(!wallMode&&sel&&sel.k==='vert')sel=null;all();return;
   case'undo':doUndo();return;case'redo':doRedo();return;
-  case'v3':if(!view3&&probs().length){showProbs();return}setView3(!view3);return;
-  case'v3go':closeDlg();setView3(true);return;
+  case'v3':setView3(!view3);return;
+  case'psh':if(view3&&cam3&&cam3.walk){walk3(false);return}if(probs().length){showProbs();return}startPsh();return;
+  case'v3go':closeDlg();startPsh();return;
   case'goto':goTo(+b.dataset.k);return;
   case'gapw':case'gapo':{const i=sel&&sel.i;if(i==null||S.open[i]!==2)return;topo(()=>{S.open[i]=a==='gapo'});break}
   case'clrp':delete paint3[P.tab];balls3.length=0;drops3.length=0;pend3.length=0;$('#clrp').hidden=true;r3();return;
@@ -845,7 +847,7 @@ function act(a,b){const o=selObj();
   case'expm':expOpen($('#expm').hidden);return;
   case'exglb':expOpen(false);saveBlob(glb3(),fileName3('glb'));return;
   case'exstl':expOpen(false);saveBlob(stl3(),fileName3('stl'));return;
-  case'fit':if(view3){if(cam3&&cam3.walk)walk3(false);fit3(false);r3();return}fit();draw();return;
+  case'fit':if(view3){if(cam3&&cam3.walk){walkBack=false;walk3(false)}fit3(false);r3();return}fit();draw();return;
   case'zin':case'zout':if(view3&&cam3.walk){step3(a==='zin'?24:-24,0);return}if(view3){cam3.dist=clampD(cam3.dist*(a==='zin'?.8:1.25));r3();return}{const r=svg.getBoundingClientRect();zoomAt([vb.x+vb.w/2,vb.y+vb.h/2],a==='zin'?.8:1.25,r.width/2,r.height/2);return}
   case'desel':sel=null;all();return;
   case'r15':if(o&&(sel.k==='desk'||sel.k==='item')){const da=+b.dataset.d||15,G=sel.k==='desk'?group(o):[o];if(G.length>1)rotGroup(G,gCenter(G),G.map(x=>[x.x,x.y,x.rot]),da);else o.rot=(((o.rot+da)%360)+360)%360}break;
@@ -856,7 +858,7 @@ function act(a,b){const o=selObj();
   case'unlink':if(o){delete o.g;toast(`${o.name} unlinked`)}break;
   case'cmenu':cmenuOpen($('#cmenu').hidden);return;
   case'cnew':{cmenuOpen(false);let n=1;while(P.objs.some(x=>x.name.toLowerCase()==='object '+n))n++;
-   openDlg(`<h2>New Custom Object</h2><div class="f" style="margin-top:10px"><label class="full">Name<input id="cn" maxlength="40" value="Object ${n}"></label><label>Width<input id="cw" value="${fv(12)}"></label><label>Depth<input id="cd" value="${fv(12)}"></label><label>Shape<select id="cs">${SHAPES.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label><label>Color (3D)<select id="cc">${colOpts(OBJC,'','Default')}</select></label><label class="full">Height (Pshooter), Optional<input id="ch" placeholder="Leave blank for the usual height"></label></div><p class="note">It's added to your Custom list and placed in the room. Sizes like ${esc(EX().size)}.</p><div class="row"><button data-a="ccreate" class="p2">Create</button><button data-a="close">Cancel</button></div>`);return}
+   openDlg(`<h2>New Custom Object</h2><div class="f" style="margin-top:10px"><label class="full">Name<input id="cn" maxlength="40" value="Object ${n}"></label><label>Width<input id="cw" value="${fv(12)}"></label><label>Depth<input id="cd" value="${fv(12)}"></label><label>Shape<select id="cs">${SHAPES.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label><label>Color (3D)<select id="cc">${colOpts(OBJC,'','Default')}</select></label><label class="full">Height (3D), Optional<input id="ch" placeholder="Leave blank for the usual height"></label></div><p class="note">It's added to your Custom list and placed in the room. Sizes like ${esc(EX().size)}.</p><div class="row"><button data-a="ccreate" class="p2">Create</button><button data-a="close">Cancel</button></div>`);return}
   case'ccreate':{const nm=$('#cn').value.trim().slice(0,40),w=parse($('#cw').value),dd=parse($('#cd').value);if(!nm){toast('Give the object a name.');return}if(!(w>0&&dd>0)){toast(`Try sizes like ${EX().size}.`);return}
    if(P.objs.some(x=>x.name.toLowerCase()===nm.toLowerCase())){toast('You already have an object with that name.');return}
    const lib={id:uid('c'),name:nm,w,d:dd,shape:SH($('#cs').value)[0]},hh=parse($('#ch').value);if($('#ch').value.trim()&&!(hh>0)){toast(`Try a height like ${MET()?'75 cm':'30'}`);return}if(hh>0)lib.h=hh;if(COLS[$('#cc').value])lib.c=$('#cc').value;P.objs.push(lib);closeDlg();placeItem(lib);break}
@@ -993,7 +995,7 @@ document.addEventListener('keydown',e=>{
 const DOORH=80,WALLT=4.5,WALLH=()=>S.h>0?S.h:96,DESKH=d=>d.h>0?d.h:29,ITEMH=o=>o.h>0?o.h:SH(o.shape)[3];
 let gl3=null,cv3=null,pr3=null,buf3=null,raf3=0,cam3=null,ptr3=new Map(),drag3=null;
 function r3(){if(view3&&!raf3)raf3=requestAnimationFrame(()=>{raf3=0;render3()})}
-function init3(){if(gl3)return true;cv3=document.createElement('canvas');cv3.id='plan3';cv3.setAttribute('aria-label','Pshooter view of the room');cv3.hidden=true;$('.stage').insertBefore(cv3,svg.nextSibling);
+function init3(){if(gl3)return true;cv3=document.createElement('canvas');cv3.id='plan3';cv3.setAttribute('aria-label','3D view of the room');cv3.hidden=true;$('.stage').insertBefore(cv3,svg.nextSibling);
  gl3=cv3.getContext('webgl',{antialias:true})||cv3.getContext('experimental-webgl');if(!gl3){cv3.remove();cv3=null;return false}
  const sh=(t,src)=>{const s=gl3.createShader(t);gl3.shaderSource(s,src);gl3.compileShader(s);return s};
  pr3=gl3.createProgram();
@@ -1299,19 +1301,23 @@ function okPos3(x,z,bl){if(!inRooms([x,z]))return false;
 /* move by fw (forward) and st (right) inches; slides along whatever it bumps into. If you start inside furniture, only walls stop you. */
 function step3(fw,st){const sy=Math.sin(cam3.yaw),cy=Math.cos(cam3.yaw),p=cam3.p,nx=p[0]-sy*fw+cy*st,nz=p[2]-cy*fw-sy*st,bl=blocks3(),B=okPos3(p[0],p[2],bl)?bl:null;
  let ok=true;if(okPos3(nx,nz,B)){p[0]=nx;p[2]=nz}else if(okPos3(nx,p[2],B))p[0]=nx;else if(okPos3(p[0],nz,B))p[2]=nz;else ok=false;r3();return ok}
+/* Pshooter (toolbar) = walk through; it returns you to the Pschematics view you came from (2D blueprint or 3D) */
+let walkBack=false;
+function pshBtn(w){const b=$('#v3b');b.textContent=w?'Pschematics':'Pshooter';b.setAttribute('aria-pressed',String(w));b.setAttribute('aria-label',w?'Back to Pschematics':'Open Pshooter (walk through)')}
+function startPsh(){const from2=!view3;if(from2)setView3(true);if(!view3)return;walk3(true);if(cam3&&cam3.walk)walkBack=from2;else if(from2)setView3(false)}
 function walk3(on){if(!view3)return;refresh();
  if(on&&!cam3.walk){const o={...cam3};let x,z,yaw=0;const d=S.doors.find(o=>!S.open[o.wall]&&doorG(o));
   if(d){const g=doorG(d),w=WS[d.wall];x=g.c[0]+w.n[0]*30;z=g.c[1]+w.n[1]*30;yaw=Math.atan2(-w.n[0],-w.n[1])}
   const bl=blocks3();if(x==null||!okPos3(x,z,bl)){const b=bounds3(),c=[(b.x0+b.x1)/2,(b.z0+b.z1)/2];let best=null,bd=1e9;for(let gx=b.x0;gx<=b.x1;gx+=6)for(let gz=b.z0;gz<=b.z1;gz+=6)if(okPos3(gx,gz,bl)){const dd=Math.hypot(gx-c[0],gz-c[1]);if(dd<bd){bd=dd;best=[gx,gz]}}if(!best){toast('There is no room to stand in this layout.');return}[x,z]=best}
   cam3={walk:true,p:[x,EYE3(),z],yaw,pitch:0.05,orbit:o};vel3=[0,0];joy3=[0,0]}
  else if(!on&&cam3.walk){cam3=cam3.orbit||cam3;if(locked3())document.exitPointerLock()}
- const w=!!cam3.walk;$('#wkb').textContent=w?'Stop Walking':'Walk Through';$('#wkb').setAttribute('aria-pressed',String(w));$('.stage').classList.toggle('walking',w);keys3.clear();
+ const w=!!cam3.walk;pshBtn(w);if(!w&&walkBack){walkBack=false;setTimeout(()=>{if(view3&&!(cam3&&cam3.walk))setView3(false)})}$('.stage').classList.toggle('walking',w);keys3.clear();
  if(w&&lockOK3())lock3();ui3w();hint3();r3()}
 function lock3(){try{const r=cv3.requestPointerLock();if(r&&r.catch)r.catch(()=>{lockFail3=true;ui3w()})}catch(e){lockFail3=true}}
 function ui3w(){const w=!!(view3&&cam3&&cam3.walk);$('#xhair').hidden=!w;$('#wjoy').hidden=!(w&&COARSE.matches);$('#wfire').hidden=!(w&&COARSE.matches);$('#clrp').hidden=!tabPaint3().length;$('#wlock').hidden=!(w&&lockOK3()&&!locked3());if(!w){joy3=[0,0];$('#wjoy .knob').style.transform=''}}
 document.addEventListener('pointerlockchange',()=>{if(locked3())skip3=2;ui3w();hint3()});document.addEventListener('pointerlockerror',()=>{lockFail3=true;ui3w();hint3()});
 document.addEventListener('mousemove',e=>{if(!locked3()||!cam3||!cam3.walk)return;/* ignore the first moves after locking and any big jumps (browsers sometimes send one) */if(skip3>0){skip3--;return}if(Math.abs(e.movementX)>250||Math.abs(e.movementY)>250)return;cam3.yaw-=e.movementX*0.0022;cam3.pitch=Math.max(-1.45,Math.min(1.45,cam3.pitch+e.movementY*0.0022));r3()});
-function hint3(){selbar3();$('#hint').textContent=cam3&&cam3.walk?(locked3()?'Walking: move the mouse to look, click or Space to shoot paint. W A S D or the arrow keys to move, Shift to run, Q/E to turn. Esc frees the mouse.':COARSE.matches?'Walking: use the joystick to move, drag to look around, Fire to shoot paint.':'Walking: '+(lockOK3()?'click the view to look with the mouse':'drag to look around, click to shoot paint')+'. Space shoots paint. W A S D or the arrow keys to move, Shift to run, Q/E to turn. Esc to stop.'):'Pshooter: click something to select it and drag to move it. Drag empty space to turn; right-drag or two fingers to move; scroll or pinch to zoom.'}
+function hint3(){selbar3();$('#hint').textContent=cam3&&cam3.walk?(locked3()?'Walking: move the mouse to look, click or Space to shoot paint. W A S D or the arrow keys to move, Shift to run, Q/E to turn. Esc frees the mouse.':COARSE.matches?'Walking: use the joystick to move, drag to look around, Fire to shoot paint.':'Walking: '+(lockOK3()?'click the view to look with the mouse':'drag to look around, click to shoot paint')+'. Space shoots paint. W A S D or the arrow keys to move, Shift to run, Q/E to turn. Esc to stop.'):'3D view: click something to select it and drag to move it. Drag empty space to turn; right-drag or two fingers to move; scroll or pinch to zoom.'}
 function walkLoop(ts){walkRaf=0;if(!view3||!cam3||!cam3.walk){walkT=0;vel3=[0,0];return}const dt=walkT?Math.min(0.05,(ts-walkT)/1000):0.016;walkT=ts;
  let fw=(keys3.has('f')?1:0)-(keys3.has('b')?1:0)-joy3[1],st=(keys3.has('sr')?1:0)-(keys3.has('sl')?1:0)+joy3[0];const m=Math.hypot(fw,st);if(m>1){fw/=m;st/=m}
  const sp=keys3.has('run')?120:60,k=Math.min(1,dt*10),tn=(keys3.has('r')?1:0)-(keys3.has('l')?1:0);vel3=[vel3[0]+(fw*sp-vel3[0])*k,vel3[1]+(st*sp-vel3[1])*k];
@@ -1353,10 +1359,10 @@ function stl3(){const T=tris3(),n=T.length/27,buf=new ArrayBuffer(84+n*50),dv=ne
  return new Blob([buf],{type:'model/stl'})}
 function expOpen(o){const m=$('#expm'),b=$('#exb');m.hidden=!o;b.setAttribute('aria-expanded',String(!!o));if(o)m.querySelector('.mi').focus()}
 document.addEventListener('pointerdown',e=>{if(!$('#expm').hidden&&!e.target.closest('#expm,#exb'))expOpen(false)});
-function setView3(on){if(on){draft=null;rmenu()}if(on&&!init3()){toast("Pshooter needs WebGL, which is turned off in this browser.");on=false}
+function setView3(on){if(on){draft=null;rmenu()}if(!on)walkBack=false;if(on&&!init3()){toast("3D needs WebGL, which is turned off in this browser.");on=false}
  if(!on&&cam3&&cam3.walk)cam3=cam3.orbit||cam3;
- view3=!!on;if(view3&&wallMode){wallMode=false}$('#v3bar').hidden=!view3;$('#selbar').hidden=true;$('#wjoy').hidden=true;$('#wfire').hidden=true;$('#xhair').hidden=true;$('#clrp').hidden=!tabPaint3().length;$('#wlock').hidden=true;if(locked3())document.exitPointerLock();$('.stage').classList.remove('walking');keys3.clear();expOpen(false);$('#wkb').textContent='Walk Through';$('#wkb').setAttribute('aria-pressed','false');svg.style.display=view3?'none':'';if(cv3)cv3.hidden=!view3;
- const b=$('#v3b');b.textContent=view3?'Pschematics':'Pshooter';b.setAttribute('aria-label',view3?'Back to Pschematics':'Open Pshooter');b.setAttribute('aria-pressed',String(view3));
+ view3=!!on;if(view3&&wallMode){wallMode=false}$('#v3bar').hidden=!view3;$('#selbar').hidden=true;$('#wjoy').hidden=true;$('#wfire').hidden=true;$('#xhair').hidden=true;$('#clrp').hidden=!tabPaint3().length;$('#wlock').hidden=true;if(locked3())document.exitPointerLock();$('.stage').classList.remove('walking');keys3.clear();expOpen(false);pshBtn(false);svg.style.display=view3?'none':'';if(cv3)cv3.hidden=!view3;
+ $('#d3b').textContent=view3?'2D':'3D';$('#d3b').setAttribute('aria-pressed',String(view3));$('#d3b').setAttribute('aria-label',view3?'Back to 2D':'3D view');
  if(view3){fit3(false);r3()}all()}
 /* phone layout: switched on for small screens */
 /* legend dropdown under the Fit button; sized to stay inside the plan area */
