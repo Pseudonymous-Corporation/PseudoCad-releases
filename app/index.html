@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PseudoCad</title>
-<meta name="pseudocad-version" content="0.54">
+<meta name="pseudocad-version" content="0.55">
 <meta name="pseudocad-token" content="">
 <meta name="pseudocad-scheme" content="2">
 <link rel="manifest" href="manifest.webmanifest">
@@ -70,7 +70,7 @@ header p{margin:0;font-size:13px;font-family:var(--mono);color:var(--mut)}
 .bar .upd.new{background:var(--or);border-color:var(--or);color:#fff}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none}
 </style>
-<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.54</p></div>
+<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.55</p></div>
 <div id="menu" class="menu" role="menu" hidden></div>
 <div id="cmenu" class="menu" role="menu" hidden></div>
 <div id="tmenu" class="menu" role="menu" hidden></div>
@@ -178,7 +178,7 @@ body.ph .selbar{bottom:8px;flex-wrap:nowrap;gap:4px;padding:4px}body.ph .selbar 
 <div class="zoom"><button id="d3b" class="d3b" data-a="v3" aria-pressed="false" aria-label="3D view">3D</button><button data-a="zin" aria-label="Zoom in">+</button><button data-a="zout" aria-label="Zoom out">−</button><button data-a="fit" aria-label="Fit room" style="font-size:14px">Fit</button><button id="lgb" class="lgb" data-a="legm" aria-haspopup="true" aria-expanded="false" aria-controls="legm">Legend ▾</button>
 <section id="legm" class="legend legm" aria-label="Legend" hidden><div id="leg"></div><p class="note">Tap a utility to hide or show it on the plan, or use the Utilities switch for all three. Hidden utilities still count in the layout check.</p></section></div>
 <div class="v3bar" id="v3bar" hidden><button id="npcb" data-a="npc" hidden>Spawn NPC</button><button data-a="pic">Save Picture</button><button id="clrp" data-a="clrp" hidden>Clear Paint</button><button id="exb" data-a="expm" aria-haspopup="menu" aria-expanded="false" aria-controls="expm">Export ▾</button>
-<div id="expm" class="menu expm" role="menu" hidden><button class="mi" role="menuitem" data-a="exglb"><span>3D Model (.glb)<small>With colors. Opens in Blender, Windows 3D Viewer and most 3D apps. Meters.</small></span></button><button class="mi" role="menuitem" data-a="exstl"><span>Shape Only (.stl)<small>No colors. Works in nearly any 3D app, including SketchUp. Millimeters.</small></span></button></div></div>
+<div id="expm" class="menu expm" role="menu" hidden><button class="mi" role="menuitem" data-a="exglb"><span>3D Model (.glb)<small>With colors. Opens in Blender, Windows 3D Viewer and most 3D apps. Meters.</small></span></button><button class="mi" role="menuitem" data-a="exstl"><span>Shape Only (.stl)<small>No colors. Works in nearly any 3D app, including SketchUp. Millimeters.</small></span></button><button class="mi" role="menuitem" data-a="exlvl"><span>Pshooter Level (.pslevel)<small>For the PseudoCad game (Godot). Walls, doors, desks and objects, ready to play.</small></span></button></div></div>
 <div id="rmenu" class="menu rmenu" role="menu" hidden><button class="mi" role="menuitem" data-a="rdot">Place Dot</button></div><div class="selbar" id="dbar" hidden><span id="dcount"></span><button data-a="dundo">Undo Corner</button><button data-a="dclose" id="dcl">Close Room</button><button data-a="dopen" id="dop">Leave Last Side Open</button><button data-a="dcancel" class="danger">Cancel</button></div><div class="selbar" id="selbar" hidden><span id="selname"></span><button data-a="r15" data-d="-15" aria-label="Rotate left 15 degrees">↺ 15°</button><button data-a="r15" data-d="15" aria-label="Rotate right 15 degrees">↻ 15°</button><button data-a="dup">Duplicate</button><button data-a="del" class="danger">Delete</button></div>
 <div class="xhair" id="xhair" hidden></div><div class="hitm" id="hitm" hidden><i></i><i></i><i></i><i></i></div><div class="wlock" id="wlock" hidden><b>Click to Look Around</b><span>W A S D or arrows to move · Shift to run · N spawns an NPC · Esc frees the mouse</span></div>
 <div class="hud" id="hud" hidden><div class="wzone" id="wzone" aria-label="Move: put your left thumb down anywhere here and drag"></div><div class="wjoy" id="wjoy"><div class="knob"></div></div><button class="hb wexit" data-a="psh" aria-label="Exit Pshooter">✕ Exit</button><button class="hb wclr" data-a="clrp">Clear Paint</button><button class="hb wnpc" data-a="npc">Spawn NPC</button><button class="hb wcr" id="wcr" aria-pressed="false">Crouch</button><button class="wfire" id="wfire" aria-label="Fire: hold to keep shooting, drag to aim">Fire</button><button class="wfire wfire2" id="wfire2" aria-label="Fire">Fire</button><div class="wrot" id="wrot" hidden>Turn your phone sideways for the best view</div></div>
@@ -862,6 +862,7 @@ function act(a,b){const o=selObj();
   case'expm':expOpen($('#expm').hidden);return;
   case'exglb':expOpen(false);saveBlob(glb3(),fileName3('glb'));return;
   case'exstl':expOpen(false);saveBlob(stl3(),fileName3('stl'));return;
+  case'exlvl':expOpen(false);saveBlob(new Blob([JSON.stringify(level3(),null,1)],{type:'application/json'}),fileName3('pslevel'));return;
   case'fit':if(view3){if(cam3&&cam3.walk){walkBack=false;walk3(false)}fit3(false);r3();return}fit();draw();return;
   case'zin':case'zout':if(view3&&cam3.walk){step3(a==='zin'?24:-24,0);return}if(view3){cam3.dist=clampD(cam3.dist*(a==='zin'?.8:1.25));r3();return}{const r=svg.getBoundingClientRect();zoomAt([vb.x+vb.w/2,vb.y+vb.h/2],a==='zin'?.8:1.25,r.width/2,r.height/2);return}
   case'desel':sel=null;all();return;
@@ -1120,6 +1121,7 @@ function build3(opt){refresh();const eye=opt.eye||[0,1e6,0],T=[],Ln=[],X=[],XL=[
   const P0=t=>add(w.a,mul(w.u,t)),O=t=>t<=0.001?outS[i]:t>=w.L-0.001?outE[i]:add(P0(t),mul(w.n,-WALLT)),H=WALLT/2;
   for(const sp of SP[i]){const sh=sp.sh,ws=wsel||(sh&&opt.sel&&sel&&sel.k==='wall'&&sel.i===sp.j);
   const piece=(t0,t1,y0,y1)=>{if(t1-t0<0.01||y1-y0<0.01)return;const f=sh?[add(P0(t0),mul(w.n,H)),add(P0(t1),mul(w.n,H)),add(P0(t1),mul(w.n,-H)),add(P0(t0),mul(w.n,-H))]:[P0(t0),P0(t1),O(t1),O(t0)];
+   if(opt.pieces){opt.pieces.push({wall:i,foot:f.map(q=>[+q[0].toFixed(3),+q[1].toFixed(3)]),y0:+y0.toFixed(3),y1:+y1.toFixed(3),shared:!!sh});return}
    if(facing&&!sh){const ec=ws?cR:cGhost;for(const y of[y0,y1])line([f[0][0],y,f[0][1]],[f[1][0],y,f[1][1]],ec);line([f[0][0],y0,f[0][1]],[f[0][0],y1,f[0][1]],ec);line([f[1][0],y0,f[1][1]],[f[1][0],y1,f[1][1]],ec)}
    else prism(f,y0,y1,cW,ws?cR:cWe)};
   let t=sp.t0;for(const[g0,g1]of sp.gaps){if(g1<=sp.t0||g0>=sp.t1)continue;const a=Math.max(g0,t),b=Math.min(g1,sp.t1);if(b<=a)continue;piece(t,a,0,WH);piece(a,b,Math.min(DOORH,WH),WH);t=b}piece(t,sp.t1,0,WH)}});
@@ -1452,10 +1454,28 @@ function step3(fw,st){const sy=Math.sin(cam3.yaw),cy=Math.cos(cam3.yaw),p=cam3.p
 let walkBack=false;
 function pshBtn(w){const b=$('#v3b');b.textContent=w?'Pschematics':'Pshooter';b.setAttribute('aria-pressed',String(w));b.setAttribute('aria-label',w?'Back to Pschematics':'Open Pshooter (walk through)')}
 function startPsh(){if(COARSE.matches){try{const d=document.documentElement;if(d.requestFullscreen&&!document.fullscreenElement)d.requestFullscreen({navigationUI:'hide'}).then(()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(_){}}).catch(()=>{})}catch(_){}}const from2=!view3;if(from2)setView3(true);if(!view3)return;walk3(true);if(cam3&&cam3.walk)walkBack=from2;else if(from2)setView3(false)}
+/* where walking starts: just inside the first door, else the open spot nearest the middle. yaw: forward = (-sin yaw, -cos yaw) */
+function walkStart3(){refresh();let x,z,yaw=0;const d=S.doors.find(o=>!S.open[o.wall]&&doorG(o));
+ if(d){const g=doorG(d),w=WS[d.wall];x=g.c[0]+w.n[0]*30;z=g.c[1]+w.n[1]*30;yaw=Math.atan2(-w.n[0],-w.n[1])}
+ const bl=blocks3();if(x==null||!okPos3(x,z,bl)){const b=bounds3(),c=[(b.x0+b.x1)/2,(b.z0+b.z1)/2];let best=null,bd=1e9;for(let gx=b.x0;gx<=b.x1;gx+=6)for(let gz=b.z0;gz<=b.z1;gz+=6)if(okPos3(gx,gz,bl)){const dd=Math.hypot(gx-c[0],gz-c[1]);if(dd<bd){bd=dd;best=[gx,gz]}}if(!best)return null;[x,z]=best}
+ return{x,z,yaw}}
+/* Pshooter level file (.pslevel, JSON) for the PseudoCad game engine. Spec: docs/level-format.md in the source repo.
+   Inches; plan x -> x, plan y -> z, up = y. Everything the game needs is precomputed here so the engine never re-implements PseudoCad's rules. */
+function level3(){refresh();const r3_=v=>+(+v).toFixed(3),pt=p=>[r3_(p[0]),r3_(p[1])],hx=(k,def)=>k&&COLS[k]?COLS[k][1]:def;
+ const pieces=[];build3({cut:false,grid:false,sel:false,pieces});
+ const rooms=polys().map((P,r)=>{let s0=0;for(let k=0;k<r;k++)s0+=RS()[k];return{corners:P.map(pt),sides:P.map((_,j)=>{const v=S.open[s0+j];return v===2?'gap':v===3?'shared':v?'open':'wall'}),floor:P.length>2&&!gapIn(r)}});
+ const doors=S.doors.map(o=>{const g=doorG(o),w=WS[o.wall];if(!g||!w)return null;return{center:pt(g.c),width:r3_(o.w),height:DOORH,along:pt(w.u),into:pt(o.swing==='out'?mul(w.n,-1):w.n),hinge:o.hinge?'end':'start',swing:o.swing==='out'?'out':'in'}}).filter(Boolean);
+ const outlets=S.outlets.map(o=>{const w=WS[o.wall];if(!w)return null;const c=add(w.a,mul(w.u,Math.min(o.t,w.L)));return{pos:pt(c),facing:pt(w.n),kind:o.kind||'power',y0:12,y1:17}}).filter(Boolean);
+ const desks=S.desks.map(d=>({name:d.name,pos:pt([d.x,d.y]),w:r3_(d.w),d:r3_(d.d),rot:r3_(d.rot||0),h:DESKH(d),color:hx(d.c,'#2a2a2a'),monitors:d.mon==null?1:d.mon,chair:d.chair!==false,chairSpace:r3_(S.clr)}));
+ const objects=(S.items||[]).map(o=>({name:o.name,shape:o.shape||'box',pos:pt([o.x,o.y]),w:r3_(o.w),d:r3_(o.d),rot:r3_(o.rot||0),h:ITEMH(o),color:hx(o.c,'#202020')}));
+ const st=walkStart3();
+ return{format:'pseudocad-level',version:1,app:'PseudoCad '+(document.querySelector('meta[name=pseudocad-version]')||{}).content,name:curTab().name,
+  units:'inches',axes:'x = plan x (right), z = plan y (down the plan), y = up. rot is degrees on the plan; in a y-up engine use yaw = -rot.',
+  wallHeight:WALLH(),wallThickness:WALLT,doorHeight:DOORH,wallColor:hx(S.wc,'#d6d6d6'),floorColor:S.fc&&FLOORS[S.fc]?FLOORS[S.fc][1]:'#121212',
+  spawn:st?{pos:pt([st.x,st.z]),facing:pt([-Math.sin(st.yaw),-Math.cos(st.yaw)])}:null,
+  rooms,wallPieces:pieces,doors,outlets,desks,objects,layout:JSON.parse(JSON.stringify(S))}}
 function walk3(on){if(!view3)return;refresh();
- if(on&&!cam3.walk){const o={...cam3};let x,z,yaw=0;const d=S.doors.find(o=>!S.open[o.wall]&&doorG(o));
-  if(d){const g=doorG(d),w=WS[d.wall];x=g.c[0]+w.n[0]*30;z=g.c[1]+w.n[1]*30;yaw=Math.atan2(-w.n[0],-w.n[1])}
-  const bl=blocks3();if(x==null||!okPos3(x,z,bl)){const b=bounds3(),c=[(b.x0+b.x1)/2,(b.z0+b.z1)/2];let best=null,bd=1e9;for(let gx=b.x0;gx<=b.x1;gx+=6)for(let gz=b.z0;gz<=b.z1;gz+=6)if(okPos3(gx,gz,bl)){const dd=Math.hypot(gx-c[0],gz-c[1]);if(dd<bd){bd=dd;best=[gx,gz]}}if(!best){toast('There is no room to stand in this layout.');return}[x,z]=best}
+ if(on&&!cam3.walk){const o={...cam3},st=walkStart3();if(!st){toast('There is no room to stand in this layout.');return}let{x,z,yaw}=st;
   cam3={walk:true,p:[x,EYE3(),z],yaw,pitch:0.05,orbit:o};vel3=[0,0];joy3=[0,0]}
  else if(!on&&cam3.walk){npc3.length=0;cam3=cam3.orbit||cam3;if(locked3())document.exitPointerLock()}
  const w=!!cam3.walk;pshBtn(w);if(!w&&walkBack){walkBack=false;setTimeout(()=>{if(view3&&!(cam3&&cam3.walk))setView3(false)})}$('.stage').classList.toggle('walking',w);keys3.clear();

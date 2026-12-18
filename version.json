@@ -1,6 +1,6 @@
 {
-  "version": "0.54",
-  "notes": "New in 0.54: an M16-style paintball gun in your hands, realistic running NPCs with 100 health and double-damage headshots, and you can walk through doorways.",
+  "version": "0.55",
+  "notes": "New in 0.55: export any layout as a Pshooter level for the upcoming PseudoCad game.",
   "history": [
     {
       "version": "0.04",
@@ -371,6 +371,12 @@
         "You can now walk through doorways into the next room in Pshooter.",
         "NPCs look like real people (random clothes, skin and hair) and run with moving arms and legs. They have 100 health: body hits take 20, headshots take 40. Paint stays where it hits them, and the crosshair shows a hit marker (red for headshots).",
         "You now hold an M16-style paintball gun in Pshooter. It kicks when you shoot and moves as you walk."
+      ]
+    },
+    {
+      "version": "0.55",
+      "changes": [
+        "In the 3D view, Export now has Pshooter Level (.pslevel). It saves the layout's walls, doors, desks and objects for the PseudoCad game that's being built."
       ]
     }
   ]
