@@ -1,6 +1,6 @@
 {
-  "version": "0.45",
-  "notes": "New in 0.45: in 3D, power + network outlets are light blue with yellow stripes, and hidden outlets show through in their own colors.",
+  "version": "0.46",
+  "notes": "New in 0.46: Walk Through now controls like a first-person game.",
   "history": [
     {
       "version": "0.04",
@@ -304,6 +304,14 @@
       "version": "0.45",
       "changes": [
         "In 3D, power + network outlets are light blue with yellow stripes, and when they're hidden behind something they show through with the same stripes."
+      ]
+    },
+    {
+      "version": "0.46",
+      "changes": [
+        "Walk Through now works like a first-person game: click the view and move the mouse to look around (Esc frees the mouse, Esc again stops walking). W A S D or the arrow keys walk and step sideways, Shift runs, Q and E turn.",
+        "Movement speeds up and slows down smoothly, there's a crosshair and a wider view, and you bump into desks, chairs and furniture instead of walking through them.",
+        "On phones, a joystick at the bottom left moves you and dragging anywhere else looks around."
       ]
     }
   ]
