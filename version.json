@@ -1,6 +1,6 @@
 {
-  "version": "0.52",
-  "notes": "New in 0.52: Pshooter on phones now plays like a phone shooter game: full screen, thumb joystick, hold-to-fire, sprint and crouch.",
+  "version": "0.53",
+  "notes": "New in 0.53: spawn NPCs in Pshooter and take them out with 5 paintball hits.",
   "history": [
     {
       "version": "0.04",
@@ -357,6 +357,12 @@
       "version": "0.52",
       "changes": [
         "Pshooter on phones fills the whole screen with game-style controls: put your left thumb down anywhere on the left to move (push past the ring upward to sprint), drag with your right thumb to look, hold Fire to keep shooting and drag on it to aim. Also a second Fire button on the left, Crouch, and Exit."
+      ]
+    },
+    {
+      "version": "0.53",
+      "changes": [
+        "Pshooter has a Spawn NPC button (or press N): a character runs around the room. Each paintball hit paints the part it hits and knocks off one of its 5 health bars; at 5 hits it falls over and leaves a paint puddle."
       ]
     }
   ]

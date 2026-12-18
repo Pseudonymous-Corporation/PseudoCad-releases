@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PseudoCad</title>
-<meta name="pseudocad-version" content="0.52">
+<meta name="pseudocad-version" content="0.53">
 <meta name="pseudocad-token" content="">
 <meta name="pseudocad-scheme" content="2">
 <link rel="manifest" href="manifest.webmanifest">
@@ -70,7 +70,7 @@ header p{margin:0;font-size:13px;font-family:var(--mono);color:var(--mut)}
 .bar .upd.new{background:var(--or);border-color:var(--or);color:#fff}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none}
 </style>
-<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.52</p></div>
+<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.53</p></div>
 <div id="menu" class="menu" role="menu" hidden></div>
 <div id="cmenu" class="menu" role="menu" hidden></div>
 <div id="tmenu" class="menu" role="menu" hidden></div>
@@ -150,7 +150,7 @@ main{max-width:1400px;margin:auto;padding-top:4px!important;display:grid;grid-te
 .wfire{position:absolute;right:calc(34px + env(safe-area-inset-right));bottom:calc(34px + env(safe-area-inset-bottom));width:92px;height:92px;min-height:0;border-radius:50%;padding:0;background:rgba(233,9,2,.82);border:3px solid rgba(255,255,255,.9);color:#fff;font-family:var(--hd);font-size:16px}
 .wfire.on{background:#ff2a1f;transform:scale(.94)}.wfire2{right:auto;left:calc(22px + env(safe-area-inset-left));bottom:auto;top:30%;width:64px;height:64px;font-size:13px;opacity:.85}
 .hb{position:absolute;min-height:40px;padding:0 14px;border-radius:20px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.4);color:#fff;font-weight:700;font-size:14px}
-.wexit{left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top))}.wclr{right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top))}
+.wnpc{left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top))}.wexit{left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top))}.wclr{right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top))}
 .wcr{right:calc(140px + env(safe-area-inset-right));bottom:calc(40px + env(safe-area-inset-bottom));width:64px;height:64px;padding:0;border-radius:50%;font-size:12px}.wcr[aria-pressed=true]{background:#fff;color:#000}
 .wrot{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:rgba(0,0,0,.7);border:1px solid #555;color:#fff;font-size:13px;padding:8px 14px;border-radius:14px;white-space:nowrap;pointer-events:none!important}.wrot[hidden]{display:none}
 body.fps{overflow:hidden}body.fps .stage{position:fixed!important;left:0;top:0;width:100vw;height:100vh!important;height:100dvh!important;min-height:0;z-index:60;border-radius:0;border:0;margin:0}
@@ -174,11 +174,11 @@ body.ph .selbar{bottom:8px;flex-wrap:nowrap;gap:4px;padding:4px}body.ph .selbar 
 <div class="left"><div class="stage"><svg id="plan" role="application" aria-label="Floor plan"></svg>
 <div class="zoom"><button id="d3b" class="d3b" data-a="v3" aria-pressed="false" aria-label="3D view">3D</button><button data-a="zin" aria-label="Zoom in">+</button><button data-a="zout" aria-label="Zoom out">−</button><button data-a="fit" aria-label="Fit room" style="font-size:14px">Fit</button><button id="lgb" class="lgb" data-a="legm" aria-haspopup="true" aria-expanded="false" aria-controls="legm">Legend ▾</button>
 <section id="legm" class="legend legm" aria-label="Legend" hidden><div id="leg"></div><p class="note">Tap a utility to hide or show it on the plan, or use the Utilities switch for all three. Hidden utilities still count in the layout check.</p></section></div>
-<div class="v3bar" id="v3bar" hidden><button data-a="pic">Save Picture</button><button id="clrp" data-a="clrp" hidden>Clear Paint</button><button id="exb" data-a="expm" aria-haspopup="menu" aria-expanded="false" aria-controls="expm">Export ▾</button>
+<div class="v3bar" id="v3bar" hidden><button id="npcb" data-a="npc" hidden>Spawn NPC</button><button data-a="pic">Save Picture</button><button id="clrp" data-a="clrp" hidden>Clear Paint</button><button id="exb" data-a="expm" aria-haspopup="menu" aria-expanded="false" aria-controls="expm">Export ▾</button>
 <div id="expm" class="menu expm" role="menu" hidden><button class="mi" role="menuitem" data-a="exglb"><span>3D Model (.glb)<small>With colors. Opens in Blender, Windows 3D Viewer and most 3D apps. Meters.</small></span></button><button class="mi" role="menuitem" data-a="exstl"><span>Shape Only (.stl)<small>No colors. Works in nearly any 3D app, including SketchUp. Millimeters.</small></span></button></div></div>
 <div id="rmenu" class="menu rmenu" role="menu" hidden><button class="mi" role="menuitem" data-a="rdot">Place Dot</button></div><div class="selbar" id="dbar" hidden><span id="dcount"></span><button data-a="dundo">Undo Corner</button><button data-a="dclose" id="dcl">Close Room</button><button data-a="dopen" id="dop">Leave Last Side Open</button><button data-a="dcancel" class="danger">Cancel</button></div><div class="selbar" id="selbar" hidden><span id="selname"></span><button data-a="r15" data-d="-15" aria-label="Rotate left 15 degrees">↺ 15°</button><button data-a="r15" data-d="15" aria-label="Rotate right 15 degrees">↻ 15°</button><button data-a="dup">Duplicate</button><button data-a="del" class="danger">Delete</button></div>
-<div class="xhair" id="xhair" hidden></div><div class="wlock" id="wlock" hidden><b>Click to Look Around</b><span>W A S D or arrows to move · Shift to run · Esc frees the mouse</span></div>
-<div class="hud" id="hud" hidden><div class="wzone" id="wzone" aria-label="Move: put your left thumb down anywhere here and drag"></div><div class="wjoy" id="wjoy"><div class="knob"></div></div><button class="hb wexit" data-a="psh" aria-label="Exit Pshooter">✕ Exit</button><button class="hb wclr" data-a="clrp">Clear Paint</button><button class="hb wcr" id="wcr" aria-pressed="false">Crouch</button><button class="wfire" id="wfire" aria-label="Fire: hold to keep shooting, drag to aim">Fire</button><button class="wfire wfire2" id="wfire2" aria-label="Fire">Fire</button><div class="wrot" id="wrot" hidden>Turn your phone sideways for the best view</div></div>
+<div class="xhair" id="xhair" hidden></div><div class="wlock" id="wlock" hidden><b>Click to Look Around</b><span>W A S D or arrows to move · Shift to run · N spawns an NPC · Esc frees the mouse</span></div>
+<div class="hud" id="hud" hidden><div class="wzone" id="wzone" aria-label="Move: put your left thumb down anywhere here and drag"></div><div class="wjoy" id="wjoy"><div class="knob"></div></div><button class="hb wexit" data-a="psh" aria-label="Exit Pshooter">✕ Exit</button><button class="hb wclr" data-a="clrp">Clear Paint</button><button class="hb wnpc" data-a="npc">Spawn NPC</button><button class="hb wcr" id="wcr" aria-pressed="false">Crouch</button><button class="wfire" id="wfire" aria-label="Fire: hold to keep shooting, drag to aim">Fire</button><button class="wfire wfire2" id="wfire2" aria-label="Fire">Fire</button><div class="wrot" id="wrot" hidden>Turn your phone sideways for the best view</div></div>
 <div class="hint"><span id="hint"></span></div><div id="toast" class="toast" hidden></div></div>
 </div>
 
@@ -852,6 +852,7 @@ function act(a,b){const o=selObj();
   case'v3go':closeDlg();startPsh();return;
   case'goto':goTo(+b.dataset.k);return;
   case'gapw':case'gapo':{const i=sel&&sel.i;if(i==null||S.open[i]!==2)return;topo(()=>{S.open[i]=a==='gapo'});break}
+  case'npc':npcSpawn();return;
   case'clrp':delete paint3[P.tab];balls3.length=0;drops3.length=0;pend3.length=0;$('#clrp').hidden=true;r3();return;
   case'walk':walk3(!(cam3&&cam3.walk));return;
   case'pic':pic3();return;
@@ -1058,7 +1059,7 @@ function tri3(poly){const n=poly.length,idx=[...Array(n).keys()],out=[];let ar=0
  if(idx.length===3)out.push(idx.slice());return out}
 function render3(){if(!view3||!gl3||!cam3)return;
  const dpr=Math.min(2,devicePixelRatio||1),W=Math.round(cv3.clientWidth*dpr),H=Math.round(cv3.clientHeight*dpr);if(!W||!H)return;if(cv3.width!==W||cv3.height!==H){cv3.width=W;cv3.height=H}
- const{M,eye}=mat3(),{T,Ln,X,XL}=build3({eye,cut:!cam3.walk,grid:true,sel:true}),PT=paintTris3();
+ const{M,eye}=mat3(),{T,Ln,X,XL}=build3({eye,cut:!cam3.walk,grid:true,sel:true}),PT=paintTris3(),NT=npcTris3();for(let i=0;i<NT.length;i++)T.push(NT[i]);
  /* draw */
  gl3.viewport(0,0,W,H);gl3.clearColor(0.039,0.039,0.039,1);gl3.clear(gl3.COLOR_BUFFER_BIT|gl3.DEPTH_BUFFER_BIT);gl3.enable(gl3.DEPTH_TEST);gl3.useProgram(pr3);
  gl3.uniformMatrix4fv(gl3.getUniformLocation(pr3,'m'),false,new Float32Array(M));const uL=gl3.getUniformLocation(pr3,'L');
@@ -1204,7 +1205,7 @@ function obbN3(R,cx,cz,rot,hw,hd,y0,y1){const a=rot*Math.PI/180,c=Math.cos(a),sn
  const [p,q]=[0,1,2].filter(i=>i!==ax),fc=sg<0?lo[ax]:hi[ax],face=[[lo[p],lo[q]],[hi[p],lo[q]],[hi[p],hi[q]],[lo[p],hi[q]]].map(([a_,b_])=>{const l=[0,0,0];l[ax]=fc;l[p]=a_;l[q]=b_;return W(l)});
  return{t:t0,n:[ln[0]*c-ln[2]*sn_,ln[1],ln[0]*sn_+ln[2]*c],face}}
 /* every surface a paintball can hit while walking */
-function targets3(){refresh();const out=[],WH=WALLH(),box=(cx,cz,rot,hw,hd,y0,y1)=>out.push([cx,cz,rot,hw,hd,y0,y1]),local=(o,lx,lz)=>{const a=o.rot*Math.PI/180;return[o.x+lx*Math.cos(a)-lz*Math.sin(a),o.y+lx*Math.sin(a)+lz*Math.cos(a)]};
+function targets3(){refresh();const out=npcBoxes3(),WH=WALLH(),box=(cx,cz,rot,hw,hd,y0,y1)=>out.push([cx,cz,rot,hw,hd,y0,y1]),local=(o,lx,lz)=>{const a=o.rot*Math.PI/180;return[o.x+lx*Math.cos(a)-lz*Math.sin(a),o.y+lx*Math.sin(a)+lz*Math.cos(a)]};
  const DG=S.doors.map(o=>[o,doorG(o)]).filter(x=>x[1]);
  const SP=spans3(DG);WS.forEach((w,i)=>{if(S.open[i])return;const ang=Math.atan2(w.u[1],w.u[0])*180/Math.PI;for(const sp of SP[i]){const off=sp.sh?0:-WALLT/2,piece=(t0,t1,y0,y1)=>{if(t1-t0<0.01||y1-y0<0.01)return;const m=add(add(w.a,mul(w.u,(t0+t1)/2)),mul(w.n,off));box(m[0],m[1],ang,(t1-t0)/2,WALLT/2,y0,y1)};
   let t=sp.t0;for(const[g0,g1]of sp.gaps){if(g1<=sp.t0||g0>=sp.t1)continue;const a=Math.max(g0,t),b=Math.min(g1,sp.t1);if(b<=a)continue;piece(t,a,0,WH);piece(a,b,Math.min(DOORH,WH),WH);t=b}piece(t,sp.t1,0,WH)}});
@@ -1215,9 +1216,66 @@ function targets3(){refresh();const out=[],WH=WALLH(),box=(cx,cz,rot,hw,hd,y0,y1
   if(hasChair(d)&&V('chair')){const cy=hd+Math.min(S.clr,30)/2,c=local(d,0,cy),b=local(d,0,cy+8.5);box(c[0],c[1],d.rot,9,9,16.5,19);box(b[0],b[1],d.rot,9,1,19,35)}}
  if(V('item'))for(const o of S.items||[])box(o.x,o.y,o.rot,o.w/2,o.d/2,0,ITEMH(o));return out}
 /* nearest surface along a ray (optionally within maxT); floor counts too */
-function hitScan3(R,maxT=1e9,TG){let best=null;for(const b of TG||targets3()){const h=obbN3(R,...b);if(h&&h.t<=maxT&&(!best||h.t<best.t))best=h}
+function hitScan3(R,maxT=1e9,TG){let best=null;for(const b of TG||targets3()){const h=obbN3(R,...b);if(h&&h.t<=maxT&&(!best||h.t<best.t)){best=h;h.tag=b[7]}}
  if(R.d[1]<-1e-6){const t=-R.o[1]/R.d[1],q=[R.o[0]+R.d[0]*t,R.o[2]+R.d[2]*t];if(t>0.01&&t<=maxT&&inRooms(q)&&(!best||t<best.t))best={t,n:[0,1,0],floor:true}}
- return best?{p:[R.o[0]+R.d[0]*best.t,R.o[1]+R.d[1]*best.t,R.o[2]+R.d[2]*best.t],n:best.n,t:best.t,face:best.face,floor:!!best.floor}:null}
+ return best?{p:[R.o[0]+R.d[0]*best.t,R.o[1]+R.d[1]*best.t,R.o[2]+R.d[2]*best.t],n:best.n,t:best.t,face:best.face,floor:!!best.floor,tag:best.tag}:null}
+/* NPCs (Pshooter only, this session only): run around the rooms; each paintball hit paints the body part it hits;
+   5 hits and it falls over, leaves a paint puddle and disappears */
+const npc3=[];let npcRaf=0,npcT=0;
+const NPC_PARTS={legL:[-4,3.2,3.5,0,33],legR:[4,3.2,3.5,0,33],body:[0,8.5,5,33,56],armL:[-11.5,2.8,3,32,56],armR:[11.5,2.8,3,32,56],head:[0,4.6,4.6,57.5,67.5]};
+function npcSpot(far){const bl=blocks3(),b=bounds3(),me=cam3&&cam3.p;for(let k=0;k<80;k++){const x=b.x0+Math.random()*(b.x1-b.x0),z=b.z0+Math.random()*(b.z1-b.z0);
+ if(okPos3(x,z,bl)&&(!far||!me||Math.hypot(x-me[0],z-me[2])>far))return[x,z]}return null}
+function npcSpawn(){if(!view3||!cam3||!cam3.walk)return;if(npc3.filter(n=>!n.dead).length>=8){toast('That\'s 8 NPCs. Take some out first.');return}
+ const bl=blocks3(),me=cam3.p,f=[-Math.sin(cam3.yaw),-Math.cos(cam3.yaw)];let q=null;
+ for(const d of[150,110,80]){const x=me[0]+f[0]*d,z=me[2]+f[1]*d;if(okPos3(x,z,bl)){q=[x,z];break}}q=q||npcSpot(60)||npcSpot(0);
+ if(!q){toast('There is no room for an NPC here.');return}
+ npc3.push({x:q[0],z:q[1],yaw:Math.atan2(me[0]-q[0],me[2]-q[1]),hp:5,ph:0,mv:0,stuck:0,tgt:null,flee:0,hurt:0,dead:0,cols:{},tab:P.tab,born:performance.now()});
+ if(!npcRaf){npcT=0;npcRaf=requestAnimationFrame(npcLoop)}r3()}
+function npcHit(n,part,col,p,vd){if(n.dead)return;const now=performance.now();n.cols[part]=col;n.hp--;n.hurt=now;
+ for(let k=0;k<3;k++)drops3.push({p:[p[0],Math.max(1,p[1]),p[2]],v:[vd[0]*-30+(Math.random()-.5)*40,20+Math.random()*30,vd[2]*-30+(Math.random()-.5)*40],col,tab:n.tab,age:0,r:0.5+Math.random()*0.3});
+ if(n.hp<=0){n.dead=now;n.fallDir=[vd[0],vd[2]];n.kill=col;toast('NPC down!')}
+ else{n.flee=now+1300;const me=cam3.p,away=[n.x-me[0],n.z-me[2]],l=Math.hypot(...away)||1,bl=blocks3();n.tgt=null;
+  for(let k=0;k<20;k++){const d=60+Math.random()*120,a=Math.atan2(away[0]/l,away[1]/l)+(Math.random()-.5)*1.6,x=n.x+Math.sin(a)*d,z=n.z+Math.cos(a)*d;if(okPos3(x,z,bl)){n.tgt=[x,z];break}}}
+ if(!npcRaf){npcT=0;npcRaf=requestAnimationFrame(npcLoop)}if(!paintRaf)paintRaf=requestAnimationFrame(paintLoop)}
+/* a step is fine if it doesn't bring the NPC closer than 30" to you or 22" to another NPC */
+function npcRoom(n,x,z){const me=cam3.p,dm=Math.hypot(x-me[0],z-me[2]);if(dm<30&&dm<Math.hypot(n.x-me[0],n.z-me[2]))return false;
+ for(const o of npc3){if(o===n||o.dead)continue;const d=Math.hypot(x-o.x,z-o.z);if(d<22&&d<Math.hypot(n.x-o.x,n.z-o.z))return false}return true}
+function npcLoop(ts){npcRaf=0;if(!view3||!cam3||!cam3.walk){npc3.length=0;return}const dt=npcT?Math.min(0.05,(ts-npcT)/1000):0.016;npcT=ts;const now=performance.now(),bl=blocks3();
+ for(let i=npc3.length-1;i>=0;i--){const n=npc3[i];if(n.tab!==P.tab){npc3.splice(i,1);continue}
+  if(n.dead){const t=(now-n.dead)/1000;if(t>0.75&&!n.puddle){n.puddle=true;const f=n.fallDir||[0,1],l=Math.hypot(...f)||1;
+    try{splat3({p:[n.x+f[0]/l*34,0.05,n.z+f[1]/l*34],n:[0,1,0],t:0,floor:true},[f[0]/l*0.3,-1,f[1]/l*0.3],n.tab)}catch(_){}}
+   if(t>4)npc3.splice(i,1);continue}
+  if(!n.tgt||Math.hypot(n.tgt[0]-n.x,n.tgt[1]-n.z)<14||n.stuck>0.4){n.tgt=npcSpot(0);n.stuck=0;if(!n.tgt)continue}
+  const want=Math.atan2(n.tgt[0]-n.x,n.tgt[1]-n.z);let dy=((want-n.yaw+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;n.yaw+=Math.max(-6*dt,Math.min(6*dt,dy));
+  const sp=(now<n.flee?150:85)*(Math.abs(dy)>1.2?0.35:1),dx=Math.sin(n.yaw)*sp*dt,dz=Math.cos(n.yaw)*sp*dt;
+  const ok=(x,z)=>okPos3(x,z,bl)&&npcRoom(n,x,z);
+  if(ok(n.x+dx,n.z+dz)){n.x+=dx;n.z+=dz;n.mv=sp}else if(ok(n.x+dx,n.z)){n.x+=dx;n.mv=sp*0.6;n.stuck+=dt}else if(ok(n.x,n.z+dz)){n.z+=dz;n.mv=sp*0.6;n.stuck+=dt}else{n.mv=0;n.stuck+=dt*3}
+  n.ph+=n.mv*dt*0.11}
+ r3();if(npc3.length)npcRaf=requestAnimationFrame(npcLoop);else npcT=0}
+/* hit boxes: one upright box per body part (ignores the leg/arm swing) */
+function npcBoxes3(){const out=[];for(const n of npc3){if(n.dead||n.tab!==P.tab)continue;const rot=-n.yaw*180/Math.PI,r=[Math.cos(n.yaw),-Math.sin(n.yaw)];
+ for(const[part,[lx,hw,hd,y0,y1]]of Object.entries(NPC_PARTS))out.push([n.x+r[0]*lx,n.z+r[1]*lx,rot,hw,hd,y0,y1,{npc:n,part}])}return out}
+function npcTris3(){const out=[],now=performance.now();if(!cam3||!cam3.walk)return out;
+ const base={body:hex3('#e6e6e6'),armL:hex3('#e6e6e6'),armR:hex3('#e6e6e6'),legL:hex3('#3a3a3a'),legR:hex3('#3a3a3a'),head:hex3('#e90902')};
+ for(const n of npc3){if(n.tab!==P.tab)continue;const f=[Math.sin(n.yaw),Math.cos(n.yaw)],r=[Math.cos(n.yaw),-Math.sin(n.yaw)];
+  const fall=n.dead?Math.min(1,(now-n.dead)/700):0,fa=Math.PI/2*fall*fall,fd=n.fallDir?(()=>{const l=Math.hypot(...n.fallDir)||1;return[n.fallDir[0]/l,n.fallDir[1]/l]})():f;
+  const flash=!n.dead&&now-n.hurt<140,sw=n.dead?0:Math.sin(n.ph)*Math.min(0.8,n.mv/110);
+  /* local (x right, y up, z forward) -> world, with an optional swing about a pivot height, then falling over along the shot */
+  const W=(lx,ly,lz,piv,ang)=>{if(ang){const c=Math.cos(ang),s_=Math.sin(ang),y=ly-piv,z=lz;ly=piv+y*c-z*s_;lz=y*s_+z*c}
+   let wx=r[0]*lx+f[0]*lz,wz=r[1]*lx+f[1]*lz,wy=ly;if(fa){const along=wx*fd[0]+wz*fd[1],c=Math.cos(fa),s_=Math.sin(fa),na=along*c+wy*s_,ny=-along*s_+wy*c;wx+=fd[0]*(na-along);wz+=fd[1]*(na-along);wy=ny+0.1}
+   return[n.x+wx,Math.max(0.05,wy),n.z+wz]};
+  const box=(x0,x1,y0,y1,z0,z1,col,piv,ang)=>{const P8=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]].map(q=>W(q[0],q[1],q[2],piv,ang));
+   for(const[a,b,c,d]of[[0,1,2,3],[5,4,7,6],[4,0,3,7],[1,5,6,2],[3,2,6,7],[4,5,1,0]]){const A=P8[a],B=P8[b],C=P8[c],u=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],v=[C[0]-A[0],C[1]-A[1],C[2]-A[2]];
+    let nn=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const l=Math.hypot(...nn)||1;nn=nn.map(x=>-x/l);const cc=flash?[1,1,1]:col;
+    for(const q of[A,B,C,A,C,P8[d]])out.push(q[0],q[1],q[2],nn[0],nn[1],nn[2],cc[0],cc[1],cc[2])}};
+  const C=k=>n.cols[k]||base[k];
+  box(-7.2,-0.8,0,33,-3.5,3.5,C('legL'),33,sw);box(0.8,7.2,0,33,-3.5,3.5,C('legR'),33,-sw);
+  box(-8.5,8.5,33,56,-5,5,C('body'));box(-14.3,-8.7,32,56,-3,3,C('armL'),55,-sw*0.8);box(8.7,14.3,32,56,-3,3,C('armR'),55,sw*0.8);
+  box(-4.6,4.6,57.5,67.5,-4.6,4.6,C('head'));box(-3.6,3.6,61,64,4.6,5.2,[0.05,0.05,0.05]);
+  /* health: 5 bars over the head, turned to face you */
+  if(!n.dead){const cr=[Math.cos(cam3.yaw),-Math.sin(cam3.yaw)],cf=[Math.sin(cam3.yaw),Math.cos(cam3.yaw)];for(let k=0;k<5;k++){const cx=(k-2)*2.6,col=k<n.hp?hex3('#e90902'):[0.18,0.18,0.18];
+   const q=(a,b)=>[n.x+cr[0]*(cx+a),b,n.z+cr[1]*(cx+a)],A=q(-1.1,72),B=q(1.1,72),Cq=q(1.1,73.6),D=q(-1.1,73.6);for(const v of[A,B,Cq,A,Cq,D])out.push(v[0],v[1],v[2],cf[0],0,cf[1],col[0],col[1],col[2])}}}
+ return out}
 /* paintballs fly on a real arc (1800"/s, gravity), checked against the room every small step; glancing hits sometimes bounce */
 const PB_V=1800,PB_G=386;
 function shoot3(){if(!view3||!cam3||!cam3.walk)return;const now=performance.now();if(now-lastShot3<110)return;lastShot3=now;
@@ -1233,6 +1291,7 @@ function paintLoop(ts){paintRaf=0;const dt=paintT?Math.min(0.05,(ts-paintT)/1000
    TG=TG||targets3();const hit=sl>0?hitScan3({o:b.p,d:step.map(x=>x/sl)},sl,TG):null;
    if(hit){const vl=Math.hypot(...v1),vd=v1.map(x=>x/vl),cosI=Math.abs(vd[0]*hit.n[0]+vd[1]*hit.n[1]+vd[2]*hit.n[2]);
     if(cosI<0.22&&b.bounces<2&&Math.random()<0.5){const dn=v1[0]*hit.n[0]+v1[1]*hit.n[1]+v1[2]*hit.n[2];b.v=v1.map((x,k)=>(x-2*dn*hit.n[k])*0.45);b.p=hit.p.map((x,k)=>x+hit.n[k]*0.2);b.bounces++;continue}
+    if(hit.tag&&hit.tag.npc){npcHit(hit.tag.npc,hit.tag.part,b.col,hit.p,vd);balls3.splice(i,1);b=null;break}
     splat3(hit,vd,b.tab);balls3.splice(i,1);b=null;break}
    b.p=[b.p[0]+step[0],b.p[1]+step[1],b.p[2]+step[2]];b.v=v1}
   if(b&&(b.age>3||b.p[1]<-60))balls3.splice(i,1)}
@@ -1242,7 +1301,7 @@ function paintLoop(ts){paintRaf=0;const dt=paintT?Math.min(0.05,(ts-paintT)/1000
  for(let i=pend3.length-1;i>=0;i--){const q=pend3[i];if(q.tab!==P.tab){pend3.splice(i,1);continue}if(now>=q.at){pend3.splice(i,1);drops3.push({p:[q.p[0],Math.max(0.25,q.p[1]),q.p[2]],v:[0,-4,0],col:q.col,tab:q.tab,age:0,r:0.35+Math.random()*0.2})}}
  for(let i=drops3.length-1;i>=0;i--){const q=drops3[i];if(q.tab!==P.tab){drops3.splice(i,1);continue}q.age+=dt;let rem=dt,done=false;
   while(rem>0&&!done){const h=Math.min(rem,1/240);rem-=h;const v1=[q.v[0],q.v[1]-PB_G*h,q.v[2]],st=[(q.v[0]+v1[0])/2*h,(q.v[1]+v1[1])/2*h,(q.v[2]+v1[2])/2*h],sl=Math.hypot(...st);
-   TG=TG||targets3();const hit=sl>0?hitScan3({o:q.p,d:st.map(x=>x/sl)},sl,TG):null;if(hit){splat3(hit,[0,-1,0],q.tab,q.col);done=true;break}q.p=[q.p[0]+st[0],q.p[1]+st[1],q.p[2]+st[2]];q.v=v1}
+   TG=TG||targets3();const hit=sl>0?hitScan3({o:q.p,d:st.map(x=>x/sl)},sl,TG):null;if(hit){if(!hit.tag)splat3(hit,[0,-1,0],q.tab,q.col);done=true;break}q.p=[q.p[0]+st[0],q.p[1]+st[1],q.p[2]+st[2]];q.v=v1}
   if(done||q.age>3||q.p[1]<-30)drops3.splice(i,1)}
  const dripping=(paint3[P.tab]||[]).some(s=>s.active&&now-s.born<s.dur*1000)||drops3.length||pend3.length;
  r3();$('#clrp').hidden=!tabPaint3().length;if(balls3.length||dripping)paintRaf=requestAnimationFrame(paintLoop);else paintT=0}
@@ -1322,14 +1381,14 @@ function walk3(on){if(!view3)return;refresh();
   if(d){const g=doorG(d),w=WS[d.wall];x=g.c[0]+w.n[0]*30;z=g.c[1]+w.n[1]*30;yaw=Math.atan2(-w.n[0],-w.n[1])}
   const bl=blocks3();if(x==null||!okPos3(x,z,bl)){const b=bounds3(),c=[(b.x0+b.x1)/2,(b.z0+b.z1)/2];let best=null,bd=1e9;for(let gx=b.x0;gx<=b.x1;gx+=6)for(let gz=b.z0;gz<=b.z1;gz+=6)if(okPos3(gx,gz,bl)){const dd=Math.hypot(gx-c[0],gz-c[1]);if(dd<bd){bd=dd;best=[gx,gz]}}if(!best){toast('There is no room to stand in this layout.');return}[x,z]=best}
   cam3={walk:true,p:[x,EYE3(),z],yaw,pitch:0.05,orbit:o};vel3=[0,0];joy3=[0,0]}
- else if(!on&&cam3.walk){cam3=cam3.orbit||cam3;if(locked3())document.exitPointerLock()}
+ else if(!on&&cam3.walk){npc3.length=0;cam3=cam3.orbit||cam3;if(locked3())document.exitPointerLock()}
  const w=!!cam3.walk;pshBtn(w);if(!w&&walkBack){walkBack=false;setTimeout(()=>{if(view3&&!(cam3&&cam3.walk))setView3(false)})}$('.stage').classList.toggle('walking',w);keys3.clear();
  if(w&&lockOK3())lock3();ui3w();hint3();r3()}
 function lock3(){try{const r=cv3.requestPointerLock();if(r&&r.catch)r.catch(()=>{lockFail3=true;ui3w()})}catch(e){lockFail3=true}}
-function ui3w(){const w=!!(view3&&cam3&&cam3.walk),f=w&&COARSE.matches,was=document.body.classList.contains('fps');$('#xhair').hidden=!w;$('#hud').hidden=!f;document.body.classList.toggle('fps',f);if(f!==was){if(!f){clearInterval(fireT);fireT=0;document.querySelectorAll('.wfire.on').forEach(b=>b.classList.remove('on'));crouch3=false;$('#wcr').setAttribute('aria-pressed','false');try{if(document.fullscreenElement)document.exitFullscreen()}catch(_){}}requestAnimationFrame(()=>{rotTip();r3()})}$('#clrp').hidden=!tabPaint3().length;$('#wlock').hidden=!(w&&lockOK3()&&!locked3());if(!w){joy3=[0,0];run3=false;$('#wjoy .knob').style.transform='';$('#wjoy').classList.remove('on','run')}}
+function ui3w(){{const w0=!!(view3&&cam3&&cam3.walk);$('#npcb').hidden=!w0}const w=!!(view3&&cam3&&cam3.walk),f=w&&COARSE.matches,was=document.body.classList.contains('fps');$('#xhair').hidden=!w;$('#hud').hidden=!f;document.body.classList.toggle('fps',f);if(f!==was){if(!f){clearInterval(fireT);fireT=0;document.querySelectorAll('.wfire.on').forEach(b=>b.classList.remove('on'));crouch3=false;$('#wcr').setAttribute('aria-pressed','false');try{if(document.fullscreenElement)document.exitFullscreen()}catch(_){}}requestAnimationFrame(()=>{rotTip();r3()})}$('#clrp').hidden=!tabPaint3().length;$('#wlock').hidden=!(w&&lockOK3()&&!locked3());if(!w){joy3=[0,0];run3=false;$('#wjoy .knob').style.transform='';$('#wjoy').classList.remove('on','run')}}
 document.addEventListener('pointerlockchange',()=>{if(locked3())skip3=2;ui3w();hint3()});document.addEventListener('pointerlockerror',()=>{lockFail3=true;ui3w();hint3()});
 document.addEventListener('mousemove',e=>{if(!locked3()||!cam3||!cam3.walk)return;/* ignore the first moves after locking and any big jumps (browsers sometimes send one) */if(skip3>0){skip3--;return}if(Math.abs(e.movementX)>250||Math.abs(e.movementY)>250)return;cam3.yaw-=e.movementX*0.0022;cam3.pitch=Math.max(-1.45,Math.min(1.45,cam3.pitch+e.movementY*0.0022));r3()});
-function hint3(){selbar3();$('#hint').textContent=cam3&&cam3.walk?(locked3()?'Walking: move the mouse to look, click or Space to shoot paint. W A S D or the arrow keys to move, Shift to run, Q/E to turn. Esc frees the mouse.':COARSE.matches?'Left thumb moves (push past the ring upward to sprint), right thumb looks, hold Fire to shoot.':'Walking: '+(lockOK3()?'click the view to look with the mouse':'drag to look around, click to shoot paint')+'. Space shoots paint. W A S D or the arrow keys to move, Shift to run, Q/E to turn. Esc to stop.'):'3D view: click something to select it and drag to move it. Drag empty space to turn; right-drag or two fingers to move; scroll or pinch to zoom.'}
+function hint3(){selbar3();$('#hint').textContent=cam3&&cam3.walk?(locked3()?'Walking: move the mouse to look, click or Space to shoot paint, N spawns an NPC. W A S D or the arrow keys to move, Shift to run, Q/E to turn. Esc frees the mouse.':COARSE.matches?'Left thumb moves (push past the ring upward to sprint), right thumb looks, hold Fire to shoot.':'Walking: '+(lockOK3()?'click the view to look with the mouse':'drag to look around, click to shoot paint')+'. Space shoots paint, N spawns an NPC. W A S D or the arrow keys to move, Shift to run, Q/E to turn. Esc to stop.'):'3D view: click something to select it and drag to move it. Drag empty space to turn; right-drag or two fingers to move; scroll or pinch to zoom.'}
 function walkLoop(ts){walkRaf=0;if(!view3||!cam3||!cam3.walk){walkT=0;vel3=[0,0];return}const dt=walkT?Math.min(0.05,(ts-walkT)/1000):0.016;walkT=ts;
  let fw=(keys3.has('f')?1:0)-(keys3.has('b')?1:0)-joy3[1],st=(keys3.has('sr')?1:0)-(keys3.has('sl')?1:0)+joy3[0];const m=Math.hypot(fw,st);if(m>1){fw/=m;st/=m}
  const sp=keys3.has('run')||run3?120:(crouch3?36:60),k=Math.min(1,dt*10),tn=(keys3.has('r')?1:0)-(keys3.has('l')?1:0);vel3=[vel3[0]+(fw*sp-vel3[0])*k,vel3[1]+(st*sp-vel3[1])*k];
@@ -1340,6 +1399,7 @@ const kick3=()=>{if(!walkRaf)walkRaf=requestAnimationFrame(walkLoop)};
 const keyMap3={ArrowUp:'f',KeyW:'f',ArrowDown:'b',KeyS:'b',ArrowLeft:'sl',KeyA:'sl',ArrowRight:'sr',KeyD:'sr',KeyQ:'l',KeyE:'r',ShiftLeft:'run',ShiftRight:'run'};
 document.addEventListener('keydown',e=>{if(!view3||!cam3||!cam3.walk||!dlg.hidden||e.target.matches('input,select,textarea'))return;
  if(e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)shoot3();return}
+ if(e.code==='KeyN'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)npcSpawn();return}
  if(e.key==='Escape'){if(locked3())return;walk3(false);e.preventDefault();e.stopImmediatePropagation();return}const k=keyMap3[e.code];if(!k||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();e.stopImmediatePropagation();keys3.add(k);kick3()},true);
 document.addEventListener('keyup',e=>{const k=keyMap3[e.code];if(k)keys3.delete(k)});
 addEventListener('blur',()=>{keys3.clear();joy3=[0,0]});
@@ -1371,7 +1431,7 @@ function stl3(){const T=tris3(),n=T.length/27,buf=new ArrayBuffer(84+n*50),dv=ne
  return new Blob([buf],{type:'model/stl'})}
 function expOpen(o){const m=$('#expm'),b=$('#exb');m.hidden=!o;b.setAttribute('aria-expanded',String(!!o));if(o)m.querySelector('.mi').focus()}
 document.addEventListener('pointerdown',e=>{if(!$('#expm').hidden&&!e.target.closest('#expm,#exb'))expOpen(false)});
-function setView3(on){if(on){draft=null;rmenu()}if(!on)walkBack=false;if(on&&!init3()){toast("3D needs WebGL, which is turned off in this browser.");on=false}
+function setView3(on){if(on){draft=null;rmenu()}if(!on)walkBack=false;npc3.length=0;if(on&&!init3()){toast("3D needs WebGL, which is turned off in this browser.");on=false}
  if(!on&&cam3&&cam3.walk)cam3=cam3.orbit||cam3;
  view3=!!on;if(view3&&wallMode){wallMode=false}$('#v3bar').hidden=!view3;$('#selbar').hidden=true;$('#hud').hidden=true;document.body.classList.remove('fps');$('#xhair').hidden=true;$('#clrp').hidden=!tabPaint3().length;$('#wlock').hidden=true;if(locked3())document.exitPointerLock();$('.stage').classList.remove('walking');keys3.clear();expOpen(false);pshBtn(false);svg.style.display=view3?'none':'';if(cv3)cv3.hidden=!view3;
  $('#d3b').textContent=view3?'2D':'3D';$('#d3b').setAttribute('aria-pressed',String(view3));$('#d3b').setAttribute('aria-label',view3?'Back to 2D':'3D view');
