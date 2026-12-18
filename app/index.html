@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PseudoCad</title>
-<meta name="pseudocad-version" content="0.51">
+<meta name="pseudocad-version" content="0.52">
 <meta name="pseudocad-token" content="">
 <meta name="pseudocad-scheme" content="2">
 <link rel="manifest" href="manifest.webmanifest">
@@ -70,7 +70,7 @@ header p{margin:0;font-size:13px;font-family:var(--mono);color:var(--mut)}
 .bar .upd.new{background:var(--or);border-color:var(--or);color:#fff}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none}
 </style>
-<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.51</p></div>
+<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.52</p></div>
 <div id="menu" class="menu" role="menu" hidden></div>
 <div id="cmenu" class="menu" role="menu" hidden></div>
 <div id="tmenu" class="menu" role="menu" hidden></div>
@@ -141,13 +141,24 @@ main{max-width:1400px;margin:auto;padding-top:4px!important;display:grid;grid-te
 .v3bar{position:absolute;left:8px;top:8px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 84px);z-index:2}.v3bar[hidden]{display:none}
 .v3bar>button{min-height:40px;font-size:14px;padding:0 10px;background:#161616;border-color:#333;color:#fff;font-weight:600}.v3bar>button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
 .v3bar .expm{position:absolute;left:0;top:calc(100% + 6px);width:min(320px,calc(100vw - 40px))}.v3bar .expm[hidden]{display:none}
+.hud{position:absolute;inset:0;z-index:3;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.hud[hidden]{display:none}
+.hud>*{pointer-events:auto;touch-action:none}
+.wzone{position:absolute;left:0;top:0;bottom:0;width:42%}
+.wjoy{position:absolute;left:calc(28px + env(safe-area-inset-left));bottom:calc(28px + env(safe-area-inset-bottom));width:128px;height:128px;border-radius:50%;background:rgba(0,0,0,.28);border:2px solid rgba(255,255,255,.35);pointer-events:none!important;opacity:.55;transition:opacity .15s}
+.wjoy.on{opacity:1;bottom:auto}.wjoy .knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.wjoy.run{border-color:var(--or)}.wjoy.run .knob{background:var(--or)}.wjoy.run::after{content:"Sprint";position:absolute;left:50%;top:-30px;transform:translateX(-50%);font:700 13px var(--ui,inherit);color:#fff;background:var(--or);padding:3px 10px;border-radius:10px}
+.wfire{position:absolute;right:calc(34px + env(safe-area-inset-right));bottom:calc(34px + env(safe-area-inset-bottom));width:92px;height:92px;min-height:0;border-radius:50%;padding:0;background:rgba(233,9,2,.82);border:3px solid rgba(255,255,255,.9);color:#fff;font-family:var(--hd);font-size:16px}
+.wfire.on{background:#ff2a1f;transform:scale(.94)}.wfire2{right:auto;left:calc(22px + env(safe-area-inset-left));bottom:auto;top:30%;width:64px;height:64px;font-size:13px;opacity:.85}
+.hb{position:absolute;min-height:40px;padding:0 14px;border-radius:20px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.4);color:#fff;font-weight:700;font-size:14px}
+.wexit{left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top))}.wclr{right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top))}
+.wcr{right:calc(140px + env(safe-area-inset-right));bottom:calc(40px + env(safe-area-inset-bottom));width:64px;height:64px;padding:0;border-radius:50%;font-size:12px}.wcr[aria-pressed=true]{background:#fff;color:#000}
+.wrot{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:rgba(0,0,0,.7);border:1px solid #555;color:#fff;font-size:13px;padding:8px 14px;border-radius:14px;white-space:nowrap;pointer-events:none!important}.wrot[hidden]{display:none}
+body.fps{overflow:hidden}body.fps .stage{position:fixed!important;left:0;top:0;width:100vw;height:100vh!important;height:100dvh!important;min-height:0;z-index:60;border-radius:0;border:0;margin:0}
+body.fps .zoom,body.fps .v3bar,body.fps .hint,body.fps .wlock{display:none!important}body.fps .xhair{width:22px;height:22px;margin:-11px 0 0 -11px;background:none;box-shadow:none;border:2px solid #fff;outline:2px solid rgba(0,0,0,.5)}
 .xhair{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.7);pointer-events:none;z-index:2}.xhair[hidden]{display:none}
 .wlock{position:absolute;left:50%;top:50%;transform:translate(-50%,24px);display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 16px;background:rgba(0,0,0,.75);border:1px solid #555;border-radius:12px;pointer-events:none;z-index:2;text-align:center}.wlock[hidden]{display:none}
 .wlock b{font-family:var(--hd);font-size:16px}.wlock span{font-size:13px;color:#ccc}
-.wjoy{position:absolute;left:16px;bottom:16px;width:124px;height:124px;border-radius:50%;background:rgba(22,22,22,.55);border:2px solid rgba(255,255,255,.35);z-index:2;touch-action:none;user-select:none;-webkit-user-select:none}.wjoy[hidden]{display:none}
-.wfire{position:absolute;right:16px;bottom:16px;width:84px;height:84px;min-height:84px;border-radius:50%;padding:0;background:var(--or);border:3px solid #fff;color:#fff;font-family:var(--hd);font-size:16px;z-index:2;touch-action:none;user-select:none;-webkit-user-select:none}.wfire[hidden]{display:none}.wfire:active{transform:scale(.94)}
 .xhair.kick{animation:kick3 .12s ease-out}@keyframes kick3{0%{transform:scale(2.2)}100%{transform:scale(1)}}
-.wjoy .knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.85);pointer-events:none}
 .stage.walking .hint{right:190px}
 .selbar{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;z-index:2;background:rgba(0,0,0,.85);border:1px solid #444;border-radius:12px;padding:6px;max-width:calc(100% - 16px);flex-wrap:wrap;justify-content:center}.selbar[hidden]{display:none}
 .selbar span{font-family:var(--mono);font-size:13px;padding:0 6px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.selbar button{min-height:40px;font-size:14px;padding:0 10px;background:#161616;border-color:#333;color:#fff;font-weight:600}.selbar button.danger{color:var(--bad)}.selbar button[hidden]{display:none}
@@ -167,7 +178,7 @@ body.ph .selbar{bottom:8px;flex-wrap:nowrap;gap:4px;padding:4px}body.ph .selbar 
 <div id="expm" class="menu expm" role="menu" hidden><button class="mi" role="menuitem" data-a="exglb"><span>3D Model (.glb)<small>With colors. Opens in Blender, Windows 3D Viewer and most 3D apps. Meters.</small></span></button><button class="mi" role="menuitem" data-a="exstl"><span>Shape Only (.stl)<small>No colors. Works in nearly any 3D app, including SketchUp. Millimeters.</small></span></button></div></div>
 <div id="rmenu" class="menu rmenu" role="menu" hidden><button class="mi" role="menuitem" data-a="rdot">Place Dot</button></div><div class="selbar" id="dbar" hidden><span id="dcount"></span><button data-a="dundo">Undo Corner</button><button data-a="dclose" id="dcl">Close Room</button><button data-a="dopen" id="dop">Leave Last Side Open</button><button data-a="dcancel" class="danger">Cancel</button></div><div class="selbar" id="selbar" hidden><span id="selname"></span><button data-a="r15" data-d="-15" aria-label="Rotate left 15 degrees">↺ 15°</button><button data-a="r15" data-d="15" aria-label="Rotate right 15 degrees">↻ 15°</button><button data-a="dup">Duplicate</button><button data-a="del" class="danger">Delete</button></div>
 <div class="xhair" id="xhair" hidden></div><div class="wlock" id="wlock" hidden><b>Click to Look Around</b><span>W A S D or arrows to move · Shift to run · Esc frees the mouse</span></div>
-<div class="wjoy" id="wjoy" hidden aria-label="Joystick: drag to walk"><div class="knob"></div></div><button class="wfire" id="wfire" hidden aria-label="Shoot paint">Fire</button>
+<div class="hud" id="hud" hidden><div class="wzone" id="wzone" aria-label="Move: put your left thumb down anywhere here and drag"></div><div class="wjoy" id="wjoy"><div class="knob"></div></div><button class="hb wexit" data-a="psh" aria-label="Exit Pshooter">✕ Exit</button><button class="hb wclr" data-a="clrp">Clear Paint</button><button class="hb wcr" id="wcr" aria-pressed="false">Crouch</button><button class="wfire" id="wfire" aria-label="Fire: hold to keep shooting, drag to aim">Fire</button><button class="wfire wfire2" id="wfire2" aria-label="Fire">Fire</button><div class="wrot" id="wrot" hidden>Turn your phone sideways for the best view</div></div>
 <div class="hint"><span id="hint"></span></div><div id="toast" class="toast" hidden></div></div>
 </div>
 
@@ -1002,19 +1013,20 @@ function init3(){if(gl3)return true;cv3=document.createElement('canvas');cv3.id=
  gl3.attachShader(pr3,sh(gl3.VERTEX_SHADER,'attribute vec3 p;attribute vec3 n;attribute vec3 c;uniform mat4 m;uniform float L;varying vec3 vc;void main(){gl_Position=m*vec4(p,1.0);float d=abs(dot(n,normalize(vec3(0.35,1.0,0.55))));float e=abs(n.x)*0.12;vc=L>0.5?c:c*(0.38+0.52*d+e);}'));
  gl3.attachShader(pr3,sh(gl3.FRAGMENT_SHADER,'precision mediump float;varying vec3 vc;uniform float A;void main(){gl_FragColor=vec4(vc,A);}'));
  gl3.linkProgram(pr3);buf3=gl3.createBuffer();
- cv3.addEventListener('pointerdown',e=>{try{cv3.setPointerCapture(e.pointerId)}catch(_){}ptr3.set(e.pointerId,[e.clientX,e.clientY]);
+ const look3=new Map();
+ cv3.addEventListener('pointerdown',e=>{if(cam3&&cam3.walk&&e.pointerType!=='mouse'){try{cv3.setPointerCapture(e.pointerId)}catch(_){}look3.set(e.pointerId,[e.clientX,e.clientY]);return}try{cv3.setPointerCapture(e.pointerId)}catch(_){}ptr3.set(e.pointerId,[e.clientX,e.clientY]);
   if(ptr3.size===2){if(drag3&&drag3.obj&&drag3.moved)commit();const[a,b]=[...ptr3.values()];drag3={two:true,d0:Math.hypot(a[0]-b[0],a[1]-b[1]),m0:[(a[0]+b[0])/2,(a[1]+b[1])/2],dist0:cam3.dist,t0:cam3.t?[...cam3.t]:null}}
   else if(ptr3.size===1){if(cam3.walk&&locked3()){ptr3.delete(e.pointerId);if(e.button===0)shoot3();return}if(cam3.walk&&lockOK3()&&e.pointerType==='mouse'){ptr3.delete(e.pointerId);lock3();return}
    const pan=!cam3.walk&&(e.button===2||e.shiftKey||e.ctrlKey),hit=!cam3.walk&&e.button===0&&!pan?pick3(e.clientX,e.clientY):null;
    if(hit&&MOV3[hit.k]){sel=hit.k==='wall'?{k:'wall',i:hit.i}:{k:hit.k,id:hit.id};drag3=grab3(hit,e);r3();insp();return}
    drag3={pan,tap:hit,x:e.clientX,y:e.clientY,yaw:cam3.yaw,pitch:cam3.pitch,t0:cam3.t?[...cam3.t]:null}}});
- cv3.addEventListener('pointermove',e=>{if(!ptr3.has(e.pointerId)){if(e.pointerType==='mouse'&&!e.buttons&&cam3&&!cam3.walk){const h=pick3(e.clientX,e.clientY);cv3.style.cursor=h&&MOV3[h.k]?'move':h?'pointer':'grab'}return}
+ cv3.addEventListener('pointermove',e=>{const lq=look3.get(e.pointerId);if(lq){lookBy(e.clientX-lq[0],e.clientY-lq[1]);look3.set(e.pointerId,[e.clientX,e.clientY]);return}if(!ptr3.has(e.pointerId)){if(e.pointerType==='mouse'&&!e.buttons&&cam3&&!cam3.walk){const h=pick3(e.clientX,e.clientY);cv3.style.cursor=h&&MOV3[h.k]?'move':h?'pointer':'grab'}return}
   if(!drag3)return;ptr3.set(e.pointerId,[e.clientX,e.clientY]);
   if(drag3.obj){if(!drag3.moved&&Math.hypot(e.clientX-drag3.x,e.clientY-drag3.y)<4)return;drag3.moved=true;move3(drag3,e);r3();return}
   if(drag3.two&&cam3.walk)return;
   if(drag3.two){if(ptr3.size<2)return;const[a,b]=[...ptr3.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];cam3.dist=clampD(drag3.dist0*drag3.d0/Math.max(d,1));pan3(drag3.t0,m[0]-drag3.m0[0],m[1]-drag3.m0[1]);r3();return}
   const dx=e.clientX-drag3.x,dy=e.clientY-drag3.y;if(Math.hypot(dx,dy)>=4)drag3.moved=true;if(cam3.walk){cam3.yaw=drag3.yaw-dx*0.006;cam3.pitch=Math.max(-1.45,Math.min(1.45,drag3.pitch+dy*0.006))}else if(drag3.pan)pan3(drag3.t0,dx,dy);else{cam3.yaw=drag3.yaw-dx*0.008;cam3.pitch=Math.max(0.06,Math.min(1.53,drag3.pitch+dy*0.008))}r3()});
- const up3=e=>{if(drag3&&ptr3.size===1&&ptr3.has(e.pointerId)&&!drag3.two){const d=drag3;
+ const up3=e=>{if(look3.delete(e.pointerId))return;if(drag3&&ptr3.size===1&&ptr3.has(e.pointerId)&&!drag3.two){const d=drag3;
    if(d.obj){if(d.moved)commit();else{insp();all()}if(PHQ.matches&&!d.moved&&sel&&sel.k!=='vert')sheet(true)}
    else if(!d.moved&&cam3.walk&&!lockOK3())shoot3();
    else if(!d.moved&&!cam3.walk){sel=d.tap?(d.tap.k==='wall'?{k:'wall',i:d.tap.i}:{k:d.tap.k,id:d.tap.id}):null;all();if(PHQ.matches){if(sel)sheet(true);else sheet(false)}}}
@@ -1304,7 +1316,7 @@ function step3(fw,st){const sy=Math.sin(cam3.yaw),cy=Math.cos(cam3.yaw),p=cam3.p
 /* Pshooter (toolbar) = walk through; it returns you to the Pschematics view you came from (2D blueprint or 3D) */
 let walkBack=false;
 function pshBtn(w){const b=$('#v3b');b.textContent=w?'Pschematics':'Pshooter';b.setAttribute('aria-pressed',String(w));b.setAttribute('aria-label',w?'Back to Pschematics':'Open Pshooter (walk through)')}
-function startPsh(){const from2=!view3;if(from2)setView3(true);if(!view3)return;walk3(true);if(cam3&&cam3.walk)walkBack=from2;else if(from2)setView3(false)}
+function startPsh(){if(COARSE.matches){try{const d=document.documentElement;if(d.requestFullscreen&&!document.fullscreenElement)d.requestFullscreen({navigationUI:'hide'}).then(()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(_){}}).catch(()=>{})}catch(_){}}const from2=!view3;if(from2)setView3(true);if(!view3)return;walk3(true);if(cam3&&cam3.walk)walkBack=from2;else if(from2)setView3(false)}
 function walk3(on){if(!view3)return;refresh();
  if(on&&!cam3.walk){const o={...cam3};let x,z,yaw=0;const d=S.doors.find(o=>!S.open[o.wall]&&doorG(o));
   if(d){const g=doorG(d),w=WS[d.wall];x=g.c[0]+w.n[0]*30;z=g.c[1]+w.n[1]*30;yaw=Math.atan2(-w.n[0],-w.n[1])}
@@ -1314,13 +1326,13 @@ function walk3(on){if(!view3)return;refresh();
  const w=!!cam3.walk;pshBtn(w);if(!w&&walkBack){walkBack=false;setTimeout(()=>{if(view3&&!(cam3&&cam3.walk))setView3(false)})}$('.stage').classList.toggle('walking',w);keys3.clear();
  if(w&&lockOK3())lock3();ui3w();hint3();r3()}
 function lock3(){try{const r=cv3.requestPointerLock();if(r&&r.catch)r.catch(()=>{lockFail3=true;ui3w()})}catch(e){lockFail3=true}}
-function ui3w(){const w=!!(view3&&cam3&&cam3.walk);$('#xhair').hidden=!w;$('#wjoy').hidden=!(w&&COARSE.matches);$('#wfire').hidden=!(w&&COARSE.matches);$('#clrp').hidden=!tabPaint3().length;$('#wlock').hidden=!(w&&lockOK3()&&!locked3());if(!w){joy3=[0,0];$('#wjoy .knob').style.transform=''}}
+function ui3w(){const w=!!(view3&&cam3&&cam3.walk),f=w&&COARSE.matches,was=document.body.classList.contains('fps');$('#xhair').hidden=!w;$('#hud').hidden=!f;document.body.classList.toggle('fps',f);if(f!==was){if(!f){clearInterval(fireT);fireT=0;document.querySelectorAll('.wfire.on').forEach(b=>b.classList.remove('on'));crouch3=false;$('#wcr').setAttribute('aria-pressed','false');try{if(document.fullscreenElement)document.exitFullscreen()}catch(_){}}requestAnimationFrame(()=>{rotTip();r3()})}$('#clrp').hidden=!tabPaint3().length;$('#wlock').hidden=!(w&&lockOK3()&&!locked3());if(!w){joy3=[0,0];run3=false;$('#wjoy .knob').style.transform='';$('#wjoy').classList.remove('on','run')}}
 document.addEventListener('pointerlockchange',()=>{if(locked3())skip3=2;ui3w();hint3()});document.addEventListener('pointerlockerror',()=>{lockFail3=true;ui3w();hint3()});
 document.addEventListener('mousemove',e=>{if(!locked3()||!cam3||!cam3.walk)return;/* ignore the first moves after locking and any big jumps (browsers sometimes send one) */if(skip3>0){skip3--;return}if(Math.abs(e.movementX)>250||Math.abs(e.movementY)>250)return;cam3.yaw-=e.movementX*0.0022;cam3.pitch=Math.max(-1.45,Math.min(1.45,cam3.pitch+e.movementY*0.0022));r3()});
-function hint3(){selbar3();$('#hint').textContent=cam3&&cam3.walk?(locked3()?'Walking: move the mouse to look, click or Space to shoot paint. W A S D or the arrow keys to move, Shift to run, Q/E to turn. Esc frees the mouse.':COARSE.matches?'Walking: use the joystick to move, drag to look around, Fire to shoot paint.':'Walking: '+(lockOK3()?'click the view to look with the mouse':'drag to look around, click to shoot paint')+'. Space shoots paint. W A S D or the arrow keys to move, Shift to run, Q/E to turn. Esc to stop.'):'3D view: click something to select it and drag to move it. Drag empty space to turn; right-drag or two fingers to move; scroll or pinch to zoom.'}
+function hint3(){selbar3();$('#hint').textContent=cam3&&cam3.walk?(locked3()?'Walking: move the mouse to look, click or Space to shoot paint. W A S D or the arrow keys to move, Shift to run, Q/E to turn. Esc frees the mouse.':COARSE.matches?'Left thumb moves (push past the ring upward to sprint), right thumb looks, hold Fire to shoot.':'Walking: '+(lockOK3()?'click the view to look with the mouse':'drag to look around, click to shoot paint')+'. Space shoots paint. W A S D or the arrow keys to move, Shift to run, Q/E to turn. Esc to stop.'):'3D view: click something to select it and drag to move it. Drag empty space to turn; right-drag or two fingers to move; scroll or pinch to zoom.'}
 function walkLoop(ts){walkRaf=0;if(!view3||!cam3||!cam3.walk){walkT=0;vel3=[0,0];return}const dt=walkT?Math.min(0.05,(ts-walkT)/1000):0.016;walkT=ts;
  let fw=(keys3.has('f')?1:0)-(keys3.has('b')?1:0)-joy3[1],st=(keys3.has('sr')?1:0)-(keys3.has('sl')?1:0)+joy3[0];const m=Math.hypot(fw,st);if(m>1){fw/=m;st/=m}
- const sp=keys3.has('run')?120:60,k=Math.min(1,dt*10),tn=(keys3.has('r')?1:0)-(keys3.has('l')?1:0);vel3=[vel3[0]+(fw*sp-vel3[0])*k,vel3[1]+(st*sp-vel3[1])*k];
+ const sp=keys3.has('run')||run3?120:(crouch3?36:60),k=Math.min(1,dt*10),tn=(keys3.has('r')?1:0)-(keys3.has('l')?1:0);vel3=[vel3[0]+(fw*sp-vel3[0])*k,vel3[1]+(st*sp-vel3[1])*k];
  if(tn){cam3.yaw-=tn*2*dt;r3()}
  if(Math.abs(vel3[0])+Math.abs(vel3[1])>0.4){if(!step3(vel3[0]*dt,vel3[1]*dt))vel3=[vel3[0]*0.3,vel3[1]*0.3]}else vel3=[0,0];
  if(keys3.size||joy3[0]||joy3[1]||vel3[0]||vel3[1])walkRaf=requestAnimationFrame(walkLoop);else walkT=0}
@@ -1361,7 +1373,7 @@ function expOpen(o){const m=$('#expm'),b=$('#exb');m.hidden=!o;b.setAttribute('a
 document.addEventListener('pointerdown',e=>{if(!$('#expm').hidden&&!e.target.closest('#expm,#exb'))expOpen(false)});
 function setView3(on){if(on){draft=null;rmenu()}if(!on)walkBack=false;if(on&&!init3()){toast("3D needs WebGL, which is turned off in this browser.");on=false}
  if(!on&&cam3&&cam3.walk)cam3=cam3.orbit||cam3;
- view3=!!on;if(view3&&wallMode){wallMode=false}$('#v3bar').hidden=!view3;$('#selbar').hidden=true;$('#wjoy').hidden=true;$('#wfire').hidden=true;$('#xhair').hidden=true;$('#clrp').hidden=!tabPaint3().length;$('#wlock').hidden=true;if(locked3())document.exitPointerLock();$('.stage').classList.remove('walking');keys3.clear();expOpen(false);pshBtn(false);svg.style.display=view3?'none':'';if(cv3)cv3.hidden=!view3;
+ view3=!!on;if(view3&&wallMode){wallMode=false}$('#v3bar').hidden=!view3;$('#selbar').hidden=true;$('#hud').hidden=true;document.body.classList.remove('fps');$('#xhair').hidden=true;$('#clrp').hidden=!tabPaint3().length;$('#wlock').hidden=true;if(locked3())document.exitPointerLock();$('.stage').classList.remove('walking');keys3.clear();expOpen(false);pshBtn(false);svg.style.display=view3?'none':'';if(cv3)cv3.hidden=!view3;
  $('#d3b').textContent=view3?'2D':'3D';$('#d3b').setAttribute('aria-pressed',String(view3));$('#d3b').setAttribute('aria-label',view3?'Back to 2D':'3D view');
  if(view3){fit3(false);r3()}all()}
 /* phone layout: switched on for small screens */
@@ -1375,11 +1387,28 @@ function phLayout(){const on=PHQ.matches;document.body.classList.toggle('ph',on)
  if(!on){sheet(false);document.body.style.removeProperty('--sth');document.body.style.removeProperty('--tbh')}phSize()}
 PHQ.addEventListener('change',()=>{phLayout();fit();draw()});addEventListener('resize',phSize);addEventListener('orientationchange',()=>setTimeout(()=>{phSize();fit();draw()},250));
 phLayout();
-$('#wfire').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();shoot3()});
-{const J=$('#wjoy'),K=J.querySelector('.knob');let jid=null;const set=e=>{const r=J.getBoundingClientRect(),R=r.width/2-10,dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),l=Math.hypot(dx,dy),f=l>R?R/l:1;
-  K.style.transform=`translate(${dx*f}px,${dy*f}px)`;const m=Math.min(1,l/R),dz=0.12;joy3=l<1?[0,0]:[dx/l*(m<dz?0:(m-dz)/(1-dz)),dy/l*(m<dz?0:(m-dz)/(1-dz))];kick3()};
- J.addEventListener('pointerdown',e=>{e.preventDefault();jid=e.pointerId;try{J.setPointerCapture(jid)}catch(_){}set(e)});J.addEventListener('pointermove',e=>{if(e.pointerId===jid)set(e)});
- const end=e=>{if(e.pointerId!==jid)return;jid=null;joy3=[0,0];K.style.transform=''};J.addEventListener('pointerup',end);J.addEventListener('pointercancel',end);J.addEventListener('lostpointercapture',end)}
+/* phone Pshooter HUD, like phone shooters: left thumb anywhere on the left = floating joystick (push past the ring upward to sprint),
+   right thumb anywhere else = look, hold Fire to keep shooting and drag on it to aim, second Fire on the left, Crouch */
+let run3=false,crouch3=false,fireT=0;
+const LOOKS=()=>2.8/Math.max(innerWidth,innerHeight,1);
+function lookBy(dx,dy){if(!cam3||!cam3.walk)return;const k=LOOKS();cam3.yaw-=dx*k;cam3.pitch=Math.max(-1.45,Math.min(1.45,cam3.pitch+dy*k));r3()}
+{const Z=$('#wzone'),J=$('#wjoy'),K=J.querySelector('.knob');let jid=null,c0=null;
+ const rest=()=>{J.classList.remove('on','run');J.style.left='';J.style.top='';K.style.transform='';run3=false};
+ const set=e=>{const R=J.offsetWidth/2-8,dx=e.clientX-c0[0],dy=e.clientY-c0[1],l=Math.hypot(dx,dy),f=l>R?R/l:1;K.style.transform=`translate(${dx*f}px,${dy*f}px)`;
+  const m=Math.min(1,l/R),dz=0.12,g=m<dz?0:(m-dz)/(1-dz);joy3=l<1?[0,0]:[dx/l*g,dy/l*g];run3=l>R*1.2&&dy<0&&Math.abs(dx)<-dy*0.7;J.classList.toggle('run',run3);kick3()};
+ Z.addEventListener('pointerdown',e=>{e.preventDefault();if(jid!=null)return;jid=e.pointerId;try{Z.setPointerCapture(jid)}catch(_){}const st=$('.stage').getBoundingClientRect(),h=J.offsetWidth/2;
+  c0=[Math.max(st.left+h+6,e.clientX),Math.min(st.bottom-h-6,Math.max(st.top+h+6,e.clientY))];J.style.left=(c0[0]-st.left-h)+'px';J.style.top=(c0[1]-st.top-h)+'px';J.classList.add('on');set(e)});
+ Z.addEventListener('pointermove',e=>{if(e.pointerId===jid)set(e)});
+ const end=e=>{if(e.pointerId!==jid)return;jid=null;joy3=[0,0];rest()};Z.addEventListener('pointerup',end);Z.addEventListener('pointercancel',end);Z.addEventListener('lostpointercapture',end)}
+for(const F of[$('#wfire'),$('#wfire2')]){const at=new Map();
+ const stop=e=>{if(!at.has(e.pointerId))return;at.delete(e.pointerId);if(!at.size){F.classList.remove('on')}if(!document.querySelector('.wfire.on')){clearInterval(fireT);fireT=0}};
+ F.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{F.setPointerCapture(e.pointerId)}catch(_){}at.set(e.pointerId,[e.clientX,e.clientY]);F.classList.add('on');shoot3();try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}if(!fireT)fireT=setInterval(()=>{if(!cam3||!cam3.walk){clearInterval(fireT);fireT=0;return}shoot3()},170)});
+ F.addEventListener('pointermove',e=>{const q=at.get(e.pointerId);if(!q)return;lookBy(e.clientX-q[0],e.clientY-q[1]);at.set(e.pointerId,[e.clientX,e.clientY])});
+ F.addEventListener('pointerup',stop);F.addEventListener('pointercancel',stop);F.addEventListener('lostpointercapture',stop);F.addEventListener('contextmenu',e=>e.preventDefault())}
+$('#wcr').addEventListener('click',()=>{if(!cam3||!cam3.walk)return;crouch3=!crouch3;$('#wcr').setAttribute('aria-pressed',String(crouch3));cam3.p[1]=crouch3?Math.min(40,EYE3()):EYE3();r3()});
+$('#hud').addEventListener('contextmenu',e=>e.preventDefault());
+function rotTip(){const t=$('#wrot');if(!t)return;t.hidden=!(document.body.classList.contains('fps')&&innerHeight>innerWidth)}
+addEventListener('resize',()=>{rotTip();if(document.body.classList.contains('fps'))r3()});
 /* install tip: only in the web copy (it links a manifest), only when not already opened from the home screen */
 const WEBAPP=!DESK&&!!document.querySelector('link[rel=manifest]'),
  INSTALLED=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,
