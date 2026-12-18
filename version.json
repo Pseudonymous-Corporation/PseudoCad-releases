@@ -1,6 +1,6 @@
 {
-  "version": "0.53",
-  "notes": "New in 0.53: spawn NPCs in Pshooter and take them out with 5 paintball hits.",
+  "version": "0.54",
+  "notes": "New in 0.54: an M16-style paintball gun in your hands, realistic running NPCs with 100 health and double-damage headshots, and you can walk through doorways.",
   "history": [
     {
       "version": "0.04",
@@ -363,6 +363,14 @@
       "version": "0.53",
       "changes": [
         "Pshooter has a Spawn NPC button (or press N): a character runs around the room. Each paintball hit paints the part it hits and knocks off one of its 5 health bars; at 5 hits it falls over and leaves a paint puddle."
+      ]
+    },
+    {
+      "version": "0.54",
+      "changes": [
+        "You can now walk through doorways into the next room in Pshooter.",
+        "NPCs look like real people (random clothes, skin and hair) and run with moving arms and legs. They have 100 health: body hits take 20, headshots take 40. Paint stays where it hits them, and the crosshair shows a hit marker (red for headshots).",
+        "You now hold an M16-style paintball gun in Pshooter. It kicks when you shoot and moves as you walk."
       ]
     }
   ]
