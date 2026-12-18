@@ -1,6 +1,6 @@
 {
-  "version": "0.48",
-  "notes": "New in 0.48: more realistic paintballs: arcs, drips, and paint that runs off edges.",
+  "version": "0.49",
+  "notes": "New in 0.49: draw extra rooms and walls with right-click > Place Dot, and the views are now called Pschematics and Pshooter.",
   "history": [
     {
       "version": "0.04",
@@ -328,6 +328,14 @@
         "Paintballs fly on a real arc and can glance off surfaces at shallow angles.",
         "Splats look more real: an irregular body with swirled colors and spatter that stretches in the direction of the shot.",
         "Paint drips down walls and other upright surfaces. Paint that reaches an edge drips off and lands on whatever is below, like the floor or a desk."
+      ]
+    },
+    {
+      "version": "0.49",
+      "changes": [
+        "You can have more than one room in a layout. In Pschematics, right-click and choose Place Dot (press and hold on a phone), then right-click to add more corners. Right-click the first corner or press Enter to close the room; Esc stops and keeps what you placed (two dots make a single wall).",
+        "Walls that two rooms share are drawn as one wall in Pshooter.",
+        "The flat plan view is now called Pschematics and the 3D view is called Pshooter. The red Pshooter button sits next to Snap."
       ]
     }
   ]
