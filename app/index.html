@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PseudoCad</title>
-<meta name="pseudocad-version" content="0.49">
+<meta name="pseudocad-version" content="0.50">
 <meta name="pseudocad-token" content="">
 <meta name="pseudocad-scheme" content="2">
 <link rel="manifest" href="manifest.webmanifest">
@@ -70,7 +70,7 @@ header p{margin:0;font-size:13px;font-family:var(--mono);color:var(--mut)}
 .bar .upd.new{background:var(--or);border-color:var(--or);color:#fff}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none}
 </style>
-<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.49</p></div>
+<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.50</p></div>
 <div id="menu" class="menu" role="menu" hidden></div>
 <div id="cmenu" class="menu" role="menu" hidden></div>
 <div id="tmenu" class="menu" role="menu" hidden></div>
@@ -84,7 +84,7 @@ header p{margin:0;font-size:13px;font-family:var(--mono);color:var(--mut)}
 <button id="wb" data-a="walls">Edit Walls</button>
 <button data-a="rotl" title="Rotate Plan Left 90°" aria-label="Rotate Plan Left 90°">↺ 90°</button><button data-a="rotr" title="Rotate Plan Right 90°" aria-label="Rotate Plan Right 90°">↻ 90°</button>
 <button id="ub" data-a="undo">Undo</button><button id="rb" data-a="redo">Redo</button>
-<select id="snap" aria-label="Snap to grid"></select><button id="v3b" class="v3b" data-a="v3" aria-pressed="false" aria-label="Open Pshooter">Pshooter</button>
+<select id="snap" aria-label="Snap to grid"></select><span class="v3w"><button id="v3b" class="v3b" data-a="v3" aria-pressed="false" aria-label="Open Pshooter">Pshooter</button><span id="v3x" class="v3x" hidden aria-hidden="true">!</span></span>
 </div>
 
 <style>
@@ -128,6 +128,9 @@ main{max-width:1400px;margin:auto;padding-top:4px!important;display:grid;grid-te
 .ring{fill:none;stroke:var(--or);stroke-width:2.5}
 .v{fill:var(--pt);stroke:#000;stroke-width:2;cursor:move}.v.on{fill:var(--or)}
 .endv{fill:var(--pt);stroke:#000;stroke-width:1.5;pointer-events:none}
+.wgap{stroke:var(--or);stroke-width:2;stroke-dasharray:4 5;pointer-events:none}.gapsel{stroke:var(--or);stroke-width:6;stroke-dasharray:8 6;pointer-events:none;animation:gp 1s linear infinite}.gapring{fill:none;stroke:var(--or);stroke-width:3;pointer-events:none;animation:gr 1.1s ease-in-out infinite}@keyframes gp{to{stroke-dashoffset:-28}}@keyframes gr{50%{stroke-opacity:.25}}
+.v3w{position:relative;display:inline-flex}.v3x{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--or);border:2px solid #000;font:900 14px/18px var(--hd);text-align:center;pointer-events:none}.v3x[hidden]{display:none}body.ph .v3x{top:-5px;right:-5px}
+.plist li{display:flex;align-items:center;gap:10px;justify-content:space-between}.plist li button{flex:none;min-height:34px;font-size:13px;padding:0 10px;background:#161616;border-color:#333;color:#fff;font-weight:600}
 .rmenu{position:fixed;left:0;top:0;width:auto;min-width:150px;z-index:20;padding:4px}.rmenu .mi{min-height:38px;font-weight:600}.rmenu[hidden]{display:none}.draft *{pointer-events:none}#dbar{width:max-content}#dbar span{max-width:none}body.ph #dbar{width:auto}.dln{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.dln.dsh{stroke:var(--or);stroke-width:2;stroke-dasharray:6 5}.ddot{fill:var(--pt);stroke:#000;stroke-width:2}.dcur{fill:var(--or)}.dfirst{fill:none;stroke:var(--pt);stroke-width:2;stroke-dasharray:3 3}.dfirst.on{stroke:var(--or);stroke-width:3;stroke-dasharray:none}
 .rot{fill:var(--pt);stroke:#000;stroke-width:2;cursor:grab}.rotl{stroke:var(--pt);stroke-width:1.5;pointer-events:none}
 .hint{position:absolute;left:8px;right:64px;bottom:8px;font-size:13px;color:var(--mut);pointer-events:none}
@@ -341,10 +344,13 @@ const rOf=i=>{let s=0;for(const n of RS()){if(i<s+n)return[s,n];s+=n}return[0,S.
 const nx=i=>{const[s,k]=rOf(i);return s+(i-s+1)%k},pv=i=>{const[s,k]=rOf(i);return s+(i-s-1+k)%k};
 const polys=()=>{let s=0;return RS().map(k=>S.walls.slice(s,s+=k))};
 const roomOf=i=>{const[s,k]=rOf(i);return S.walls.slice(s,s+k)};
-const inRooms=q=>polys().some(P=>inPoly(q,P));
+/* S.open values: false = wall, true = open side (still a closed room), 2 = unclosed gap (room has no floor), 3 = no wall needed: another room's wall is there */
+const gapIn=r=>{let s=0;const R=RS();for(let k=0;k<r;k++)s+=R[k];return S.open.slice(s,s+R[r]).some(x=>x===2)};
+const cpolys=()=>polys().filter((P,r)=>P.length>2&&!gapIn(r));
+const inRooms=q=>cpolys().some(P=>inPoly(q,P));
 const wNm=(i,k)=>RS().length>1?`Room ${rIdx(i)+1}, ${k} ${i-rOf(i)[0]+1}`:`${k} ${i+1}`;
 const W=i=>{const p=roomOf(i),a=S.walls[i],b=S.walls[nx(i)],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,u=[dx/L,dy/L];let nn=[-u[1],u[0]];const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(!inPoly([m[0]+nn[0]*.5,m[1]+nn[1]*.5],p))nn=[-nn[0],-nn[1]];return{a,b,u,n:nn,L}};
-const normOpen=()=>{if(!Array.isArray(S.open))S.open=[];const n=S.walls.length;S.open=Array.from({length:n},(_,i)=>!!S.open[i]);let st=0;for(const k of RS()){if(S.open.slice(st,st+k).every(Boolean))S.open[st]=false;st+=k}};
+const normOpen=()=>{if(!Array.isArray(S.open))S.open=[];const n=S.walls.length;S.open=Array.from({length:n},(_,i)=>S.open[i]===2||S.open[i]===3?S.open[i]:!!S.open[i]);let st=0;for(const k of RS()){if(S.open.slice(st,st+k).every(Boolean))S.open[st]=false;st+=k}};
 const normGroups=()=>{if(!Array.isArray(S.items))S.items=[];const n={};for(const d of S.desks)if(d.g)n[d.g]=(n[d.g]||0)+1;for(const d of S.desks)if(d.g&&n[d.g]<2)delete d.g};
 const refresh=()=>{normOpen();normGroups();WS=S.walls.map((_,i)=>W(i))};
 const solid=j=>!S.open[j];
@@ -354,7 +360,7 @@ const lw=(d,x,y)=>{const r=d.rot*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return[
 const rp=(d,x0,y0,x1,y1)=>[lw(d,x0,y0),lw(d,x1,y0),lw(d,x1,y1),lw(d,x0,y1)];
 const cross=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
 const segX=(p1,p2,p3,p4)=>{const d1=cross(p3,p4,p1),d2=cross(p3,p4,p2),d3=cross(p1,p2,p3),d4=cross(p1,p2,p4);return((d1>0&&d2<0)||(d1<0&&d2>0))&&((d3>0&&d4<0)||(d3<0&&d4>0))};
-const inside=Q=>!Q.some((p,i)=>S.walls.some((a,j)=>solid(j)&&segX(p,Q[(i+1)%Q.length],a,S.walls[nx(j)])))&&(S.open.some((x,j)=>x&&rOf(j)[1]>2)||Q.every(p=>inRooms(p)));
+const inside=Q=>!Q.some((p,i)=>S.walls.some((a,j)=>solid(j)&&segX(p,Q[(i+1)%Q.length],a,S.walls[nx(j)])))&&(S.open.some((x,j)=>x===true&&rOf(j)[1]>2)||Q.every(p=>inRooms(p)));
 const sat=(A,B)=>{for(const Q of[A,B])for(let i=0;i<Q.length;i++){const a=Q[i],b=Q[(i+1)%Q.length],ax=a[1]-b[1],ay=b[0]-a[0];if(!ax&&!ay)continue;let m1=1e9,M1=-1e9,m2=1e9,M2=-1e9;for(const p of A){const v=p[0]*ax+p[1]*ay;m1=Math.min(m1,v);M1=Math.max(M1,v)}for(const p of B){const v=p[0]*ax+p[1]*ay;m2=Math.min(m2,v);M2=Math.max(M2,v)}if(M1<=m2+1e-6||M2<=m1+1e-6)return false}return true};
 const ray=(o,d,segs)=>{let best=Infinity;for(const[a,b]of segs){const ex=b[0]-a[0],ey=b[1]-a[1],den=d[0]*ey-d[1]*ex;if(Math.abs(den)<1e-9)continue;const t=((a[0]-o[0])*ey-(a[1]-o[1])*ex)/den,s=((a[0]-o[0])*d[1]-(a[1]-o[1])*d[0])/den;if(t>0.01&&s>=-1e-6&&s<=1+1e-6&&t<best)best=t}return best};
 const clampT=(o,w,half)=>Math.max(half,Math.min(w.L-half,o.t));
@@ -392,18 +398,18 @@ function magnet(d,skip){if(!isAx(d.rot))return;const tol=Math.max(1.5,10*px),F=[
  if(best[0]!==null)d.x+=best[0];if(best[1]!==null)d.y+=best[1]}
 
 const doorName=i=>S.doors.length>1?`door ${i+1}`:(S.doors[i].swing==='none'?'the doorway':'the door');
-function check(){const bad=new Set(),chair=new Set(),msgs=[];
+function check(){const bad=new Set(),chair=new Set(),msgs=[],ids=[];
  const zones=S.doors.map((o,i)=>{const g=doorG(o);if(!g||o.swing==='out')return null;return{name:doorName(i),p:o.swing==='none'?[g.e0,g.e1,add(g.e1,mul(g.w.n,24)),add(g.e0,mul(g.w.n,24))]:[g.H,...g.arc]}});
  const F=solids(),polys=F.map(o=>shapePoly(o,.25));
  F.forEach((d,i)=>{const Q=polys[i];
-  if(!inside(Q)){bad.add(d.id);msgs.push(`${d.name} runs into a wall.`)}
-  for(let j=i+1;j<F.length;j++){const o=F[j];if(d.g&&d.g===o.g)continue;if(sat(Q,polys[j])){bad.add(d.id);bad.add(o.id);msgs.push(`${d.name} overlaps ${o.name}.`)}}
-  for(const z of zones)if(z&&sat(Q,z.p)){bad.add(d.id);msgs.push(`${d.name} blocks ${z.name}.`)}
+  if(!inside(Q)){bad.add(d.id);msgs.push(`${d.name} runs into a wall.`);ids.push(d.id)}
+  for(let j=i+1;j<F.length;j++){const o=F[j];if(d.g&&d.g===o.g)continue;if(sat(Q,polys[j])){bad.add(d.id);bad.add(o.id);msgs.push(`${d.name} overlaps ${o.name}.`);ids.push(d.id)}}
+  for(const z of zones)if(z&&sat(Q,z.p)){bad.add(d.id);msgs.push(`${d.name} blocks ${z.name}.`);ids.push(d.id)}
  });
  S.desks.forEach(d=>{if(!hasChair(d))return;const h2=Math.min(d.w,30)/2,c=rp(d,-h2+.25,d.d/2+.25,h2-.25,d.d/2+S.clr-.25);let why='';
   if(!inside(c))why='a wall';else{const j=F.findIndex((o,k)=>o!==d&&sat(c,polys[k]));if(j>=0)why=F[j].name;else{const z=zones.find(z=>z&&sat(c,z.p));if(z)why=z.name}}
-  if(why){chair.add(d.id);msgs.push(`Not enough chair space at ${d.name} (runs into ${why}).`)}});
- return{bad,chair,msgs}}
+  if(why){chair.add(d.id);msgs.push(`Not enough chair space at ${d.name} (runs into ${why}).`);ids.push(d.id)}});
+ return{bad,chair,msgs,ids}}
 function nearest(d,kind){let b=Infinity;for(const o of S.outlets){if(o.kind!==kind&&o.kind!=='both')continue;const q=opos(o);if(q)b=Math.min(b,distRect(d,q.c))}return b}
 
 /* drawing */
@@ -427,8 +433,8 @@ const vis=sk=>{if(!sk)return true;const k=sk.k,o=selObj();return k==='desk'?V('d
  refresh();const DV=V('desk')?S.desks:[],IV=V('item')?S.items:[];
 const C=check(),fs=12*px,isS=(k,id)=>sel&&sel.k===k&&sel.id===id;
  const GS=MET()?19.685:12;let h=`<defs><pattern id="g" width="${GS}" height="${GS}" patternUnits="userSpaceOnUse"><path d="M${GS} 0H0V${GS}" fill="none" class="gl"/></pattern></defs>`;
- h+=polys().map(P=>`<polygon points="${PTS(P)}" class="floor"/>`).join('')+(P.set.grid?`<rect class="grid" x="${vb.x}" y="${vb.y}" width="${vb.w}" height="${vb.h}" fill="url(#g)"/>`:'');
- WS.forEach((w,i)=>{if(S.open[i]&&rOf(i)[1]===2)return;h+=`<line ${Ln(w.a,w.b)} class="hit" data-k="wall" data-id="${i}"/>`});
+ h+=cpolys().map(P=>`<polygon points="${PTS(P)}" class="floor"/>`).join('')+(P.set.grid?`<rect class="grid" x="${vb.x}" y="${vb.y}" width="${vb.w}" height="${vb.h}" fill="url(#g)"/>`:'');
+ WS.forEach((w,i)=>{if(S.open[i]===3||S.open[i]&&rOf(i)[1]===2)return;h+=`<line ${Ln(w.a,w.b)} class="hit" data-k="wall" data-id="${i}"/>`});
  const DG=(V('door')?S.doors:[]).map(o=>[o,doorG(o)]).filter(x=>x[1]);
  for(const[o,g]of DG){const s=isS('door',o.id);
   if(o.swing==='none')h+=`<polygon points="${PTS([g.e0,g.e1,add(g.e1,mul(g.w.n,24)),add(g.e0,mul(g.w.n,24))])}" class="zone${s?' sel':''}" data-k="door" data-id="${o.id}"/>`;
@@ -446,9 +452,9 @@ const C=check(),fs=12*px,isS=(k,id)=>sel&&sel.k===k&&sel.id===id;
  /* desk labels: sized to fit inside the desk and turned with it (flipped 180° when they'd read upside down) */
  for(const d of[...DV,...IV]){const it=S.items.includes(d),L=DL(d,fs,it);if(!L.lines.length)continue;
   const ctr=lw(d,0,it?0:1.5);h+=`<g transform="translate(${ctr[0]} ${ctr[1]}) rotate(${L.trot})"><text class="lbl" font-size="${L.f}" text-anchor="middle">${L.lines.map((t,k)=>`<tspan x="0" y="${(k-(L.lines.length-1)/2)*L.f*1.2}" dy="0.35em"${k?' class="sub"':''}>${esc(t)}</tspan>`).join('')}</text></g>`}
- WS.forEach((w,i)=>{h+=S.open[i]?(V('open')&&rOf(i)[1]>2?`<line ${Ln(w.a,w.b)} class="wopen"/>`:''):`<line ${Ln(w.a,w.b)} class="wallp" stroke-width="3"/>`});
+ WS.forEach((w,i)=>{h+=S.open[i]===3?'':S.open[i]===2?`<line ${Ln(w.a,w.b)} class="wgap"/>`:S.open[i]?(V('open')&&rOf(i)[1]>2?`<line ${Ln(w.a,w.b)} class="wopen"/>`:''):`<line ${Ln(w.a,w.b)} class="wallp" stroke-width="3"/>`});
  for(const[o,g]of DG)h+=`<line ${Ln(g.e0,g.e1)} class="gap" stroke-width="7"/><line ${Ln(g.e0,g.e1)} class="hit" data-k="door" data-id="${o.id}"/>`;
- if(sel&&(sel.k==='wall')&&WS[sel.i]){const w=WS[sel.i];h+=`<line ${Ln(w.a,w.b)} class="wsel"/><circle cx="${w.b[0]}" cy="${w.b[1]}" r="${6*px}" class="endv"/>`}
+ if(sel&&(sel.k==='wall')&&WS[sel.i]){const w=WS[sel.i];h+=S.open[sel.i]===2?`<line ${Ln(w.a,w.b)} class="gapsel"/><circle cx="${w.a[0]}" cy="${w.a[1]}" r="${14*px}" class="gapring"/><circle cx="${w.b[0]}" cy="${w.b[1]}" r="${14*px}" class="gapring"/>`:`<line ${Ln(w.a,w.b)} class="wsel"/><circle cx="${w.b[0]}" cy="${w.b[1]}" r="${6*px}" class="endv"/>`}
  const r=Math.max(2.5,7*px);
  for(const o of S.outlets){if(!V(o.kind==='both'?'both':o.kind==='data'?'data':'power'))continue;const q=opos(o);if(!q)continue;const c=add(q.c,mul(q.w.n,Math.max(3,r+2)));
   let g='';if(o.kind!=='data')g+=`<circle r="${r}" class="${o.kind==='both'?'pwn':'pw'}"/><line ${Ln([-r*.35,-r*.4],[-r*.35,r*.4])} class="slot"/><line ${Ln([r*.35,-r*.4],[r*.35,r*.4])} class="slot"/>`;
@@ -550,7 +556,7 @@ const PRE=[[40,20],[48,24],[55,24],[60,30],[72,30]];
 const sw=(v,o)=>v===o?' selected':'';
 function insp(){const o=selObj();let h='';
  if(!sel){let per=0;refresh();WS.forEach(w=>per+=w.L);
-  h=`<div class="rh"><h2>${esc(curTab().name)}</h2><button data-a="trename">Rename</button>${unsaved(curTab())?'<button data-a="tsave" class="tsv">Save</button>':'<button id="tsm" data-a="tsmenu" class="tsv done" aria-haspopup="menu" aria-expanded="false">Saved ▾</button>'}</div><div class="stat"><div><b>${MET()?(area()*0.00064516).toFixed(2):(area()/144).toFixed(1)}</b>${MET()?'m²':'Sq Ft'}</div><div><b>${esc(fmt(per))}</b>Around</div><div><b>${S.open.filter(x=>!x).length}</b>Walls</div>${S.open.some(Boolean)?`<div><b>${S.open.filter(Boolean).length}</b>Open</div>`:''}${RS().length>1?`<div><b>${RS().length}</b>Rooms</div>`:''}</div>
+  h=`<div class="rh"><h2>${esc(curTab().name)}</h2><button data-a="trename">Rename</button>${unsaved(curTab())?'<button data-a="tsave" class="tsv">Save</button>':'<button id="tsm" data-a="tsmenu" class="tsv done" aria-haspopup="menu" aria-expanded="false">Saved ▾</button>'}</div><div class="stat"><div><b>${MET()?(area()*0.00064516).toFixed(2):(area()/144).toFixed(1)}</b>${MET()?'m²':'Sq Ft'}</div><div><b>${esc(fmt(per))}</b>Around</div><div><b>${S.open.filter(x=>!x).length}</b>Walls</div>${S.open.some(x=>x===true)?`<div><b>${S.open.filter(x=>x===true).length}</b>Open</div>`:''}${RS().length>1?`<div><b>${RS().length}</b>Rooms</div>`:''}</div>
   <div class="row"><button data-a="meas">Enter Wall Measurements</button><button data-a="walls">${wallMode?'Done with Walls':'Drag Walls by Hand'}</button></div>
   <div class="f" style="margin-top:12px"><label>Chair Space Behind Each Desk<input data-f="clr" value="${fv(S.clr)}"></label><label>Wall Height (Pshooter)<input data-f="wh" value="${fv(WALLH())}"></label><label>Wall Color (Pshooter)<select data-f="wc">${colOpts(WALLC,S.wc||'','Light Grey')}</select></label><label>Floor (Pshooter)<select data-f="fc">${colOpts(Object.keys(FLOORS),S.fc||'','Dark',FLOORS)}</select></label></div>
   <p class="note">Tap a desk, door, outlet or wall to change it. ${EX().hint}</p>`}
@@ -570,6 +576,7 @@ function insp(){const o=selObj();let h='';
  else if(sel.k==='outlet'&&o){const w=WS[o.wall],t=w?clampT(o,w,0):0;
   h=`<h2>Outlet</h2><div class="f"><label class="full">Type<select data-f="kind"><option value="power"${sw(o.kind,'power')}>Power Outlet</option><option value="data"${sw(o.kind,'data')}>Network Jack</option><option value="both"${sw(o.kind,'both')}>Power and Network</option></select></label><label class="full">From Corner<input data-f="opos" value="${fv(t)}"></label></div>
   <div class="row"><button data-a="del" class="danger">Delete</button></div><p class="note">Drag it along any wall. Measured from the grey dot to its center.</p>`}
+ else if(sel.k==='wall'&&WS[sel.i]&&S.open[sel.i]===2){h=`<h2>${RS().length>1?'Room '+(rIdx(sel.i)+1)+': ':''}Unclosed Gap</h2><p class="note" style="margin-top:0">The walls don't meet here (the flashing red line), so this room isn't closed and gets no floor. Close it with a wall, leave this side open (an open side still counts as closed), or turn on Edit Walls and drag the red-ringed corners.</p><div class="row"><button data-a="gapw" class="p2">Close With Wall</button><button data-a="gapo">Leave Open Side</button></div>${RS().length>1?'<div class="row"><button data-a="delroomq" class="danger">Delete This Room</button></div>':''}`}
  else if(sel.k==='wall'&&WS[sel.i]&&S.open[sel.i]){h=`<h2>${wNm(sel.i,'Open Side')}</h2><label>Width of Opening<input data-f="wlen" value="${fv(WS[sel.i].L)}"></label>
   <p class="note">This side has no wall. Desks can extend through it, and doors and outlets can't go here.</p>
   <div class="row"><button data-a="wopen" class="p2">Put Wall Back</button><button data-a="split">Add Corner in Middle</button></div>${RS().length>1?`<div class="row"><button data-a="delroomq" class="danger">${rOf(sel.i)[1]===2?'Delete This Wall':'Delete This Room'}</button></div>`:''}`}
@@ -580,10 +587,10 @@ function insp(){const o=selObj();let h='';
  else if(sel.k==='vert'){h=`<h2>Corner</h2><p class="note" style="margin-top:0">Drag it to reshape the room. It lines up with the neighboring corners when it gets close.</p><div class="row"><button data-a="delv" class="danger">Delete Corner</button><button data-a="desel">Done</button></div>`}
  panel.innerHTML=h}
 
-function chk(){const C=check();let h=C.msgs.length?C.msgs.map(m=>`<li>${esc(m)}</li>`).join(''):'<li class="ok">No overlaps, blocked doors or tight chair space.</li>';
+function chk(){const C=check(),G=gapProbs(),M=[...G.map(g=>g.msg),...C.msgs];let h=M.length?M.map(m=>`<li>${esc(m)}</li>`).join(''):'<li class="ok">No overlaps, blocked doors or tight chair space.</li>';
  for(const d of S.desks){const p=nearest(d,'power'),n=nearest(d,'data');h+=`<li class="info"><b>${esc(d.name)}</b>: power ${isFinite(p)?esc(fmt(p)):'none marked'}${S.outlets.some(o=>o.kind!=='power')?`, network ${isFinite(n)?esc(fmt(n)):'none'}`:''} away</li>`}
  $('#check').innerHTML=h}
-function bar(){$('#wb').classList.toggle('on',wallMode);$('#wb').textContent=wallMode?'Done with Walls':'Edit Walls';$('#ub').disabled=!undo.length;$('#rb').disabled=!redo.length;
+function bar(){{const n=probs().length,x=$('#v3x');x.hidden=!n;$('#v3b').title=n?`${n} problem${n>1?'s':''} found: click to see`:''}$('#wb').classList.toggle('on',wallMode);$('#wb').textContent=wallMode?'Done with Walls':'Edit Walls';$('#ub').disabled=!undo.length;$('#rb').disabled=!redo.length;
  const so=SNAPS(),el=$('#snap');if(el.dataset.u!==P.set.units){el.dataset.u=P.set.units;el.innerHTML=so.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}
  if(!so.some(([v])=>v===snap)){const near=so.reduce((a,b)=>b[0]&&Math.abs(b[0]-snap)<Math.abs(a[0]-snap)?b:a,so[1]);snap=snap?near[0]:0}
  el.value=String(snap)}
@@ -694,6 +701,28 @@ function dsnap(p){if(draft&&draft.pts.length>=3){const q=draft.pts[0];if(Math.hy
  if(draft&&draft.pts.length){for(const o of[draft.pts[draft.pts.length-1],draft.pts[0]]){if(Math.abs(q[0]-o[0])<tol)q[0]=o[0];if(Math.abs(q[1]-o[1])<tol)q[1]=o[1]}}
  refresh();for(const w of WS){const t=(q[0]-w.a[0])*w.u[0]+(q[1]-w.a[1])*w.u[1];if(t<0||t>w.L)continue;const r=add(w.a,mul(w.u,t));if(Math.hypot(q[0]-r[0],q[1]-r[1])<8*px){q=[Math.round(r[0]*100)/100,Math.round(r[1]*100)/100];break}}
  return{p:q}}
+/* problems shown before Pshooter: unclosed rooms + Layout Check items */
+function gapProbs(){refresh();const out=[];S.open.forEach((x,i)=>{if(x===2)out.push({t:'gap',i,msg:`${RS().length>1?'Room '+(rIdx(i)+1):'The room'} is unclosed: its walls don't meet, so it has no floor.`})});return out}
+function probs(){const C=check();return[...gapProbs(),...C.msgs.map((m,k)=>({t:'obj',id:C.ids[k],msg:m}))]}
+let PR=[];
+function showProbs(){PR=probs();openDlg(`<h2>Fix These First?</h2><p class="note" style="margin-top:4px">Pshooter found ${PR.length===1?'a problem':PR.length+' problems'} in this layout.</p><ul class="warn plist" style="margin:10px 0 4px">${PR.map((p,k)=>`<li><span>${esc(p.msg)}</span><button data-a="goto" data-k="${k}">Take Me There</button></li>`).join('')}</ul><div class="row"><button data-a="v3go" class="p2">Start Anyway</button><button data-a="close">Cancel</button></div>`)}
+function lookAt(p,span){const r=svg.getBoundingClientRect();if(!r.width)return;vb.w=clampW(Math.max(span*2.5,150));vb.h=vb.w*r.height/r.width;vb.x=p[0]-vb.w/2;vb.y=p[1]-vb.h/2}
+function goTo(k){const q=PR[k];closeDlg();if(!q)return;if(view3)setView3(false);refresh();
+ if(q.t==='gap'){const w=WS[q.i];if(!w)return;sel={k:'wall',i:q.i};lookAt([(w.a[0]+w.b[0])/2,(w.a[1]+w.b[1])/2],w.L)}
+ else{const d=byId(S.desks,q.id),o=d||byId(S.items||[],q.id);if(!o)return;sel={k:d?'desk':'item',id:o.id};lookAt([o.x,o.y],Math.max(o.w,o.d)+(d?S.clr:0))}
+ all();if(PHQ.matches)sheet(true)}
+/* where a new room's edge runs along an existing solid wall, split it there and reuse that wall (open = 3) */
+function reuseWalls(D,O){refresh();const n=D.length,P=[],Q=[];
+ for(let i=0;i<n;i++){const a=D[i],b=D[(i+1)%n],L=Math.hypot(b[0]-a[0],b[1]-a[1]);P.push(a);if(L<0.5){Q.push(O[i]);continue}
+  const u=[(b[0]-a[0])/L,(b[1]-a[1])/L],iv=[];
+  WS.forEach((w,j)=>{if(S.open[j])return;if(Math.abs(w.u[0]*u[1]-w.u[1]*u[0])>0.01)return;const d=p=>Math.abs((p[0]-a[0])*-u[1]+(p[1]-a[1])*u[0]);if(d(w.a)>0.5||d(w.b)>0.5)return;
+   const ta=(w.a[0]-a[0])*u[0]+(w.a[1]-a[1])*u[1],tb=(w.b[0]-a[0])*u[0]+(w.b[1]-a[1])*u[1],t0=Math.max(0,Math.min(ta,tb)),t1=Math.min(L,Math.max(ta,tb));if(t1-t0>0.5)iv.push([t0,t1])});
+  if(!iv.length){Q.push(O[i]);continue}
+  iv.sort((x,y)=>x[0]-y[0]);const m=[];for(const v of iv){const l=m[m.length-1];if(l&&v[0]<=l[1]+0.5)l[1]=Math.max(l[1],v[1]);else m.push([...v])}
+  const pt=t=>[Math.round((a[0]+u[0]*t)*100)/100,Math.round((a[1]+u[1]*t)*100)/100],seg=[];let t=0;
+  for(const[s0,s1]of m){if(s0>t+0.5)seg.push([t,s0,O[i]]);seg.push([Math.max(t,s0),Math.min(s1,L),3]);t=s1}if(t<L-0.5)seg.push([t,L,O[i]]);
+  seg.forEach((g,k)=>{if(k>0)P.push(pt(g[0]));Q.push(g[2])})}
+ return[P,Q]}
 let rmAt=null;
 function rmenu(x,y){const m=$('#rmenu');if(x==null){m.hidden=true;rmAt=null;return}rmAt=[x,y];m.hidden=false;const w=m.offsetWidth,h=m.offsetHeight;m.style.left=Math.max(4,Math.min(x,innerWidth-w-4))+'px';m.style.top=Math.max(4,Math.min(y,innerHeight-h-4))+'px';m.querySelector('button').focus({preventScroll:true})}
 document.addEventListener('pointerdown',e=>{if(rmAt&&!e.target.closest('#rmenu'))rmenu()},true);
@@ -704,14 +733,17 @@ function addDot(cx,cy){if(view3)return;const s=dsnap(toW(cx,cy));
  if(s.close){finishRoom(true);return}
  const l=draft.pts[draft.pts.length-1];if(Math.hypot(s.p[0]-l[0],s.p[1]-l[1])<1)return;
  draft.pts.push(s.p);draft.cur=s.p;draft.close=false;draw()}
-function finishRoom(closed){if(!draft)return;const D=draft.pts,n=D.length;
+function finishRoom(closed,gap){if(!draft)return;const D=draft.pts,n=D.length;
  if(n<3&&(closed||n<2)){toast('A room needs at least 3 corners.');return}
  let a=0;D.forEach((q,i)=>{const b=D[(i+1)%n];a+=q[0]*b[1]-b[0]*q[1]});if(n>2&&Math.abs(a)/2<144){toast('That room is too small. Make it at least 1 square foot.');return}
  for(let i=0;i<n;i++)for(let j=i+2;j<n;j++){if(i===0&&j===n-1)continue;if(segX(D[i],D[(i+1)%n],D[j],D[(j+1)%n])){toast('Those walls cross each other. Undo a corner and try again.');return}}
- normOpen();const q=[...RS()],st=S.walls.length;S.walls.push(...D.map(p=>[p[0],p[1]]));S.open.push(...D.map((_,i)=>!closed&&i===n-1));q.push(n);setRS(q);
- draft=null;sel={k:'wall',i:st};commit();toast(closed?'Room added.':n===2?'Wall added.':'Room added with the last side left open.')}
+ let O=D.map((_,i)=>!closed&&i===n-1?(gap&&n>2?2:true):false),Pt=D.map(p=>[p[0],p[1]]);
+ if(n===2){const[,Q2]=reuseWalls(Pt,[false,false]);if(Q2.length===2&&Q2[0]===3){toast('There\'s already a wall there.');return}}
+ else{[Pt,O]=reuseWalls(Pt,O);if(O.every(x=>x===3||x===true)){toast('There are already walls all the way around there.');return}}
+ normOpen();const q=[...RS()],st=S.walls.length;S.walls.push(...Pt);S.open.push(...O);q.push(Pt.length);setRS(q);
+ draft=null;sel={k:'wall',i:st};commit();toast(gap&&n>2?'Saved. The room is unclosed: its walls don\'t meet yet.':closed?'Room added.':n===2?'Wall added.':'Room added with the last side left open.')}
 /* Esc: stop drawing but keep what's placed (3+ dots: room with the last side open; 2: one wall; 1 dot: nothing to keep) */
-function stopDraw(){if(!draft)return;if(draft.pts.length<2){draft=null;all();toast('One dot can\'t make a wall, so nothing was added.');return}finishRoom(false)}
+function stopDraw(){if(!draft)return;if(draft.pts.length<2){draft=null;all();toast('One dot can\'t make a wall, so nothing was added.');return}finishRoom(false,true)}
 
 /* pointer handling */
 const ptrs=new Map();
@@ -803,7 +835,10 @@ function act(a,b){const o=selObj();
   case'rotl':case'rotr':rotPlan(a==='rotr'?1:-1);fit();break;
   case'walls':if(view3)setView3(false);wallMode=!wallMode;if(!wallMode&&sel&&sel.k==='vert')sel=null;all();return;
   case'undo':doUndo();return;case'redo':doRedo();return;
-  case'v3':setView3(!view3);return;
+  case'v3':if(!view3&&probs().length){showProbs();return}setView3(!view3);return;
+  case'v3go':closeDlg();setView3(true);return;
+  case'goto':goTo(+b.dataset.k);return;
+  case'gapw':case'gapo':{const i=sel&&sel.i;if(i==null||S.open[i]!==2)return;topo(()=>{S.open[i]=a==='gapo'});break}
   case'clrp':delete paint3[P.tab];balls3.length=0;drops3.length=0;pend3.length=0;$('#clrp').hidden=true;r3();return;
   case'walk':walk3(!(cam3&&cam3.walk));return;
   case'pic':pic3();return;
@@ -1051,7 +1086,7 @@ function build3(opt){refresh();const eye=opt.eye||[0,1e6,0],T=[],Ln=[],X=[],XL=[
  const ell=(cx,cz,rot,rx,rz,n=28)=>{const r=rot*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return[...Array(n)].map((_,k)=>{const a=k/n*Math.PI*2,x=rx*Math.cos(a),z=rz*Math.sin(a);return[cx+x*c-z*s,cz+x*s+z*c]})};
  const WH=WALLH(),cW=hex3(S.wc&&COLS[S.wc]?COLS[S.wc][1]:'#d6d6d6'),cWe=hex3('#5a5a5a'),cF=hex3(S.fc&&FLOORS[S.fc]?FLOORS[S.fc][1]:'#121212'),cG=lum3(cF)>0.45?cF.map(x=>x*0.8):cF.map(x=>Math.min(1,x+0.08)),cD=hex3('#2a2a2a'),cDe=hex3('#f0f0f0'),cR=hex3('#e90902'),cCh=hex3('#3c3c3c'),cChe=hex3('#9a9a9a'),cI=hex3('#202020'),cIe=hex3('#bdbdbd'),cGhost=hex3('#4a4a4a');
  /* floor and grid (grid lines clipped to the room) */
- const FPS=polys();for(const fp of FPS)if(fp.length>2)for(const[i,j,k]of tri3(fp))tri([fp[i][0],0,fp[i][1]],[fp[j][0],0,fp[j][1]],[fp[k][0],0,fp[k][1]],[0,1,0],cF);
+ const FPS=cpolys();for(const fp of FPS)if(fp.length>2)for(const[i,j,k]of tri3(fp))tri([fp[i][0],0,fp[i][1]],[fp[j][0],0,fp[j][1]],[fp[k][0],0,fp[k][1]],[0,1,0],cF);
  if(opt.grid&&P.set.grid)for(const fp of FPS.filter(f=>f.length>2)){const G=MET()?19.685:12,b=bounds3(),cut=(axis,v)=>{const hits=[];for(let i=0;i<fp.length;i++){const a=fp[i],c=fp[(i+1)%fp.length],a0=a[axis],c0=c[axis];if((a0<=v)!==(c0<=v)){const t=(v-a0)/(c0-a0);hits.push(a[1-axis]+t*(c[1-axis]-a[1-axis]))}}return hits.sort((p,q)=>p-q)};
   for(let x=Math.ceil(b.x0/G)*G;x<=b.x1;x+=G){const h=cut(0,x);for(let k=0;k+1<h.length;k+=2)line([x,0.15,h[k]],[x,0.15,h[k+1]],cG)}
   for(let z=Math.ceil(b.z0/G)*G;z<=b.z1;z+=G){const h=cut(1,z);for(let k=0;k+1<h.length;k+=2)line([h[k],0.15,z],[h[k+1],0.15,z],cG)}}
@@ -1060,7 +1095,7 @@ function build3(opt){refresh();const eye=opt.eye||[0,1e6,0],T=[],Ln=[],X=[],XL=[
   if(SHW[k].some(x=>x[1]>A.L-0.5)||SHW[j].some(x=>x[0]<0.5)){outS[j]=pb;outE[k]=add(A.b,mul(A.n,-WALLT));continue}
   if(Math.abs(den)<1e-6){outS[j]=outE[k]=pb;continue}const t=((pb[0]-pa[0])*B.u[1]-(pb[1]-pa[1])*B.u[0])/den;const q=add(pa,mul(A.u,t));outS[j]=outE[k]=Math.hypot(q[0]-B.a[0],q[1]-B.a[1])>WALLT*4?pb:q}
  const DG=S.doors.map(o=>[o,doorG(o)]).filter(x=>x[1]),SP=spans3(DG,SHW);
- WS.forEach((w,i)=>{if(S.open[i]){line([w.a[0],0.2,w.a[1]],[w.b[0],0.2,w.b[1]],cGhost);return}
+ WS.forEach((w,i)=>{if(S.open[i]){if(S.open[i]!==3)line([w.a[0],0.2,w.a[1]],[w.b[0],0.2,w.b[1]],S.open[i]===2?cR:cGhost);return}
   const mid=[(w.a[0]+w.b[0])/2,(w.a[1]+w.b[1])/2],facing=opt.cut&&(eye[0]-mid[0])*-w.n[0]+(eye[2]-mid[1])*-w.n[1]>0,wsel=opt.sel&&sel&&sel.k==='wall'&&sel.i===i;
   const P0=t=>add(w.a,mul(w.u,t)),O=t=>t<=0.001?outS[i]:t>=w.L-0.001?outE[i]:add(P0(t),mul(w.n,-WALLT)),H=WALLT/2;
   for(const sp of SP[i]){const sh=sp.sh,ws=wsel||(sh&&opt.sel&&sel&&sel.k==='wall'&&sel.i===sp.j);

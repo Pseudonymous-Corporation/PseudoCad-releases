@@ -1,6 +1,6 @@
 {
-  "version": "0.49",
-  "notes": "New in 0.49: draw extra rooms and walls with right-click > Place Dot, and the views are now called Pschematics and Pshooter.",
+  "version": "0.50",
+  "notes": "New in 0.50: unclosed rooms are flagged before Pshooter, with Take Me There to fix them, and new rooms reuse walls that are already there.",
   "history": [
     {
       "version": "0.04",
@@ -336,6 +336,14 @@
         "You can have more than one room in a layout. In Pschematics, right-click and choose Place Dot (press and hold on a phone), then right-click to add more corners. Right-click the first corner or press Enter to close the room; Esc stops and keeps what you placed (two dots make a single wall).",
         "Walls that two rooms share are drawn as one wall in Pshooter.",
         "The flat plan view is now called Pschematics and the 3D view is called Pshooter. The red Pshooter button sits next to Snap."
+      ]
+    },
+    {
+      "version": "0.50",
+      "changes": [
+        "Stopping a drawing with Esc now leaves the room unclosed. Unclosed rooms get no floor and show a red dashed gap.",
+        "A ! on the Pshooter button means something needs fixing. Clicking it lists the problems (unclosed rooms, desks in the wall, and so on) with Take Me There to jump to each one, or Start Anyway.",
+        "A new room drawn against an existing wall uses that wall instead of adding a second one."
       ]
     }
   ]
