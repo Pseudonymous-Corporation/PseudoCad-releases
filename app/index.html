@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PseudoCad</title>
-<meta name="pseudocad-version" content="0.47">
+<meta name="pseudocad-version" content="0.48">
 <meta name="pseudocad-token" content="">
 <meta name="pseudocad-scheme" content="2">
 <link rel="manifest" href="manifest.webmanifest">
@@ -70,7 +70,7 @@ header p{margin:0;font-size:13px;font-family:var(--mono);color:var(--mut)}
 .bar .upd.new{background:var(--or);border-color:var(--or);color:#fff}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none}
 </style>
-<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.47</p></div>
+<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.48</p></div>
 <div id="menu" class="menu" role="menu" hidden></div>
 <div id="cmenu" class="menu" role="menu" hidden></div>
 <div id="tmenu" class="menu" role="menu" hidden></div>
@@ -749,7 +749,7 @@ function act(a,b){const o=selObj();
   case'walls':if(view3)setView3(false);wallMode=!wallMode;if(!wallMode&&sel&&sel.k==='vert')sel=null;all();return;
   case'undo':doUndo();return;case'redo':doRedo();return;
   case'v3':setView3(!view3);return;
-  case'clrp':delete paint3[P.tab];balls3.length=0;$('#clrp').hidden=true;r3();return;
+  case'clrp':delete paint3[P.tab];balls3.length=0;drops3.length=0;pend3.length=0;$('#clrp').hidden=true;r3();return;
   case'walk':walk3(!(cam3&&cam3.walk));return;
   case'pic':pic3();return;
   case'expm':expOpen($('#expm').hidden);return;
@@ -1067,14 +1067,16 @@ function selbar3(){const b=$('#selbar');if(!b)return;const show=view3&&cam3&&!ca
  if(show){b.querySelectorAll('[data-a=r15],[data-a=dup]').forEach(x=>x.hidden=!obj);$('#selname').textContent=sel.k==='door'?'Door':sel.k==='outlet'?'Outlet':selObj().name||''}}
 /* paintball (Walk Through): shoots from just below your eye to whatever the crosshair points at, then leaves a random
    rainbow splat flat on that surface. Paint is kept per layout tab for this session only: not saved, not exported. */
-const paint3={},balls3=[];let paintRaf=0,paintT=0,lastShot3=0;
+const paint3={},balls3=[],drops3=[],pend3=[];let paintRaf=0,paintT=0,lastShot3=0;
 const tabPaint3=()=>paint3[P.tab]||(paint3[P.tab]=[]);
-/* ray vs. rotated box with the surface normal where it enters */
+/* ray vs. rotated box: entry distance, surface normal and the face it hit (4 corners, world space) */
 function obbN3(R,cx,cz,rot,hw,hd,y0,y1){const a=rot*Math.PI/180,c=Math.cos(a),sn_=Math.sin(a),ox=R.o[0]-cx,oz=R.o[2]-cz;
  const o=[ox*c+oz*sn_,R.o[1],-ox*sn_+oz*c],d=[R.d[0]*c+R.d[2]*sn_,R.d[1],-R.d[0]*sn_+R.d[2]*c],lo=[-hw,y0,-hd],hi=[hw,y1,hd];let t0=-1e9,t1=1e9,ax=-1,sg=0;
  for(let i=0;i<3;i++){if(Math.abs(d[i])<1e-9){if(o[i]<lo[i]||o[i]>hi[i])return null;continue}let a1=(lo[i]-o[i])/d[i],a2=(hi[i]-o[i])/d[i],s1=-1;if(a1>a2){[a1,a2]=[a2,a1];s1=1}
   if(a1>t0){t0=a1;ax=i;sg=s1}t1=Math.min(t1,a2);if(t0>t1)return null}
- if(t0<0.01||ax<0)return null;const ln=[0,0,0];ln[ax]=sg;return{t:t0,n:[ln[0]*c-ln[2]*sn_,ln[1],ln[0]*sn_+ln[2]*c]}}
+ if(t0<0.01||ax<0)return null;const W=(l)=>[cx+l[0]*c-l[2]*sn_,l[1],cz+l[0]*sn_+l[2]*c],ln=[0,0,0];ln[ax]=sg;
+ const [p,q]=[0,1,2].filter(i=>i!==ax),fc=sg<0?lo[ax]:hi[ax],face=[[lo[p],lo[q]],[hi[p],lo[q]],[hi[p],hi[q]],[lo[p],hi[q]]].map(([a_,b_])=>{const l=[0,0,0];l[ax]=fc;l[p]=a_;l[q]=b_;return W(l)});
+ return{t:t0,n:[ln[0]*c-ln[2]*sn_,ln[1],ln[0]*sn_+ln[2]*c],face}}
 /* every surface a paintball can hit while walking */
 function targets3(){refresh();const out=[],WH=WALLH(),box=(cx,cz,rot,hw,hd,y0,y1)=>out.push([cx,cz,rot,hw,hd,y0,y1]),local=(o,lx,lz)=>{const a=o.rot*Math.PI/180;return[o.x+lx*Math.cos(a)-lz*Math.sin(a),o.y+lx*Math.sin(a)+lz*Math.cos(a)]};
  const DG=S.doors.map(o=>[o,doorG(o)]).filter(x=>x[1]);
@@ -1086,32 +1088,90 @@ function targets3(){refresh();const out=[],WH=WALLH(),box=(cx,cz,rot,hw,hd,y0,y1
   const nm=d.mon==null?1:d.mon,mw=Math.min(24,(d.w-4)/Math.max(1,nm)*0.9);if(d.d>=14)for(let k=0;k<nm;k++){const cx=nm===1?0:(k===0?-1:1)*(mw/2+0.8),c=local(d,cx,-hd+2.6);box(c[0],c[1],d.rot,mw/2,0.6,h+3,h+3+Math.min(14,mw*0.6))}
   if(hasChair(d)&&V('chair')){const cy=hd+Math.min(S.clr,30)/2,c=local(d,0,cy),b=local(d,0,cy+8.5);box(c[0],c[1],d.rot,9,9,16.5,19);box(b[0],b[1],d.rot,9,1,19,35)}}
  if(V('item'))for(const o of S.items||[])box(o.x,o.y,o.rot,o.w/2,o.d/2,0,ITEMH(o));return out}
-function hitScan3(R){let best=null;for(const b of targets3()){const h=obbN3(R,...b);if(h&&(!best||h.t<best.t))best=h}
- if(R.d[1]<-1e-6){const t=-R.o[1]/R.d[1],q=[R.o[0]+R.d[0]*t,R.o[2]+R.d[2]*t];if(t>0.01&&inPoly(q,S.walls)&&(!best||t<best.t))best={t,n:[0,1,0]}}
- return best?{p:[R.o[0]+R.d[0]*best.t,R.o[1]+R.d[1]*best.t,R.o[2]+R.d[2]*best.t],n:best.n,t:best.t}:null}
+/* nearest surface along a ray (optionally within maxT); floor counts too */
+function hitScan3(R,maxT=1e9,TG){let best=null;for(const b of TG||targets3()){const h=obbN3(R,...b);if(h&&h.t<=maxT&&(!best||h.t<best.t))best=h}
+ if(R.d[1]<-1e-6){const t=-R.o[1]/R.d[1],q=[R.o[0]+R.d[0]*t,R.o[2]+R.d[2]*t];if(t>0.01&&t<=maxT&&inPoly(q,S.walls)&&(!best||t<best.t))best={t,n:[0,1,0],floor:true}}
+ return best?{p:[R.o[0]+R.d[0]*best.t,R.o[1]+R.d[1]*best.t,R.o[2]+R.d[2]*best.t],n:best.n,t:best.t,face:best.face,floor:!!best.floor}:null}
+/* paintballs fly on a real arc (1800"/s, gravity), checked against the room every small step; glancing hits sometimes bounce */
+const PB_V=1800,PB_G=386;
 function shoot3(){if(!view3||!cam3||!cam3.walk)return;const now=performance.now();if(now-lastShot3<110)return;lastShot3=now;
- const cp=Math.cos(cam3.pitch),d=[-cp*Math.sin(cam3.yaw),-Math.sin(cam3.pitch),-cp*Math.cos(cam3.yaw)],e=cam3.p,hit=hitScan3({o:e,d});
- const right=[Math.cos(cam3.yaw),0,-Math.sin(cam3.yaw)],start=[e[0]+d[0]*8+right[0]*3,e[1]+d[1]*8-4,e[2]+d[2]*8+right[2]*3],end=hit?hit.p:[e[0]+d[0]*2000,e[1]+d[1]*2000,e[2]+d[2]*2000];
- const dist=Math.hypot(end[0]-start[0],end[1]-start[1],end[2]-start[2]);balls3.push({a:start,b:end,hit,tab:P.tab,t:0,dur:Math.max(0.04,dist/1100),col:hsl3(Math.random()*360,95,60)});
+ const cp=Math.cos(cam3.pitch),d=[-cp*Math.sin(cam3.yaw),-Math.sin(cam3.pitch),-cp*Math.cos(cam3.yaw)],e=cam3.p,right=[Math.cos(cam3.yaw),0,-Math.sin(cam3.yaw)];
+ /* aim from the muzzle at whatever is under the crosshair, so close shots land on the crosshair; gravity takes over farther away */
+ const aim=hitScan3({o:e,d}),start=[e[0]+d[0]*8+right[0]*3,e[1]+d[1]*8-4,e[2]+d[2]*8+right[2]*3],tgt=aim?aim.p:[e[0]+d[0]*600,e[1]+d[1]*600,e[2]+d[2]*600];
+ let v=[tgt[0]-start[0],tgt[1]-start[1],tgt[2]-start[2]];const L=Math.hypot(...v)||1;v=v.map(x=>x/L*PB_V);
+ balls3.push({p:start,v,tab:P.tab,age:0,bounces:0,col:hsl3(Math.random()*360,95,60)});
  const x=$('#xhair');x.classList.remove('kick');void x.offsetWidth;x.classList.add('kick');if(!paintRaf)paintRaf=requestAnimationFrame(paintLoop)}
-function paintLoop(ts){paintRaf=0;const dt=paintT?Math.min(0.05,(ts-paintT)/1000):0.016;paintT=ts;
- for(let i=balls3.length-1;i>=0;i--){const b=balls3[i];b.t+=dt;if(b.t>=b.dur){balls3.splice(i,1);if(b.hit)splat3(b.hit.p,b.hit.n,b.tab)}}
- r3();$('#clrp').hidden=!tabPaint3().length;if(balls3.length)paintRaf=requestAnimationFrame(paintLoop);else paintT=0}
+function paintLoop(ts){paintRaf=0;const dt=paintT?Math.min(0.05,(ts-paintT)/1000):0.016;paintT=ts;let TG=null;
+ for(let i=balls3.length-1;i>=0;i--){let b=balls3[i];if(b.tab!==P.tab){balls3.splice(i,1);continue}b.age+=dt;let rem=dt;
+  while(rem>0&&b){const h=Math.min(rem,1/240);rem-=h;const v1=[b.v[0],b.v[1]-PB_G*h,b.v[2]],step=[(b.v[0]+v1[0])/2*h,(b.v[1]+v1[1])/2*h,(b.v[2]+v1[2])/2*h],sl=Math.hypot(...step);
+   TG=TG||targets3();const hit=sl>0?hitScan3({o:b.p,d:step.map(x=>x/sl)},sl,TG):null;
+   if(hit){const vl=Math.hypot(...v1),vd=v1.map(x=>x/vl),cosI=Math.abs(vd[0]*hit.n[0]+vd[1]*hit.n[1]+vd[2]*hit.n[2]);
+    if(cosI<0.22&&b.bounces<2&&Math.random()<0.5){const dn=v1[0]*hit.n[0]+v1[1]*hit.n[1]+v1[2]*hit.n[2];b.v=v1.map((x,k)=>(x-2*dn*hit.n[k])*0.45);b.p=hit.p.map((x,k)=>x+hit.n[k]*0.2);b.bounces++;continue}
+    splat3(hit,vd,b.tab);balls3.splice(i,1);b=null;break}
+   b.p=[b.p[0]+step[0],b.p[1]+step[1],b.p[2]+step[2]];b.v=v1}
+  if(b&&(b.age>3||b.p[1]<-60))balls3.splice(i,1)}
+ const now=performance.now();
+ for(const s of paint3[P.tab]||[])if(s.active)for(const d of s.drips){if(d.fell||d.tx>=1e8)continue;const age=(now-s.born)/1000;if(d.Lf*(1-Math.exp(-age/d.tau))>=d.tx){d.fell=true;const ex=d.x+d.dx*d.tx,ey=d.y+d.dy*d.tx;
+  drops3.push({p:[s.p[0]+s.n[0]*0.35+s.u[0]*ex+s.v[0]*ey,Math.max(0.25,s.p[1]+s.n[1]*0.35+s.u[1]*ex+s.v[1]*ey-0.4),s.p[2]+s.n[2]*0.35+s.u[2]*ex+s.v[2]*ey],v:[0,-8,0],col:d.c,tab:P.tab,age:0,r:d.w*0.9})}}
+ for(let i=pend3.length-1;i>=0;i--){const q=pend3[i];if(q.tab!==P.tab){pend3.splice(i,1);continue}if(now>=q.at){pend3.splice(i,1);drops3.push({p:[q.p[0],Math.max(0.25,q.p[1]),q.p[2]],v:[0,-4,0],col:q.col,tab:q.tab,age:0,r:0.35+Math.random()*0.2})}}
+ for(let i=drops3.length-1;i>=0;i--){const q=drops3[i];if(q.tab!==P.tab){drops3.splice(i,1);continue}q.age+=dt;let rem=dt,done=false;
+  while(rem>0&&!done){const h=Math.min(rem,1/240);rem-=h;const v1=[q.v[0],q.v[1]-PB_G*h,q.v[2]],st=[(q.v[0]+v1[0])/2*h,(q.v[1]+v1[1])/2*h,(q.v[2]+v1[2])/2*h],sl=Math.hypot(...st);
+   TG=TG||targets3();const hit=sl>0?hitScan3({o:q.p,d:st.map(x=>x/sl)},sl,TG):null;if(hit){splat3(hit,[0,-1,0],q.tab,q.col);done=true;break}q.p=[q.p[0]+st[0],q.p[1]+st[1],q.p[2]+st[2]];q.v=v1}
+  if(done||q.age>3||q.p[1]<-30)drops3.splice(i,1)}
+ const dripping=(paint3[P.tab]||[]).some(s=>s.active&&now-s.born<s.dur*1000)||drops3.length||pend3.length;
+ r3();$('#clrp').hidden=!tabPaint3().length;if(balls3.length||dripping)paintRaf=requestAnimationFrame(paintLoop);else paintT=0}
 function hsl3(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return[f(0),f(8),f(4)]}
-/* a splat: a big blob plus smaller drops and streaks, each a different rainbow color, lying flat on the surface */
-function splat3(p,n,tab){const list=paint3[tab]||(paint3[tab]=[]),up=Math.abs(n[1])>0.9?[1,0,0]:[0,1,0];
- let u=[n[1]*up[2]-n[2]*up[1],n[2]*up[0]-n[0]*up[2],n[0]*up[1]-n[1]*up[0]];const ul=Math.hypot(...u);u=u.map(x=>x/ul);const v=[n[1]*u[2]-n[2]*u[1],n[2]*u[0]-n[0]*u[2],n[0]*u[1]-n[1]*u[0]];
- const P0=[p[0]+n[0]*0.12,p[1]+n[1]*0.12,p[2]+n[2]*0.12],at=(x,y)=>[P0[0]+u[0]*x+v[0]*y,P0[1]+u[1]*x+v[1]*y,P0[2]+u[2]*x+v[2]*y],tris=[],base=Math.random()*360;
- const blob=(cx,cy,r,col,sides=14)=>{const c=at(cx,cy),pts=[];for(let k=0;k<sides;k++){const a=k/sides*Math.PI*2,rr=r*(0.72+Math.random()*0.45);pts.push(at(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr))}
-  for(let k=0;k<sides;k++){const q=pts[k],w=pts[(k+1)%sides];tris.push(c,q,w,col)}};
- blob(0,0,2.6+Math.random()*1.6,hsl3(base,95,55));
- const drops=6+Math.floor(Math.random()*6);for(let k=0;k<drops;k++){const a=Math.random()*Math.PI*2,dd=2.5+Math.random()*5.5,col=hsl3(base+(k+1)*(360/7)+Math.random()*25,95,52+Math.random()*12);
-  blob(Math.cos(a)*dd,Math.sin(a)*dd,0.5+Math.random()*1.5,col,9);
-  if(Math.random()<0.6){const w=0.35+Math.random()*0.4,l=dd+1.5+Math.random()*3,px=-Math.sin(a)*w,py=Math.cos(a)*w;tris.push(at(px,py),at(-px,-py),at(Math.cos(a)*l,Math.sin(a)*l),col)}}
- const arr=[];for(let k=0;k<tris.length;k+=4){const c=tris[k+3];for(let j=0;j<3;j++){const q=tris[k+j];arr.push(q[0],q[1],q[2],n[0],n[1],n[2],c[0],c[1],c[2])}}
- list.push(arr);if(list.length>250)list.shift()}
-function paintTris3(){const out=[],L=paint3[P.tab]||[];for(const a of L)for(let i=0;i<a.length;i++)out.push(a[i]);
- for(const b of balls3){if(b.tab!==P.tab)continue;const f=Math.min(1,b.t/b.dur),c=[b.a[0]+(b.b[0]-b.a[0])*f,b.a[1]+(b.b[1]-b.a[1])*f,b.a[2]+(b.b[2]-b.a[2])*f],r=0.9,V6=[[r,0,0],[-r,0,0],[0,r,0],[0,-r,0],[0,0,r],[0,0,-r]];
+/* a splat lies in the plane of the surface it hit, in its own 2D coords (x along u, y along v). It's built from triangles that are
+   clipped to the surface's edges (face rectangle, or the room outline on the floor), so nothing hangs off into the air. */
+function splat3(hit,vd,tab,mini){const list=paint3[tab]||(paint3[tab]=[]),n=hit.n,p=hit.p,up=Math.abs(n[1])>0.9?[1,0,0]:[0,1,0],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ let u=cr(n,up);const ul=Math.hypot(...u);u=u.map(x=>x/ul);const v=cr(n,u),R=Math.random,rnd=(a,b)=>a+R()*(b-a);
+ /* clip edges as half-planes A*x+B*y+C>=0 */
+ const clip=[],edge=(Q0,Q1,inward)=>{clip.push([dot(u,inward),dot(v,inward),dot([p[0]-Q0[0],p[1]-Q0[1],p[2]-Q0[2]],inward)])};
+ if(hit.face){const F=hit.face,G=F.reduce((s,q)=>s.map((x,k)=>x+q[k]/4),[0,0,0]);for(let k=0;k<4;k++){const a=F[k],b=F[(k+1)%4],e=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];let m=cr(n,e);if(dot(m,[G[0]-a[0],G[1]-a[1],G[2]-a[2]])<0)m=m.map(x=>-x);edge(a,b,m)}}
+ else if(hit.floor){WS.forEach(w=>{const t=Math.max(0,Math.min(w.L,(p[0]-w.a[0])*w.u[0]+(p[2]-w.a[1])*w.u[1])),q=add(w.a,mul(w.u,t));if(Math.hypot(p[0]-q[0],p[2]-q[1])<40)edge([w.a[0],0,w.a[1]],null,[w.n[0],0,w.n[1]])})}
+ /* impact: stretch along the shot's direction across the surface; flatter hits make longer splats */
+ const cosI=Math.max(0.3,Math.abs(dot(vd,n)));let s2=[dot(vd,u),dot(vd,v)];const sl=Math.hypot(...s2);s2=sl>1e-3?[s2[0]/sl,s2[1]/sl]:[1,0];const pr=[-s2[1],s2[0]],el=Math.min(2.4,1/cosI);
+ const S2=(a,b)=>[s2[0]*a*el+pr[0]*b,s2[1]*a*el+pr[1]*b],base=R()*360,hues=[base,base+rnd(100,140),base+rnd(220,260)],col=(h,l=54)=>hsl3(h%360,92,l);
+ const R0=mini?rnd(0.45,1.0):rnd(2.4,3.6),parts=[];let main=null;/* parts: [triangles in 2D (x0,y0,x1,y1,x2,y2,...), color, layer] */
+ const blob=(cx,cy,r,c,layer,seg=40,rough=1,fingers=0)=>{const ph=[R()*6.3,R()*6.3,R()*6.3],fk=[...Array(fingers)].map(()=>[R()*6.3,rnd(0.35,0.8)]),pts=[];
+  for(let k=0;k<seg;k++){const a=k/seg*Math.PI*2;let rr=r*(1+rough*(0.16*Math.sin(3*a+ph[0])+0.1*Math.sin(5*a+ph[1])+0.06*Math.sin(11*a+ph[2])));for(const[fa,fl]of fk){let da=Math.abs(a-fa);da=Math.min(da,6.283-da);rr+=r*fl*Math.exp(-((da/0.09)**2))}
+   pts.push(S2(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr))}if(!main)main=pts;const c0=S2(cx,cy),tr=[];for(let k=0;k<seg;k++){const a=pts[k],b=pts[(k+1)%seg];tr.push(c0[0],c0[1],a[0],a[1],b[0],b[1])}parts.push([tr,c,layer])};
+ const fwd=R0*(el-1)*0.45;
+ if(mini){blob(0,0,R0,mini,0,24,1.2,Math.floor(rnd(2,5)));for(let k=0,nk=Math.floor(rnd(3,8));k<nk;k++){const a=R()*6.283,dd=R0*rnd(1.3,2.6);blob(Math.cos(a)*dd,Math.sin(a)*dd,rnd(0.08,0.22),mini,0,8,0.6)}
+  const s={p,n,u,v,clip,parts,drips:[],born:performance.now(),dur:0,active:false,cache:null};s.cache=buildSplat3(s,false);list.push(s);if(list.length>400)list.shift();return}
+ blob(fwd,0,R0,col(hues[0]),0,48,1,Math.floor(rnd(5,10)));
+ blob(fwd+rnd(-0.5,0.5)*R0,rnd(-0.4,0.4)*R0,R0*rnd(0.4,0.6),col(hues[1],52),1,28,1.3);
+ blob(fwd+rnd(-0.3,0.3)*R0,rnd(-0.3,0.3)*R0,R0*rnd(0.2,0.3),col(hues[2],56),2,20,1.4);
+ blob(fwd-R0*0.25,-R0*0.3,R0*0.16,col(hues[0],78),3,12,0.5);/* glossy spot */
+ /* spatter: thrown mostly forward on angled hits, each drop stretched along its flight */
+ const nd=Math.floor(rnd(12,22));for(let k=0;k<nd;k++){const spread=el>1.25?0.9:Math.PI,a=(R()*2-1)*spread*(R()<0.8?1:Math.PI/spread),dist=R0*rnd(1.25,3.2)*(1+(el-1)*Math.max(0,Math.cos(a))),r=rnd(0.12,0.55)*(1.3-dist/(R0*4)),cx=fwd+Math.cos(a)*dist,cy=Math.sin(a)*dist;
+  const c=col(hues[Math.floor(R()*3)]),tr=[],seg=10,st=rnd(1.3,2.2);for(let j=0;j<seg;j++){const b0=j/seg*6.283,b1=(j+1)/seg*6.283,P=b=>{const lx=Math.cos(b)*r*st,ly=Math.sin(b)*r;return S2(cx+lx*Math.cos(a)-ly*Math.sin(a),cy+lx*Math.sin(a)+ly*Math.cos(a))},C0=S2(cx,cy),A=P(b0),B=P(b1);tr.push(C0[0],C0[1],A[0],A[1],B[0],B[1])}
+  parts.push([tr,c,0])}
+ /* drips: on upright surfaces, a few run down and slow to a stop */
+ const down=[dot([0,-1,0],u),dot([0,-1,0],v)],dl=Math.hypot(...down),drips=[];
+ if(Math.abs(n[1])<0.55&&dl>0.3){const dd=[down[0]/dl,down[1]/dl],nD=Math.floor(rnd(1,4.99));for(let k=0;k<nD;k++){const side=rnd(-0.75,0.75)*R0,start=S2(fwd,0),px=[-dd[1],dd[0]];
+   const x=start[0]+px[0]*side+dd[0]*R0*0.6,y=start[1]+px[1]*side+dd[1]*R0*0.6;let tx=1e9;for(const[A,B,C]of clip){const r=A*dd[0]+B*dd[1];if(r<-1e-6)tx=Math.min(tx,Math.max(0,(A*x+B*y+C)/-r))}
+   drips.push({x,y,dx:dd[0],dy:dd[1],w:rnd(0.25,0.55),Lf:rnd(2,4)+R0*rnd(0.6,2.4),tx,tau:rnd(0.5,1.1),c:col(hues[k%2?1:0]),fell:false})}}
+ const born=performance.now();
+ if(!hit.floor&&main)clip.forEach(([A,B,C])=>{const out=main.filter(q=>A*q[0]+B*q[1]+C<0);if(!out.length)return;const o3=[-(A*u[0]+B*v[0]),-(A*u[1]+B*v[1]),-(A*u[2]+B*v[2])],ol=Math.hypot(...o3),oo=o3.map(x=>x/ol);
+  if(!(n[1]>0.5||oo[1]<-0.3))return;const k=Math.min(4,1+Math.floor(out.length/5));for(let j=0;j<k;j++){const q=out[Math.floor(R()*out.length)],d=A*q[0]+B*q[1]+C,AB=A*A+B*B,e=[q[0]-d*A/AB,q[1]-d*B/AB];
+   const E=[p[0]+u[0]*e[0]+v[0]*e[1],p[1]+u[1]*e[0]+v[1]*e[1],p[2]+u[2]*e[0]+v[2]*e[1]];pend3.push({at:born+rnd(250,1300),p:[E[0]+oo[0]*0.4+n[0]*0.15,E[1]+oo[1]*0.4+n[1]*0.15-0.3,E[2]+oo[2]*0.4+n[2]*0.15],col:col(hues[Math.floor(R()*2)]),tab})}});
+ const s={p,n,u,v,clip,parts,drips,born,dur:drips.length?Math.max(...drips.map(d=>d.tau*4)):0,active:drips.length>0,cache:null};
+ s.cache=buildSplat3(s,false);list.push(s);if(list.length>250)list.shift();if(!paintRaf)paintRaf=requestAnimationFrame(paintLoop)}
+/* clip a 2D triangle against the splat's half-planes and turn what's left into 3D triangles */
+function emitTri3(s,x0,y0,x1,y1,x2,y2,c,layer,out){let poly=[[x0,y0],[x1,y1],[x2,y2]];
+ for(const[A,B,C]of s.clip){const np=[];for(let i=0;i<poly.length;i++){const P0=poly[i],P1=poly[(i+1)%poly.length],d0=A*P0[0]+B*P0[1]+C,d1=A*P1[0]+B*P1[1]+C;
+  if(d0>=0)np.push(P0);if((d0>=0)!==(d1>=0)){const t=d0/(d0-d1);np.push([P0[0]+(P1[0]-P0[0])*t,P0[1]+(P1[1]-P0[1])*t])}}poly=np;if(poly.length<3)return}
+ const off=0.08+layer*0.03,P3=q=>[s.p[0]+s.n[0]*off+s.u[0]*q[0]+s.v[0]*q[1],s.p[1]+s.n[1]*off+s.u[1]*q[0]+s.v[1]*q[1],s.p[2]+s.n[2]*off+s.u[2]*q[0]+s.v[2]*q[1]];
+ const a=P3(poly[0]);for(let i=1;i+1<poly.length;i++){for(const q of[a,P3(poly[i]),P3(poly[i+1])])out.push(q[0],q[1],q[2],s.n[0],s.n[1],s.n[2],c[0],c[1],c[2])}}
+function buildSplat3(s,withDrips){const out=[];for(const[tr,c,layer]of s.parts)for(let k=0;k<tr.length;k+=6)emitTri3(s,tr[k],tr[k+1],tr[k+2],tr[k+3],tr[k+4],tr[k+5],c,layer,out);
+ if(withDrips){const age=(performance.now()-s.born)/1000;for(const d of s.drips){const len=Math.min(d.tx,d.Lf*(1-Math.exp(-age/d.tau))),px=-d.dy*d.w,py=d.dx*d.w,ex=d.x+d.dx*len,ey=d.y+d.dy*len;
+  emitTri3(s,d.x+px,d.y+py,d.x-px,d.y-py,ex-px*0.8,ey-py*0.8,d.c,0,out);emitTri3(s,d.x+px,d.y+py,ex-px*0.8,ey-py*0.8,ex+px*0.8,ey+py*0.8,d.c,0,out);
+  const br=len>=d.tx-0.01?d.w:d.w*1.25;for(let j=0;j<10;j++){const a0=j/10*6.283,a1=(j+1)/10*6.283;emitTri3(s,ex,ey,ex+Math.cos(a0)*br,ey+Math.sin(a0)*br,ex+Math.cos(a1)*br,ey+Math.sin(a1)*br,d.c,0,out)}}}
+ return out}
+function paintTris3(){const out=[],now=performance.now(),L=paint3[P.tab]||[];
+ for(const s of L){let a=s.cache;if(s.drips.length){if(s.active&&now-s.born>=s.dur*1000){s.active=false;s.cache=buildSplat3(s,true)}a=s.active?buildSplat3(s,true):s.cache}for(let i=0;i<a.length;i++)out.push(a[i])}
+ for(const b of[...balls3,...drops3.map(q=>({p:q.p,col:q.col,tab:q.tab,r:q.r}))]){if(b.tab!==P.tab)continue;const c=b.p,r=b.r||0.9,V6=[[r,0,0],[-r,0,0],[0,r,0],[0,-r,0],[0,0,r],[0,0,-r]];
   for(const[i,j,k]of[[0,2,4],[2,1,4],[1,3,4],[3,0,4],[2,0,5],[1,2,5],[3,1,5],[0,3,5]]){const nn=[V6[i][0]+V6[j][0]+V6[k][0],V6[i][1]+V6[j][1]+V6[k][1],V6[i][2]+V6[j][2]+V6[k][2]].map(x=>x/r/1.732);
    for(const q of[V6[i],V6[j],V6[k]])out.push(c[0]+q[0],c[1]+q[1],c[2]+q[2],nn[0],nn[1],nn[2],b.col[0],b.col[1],b.col[2])}}return out}
 /* walk-through, first-person-game style: mouse look (pointer lock: click the view, Esc releases), W A S D / arrows to walk and

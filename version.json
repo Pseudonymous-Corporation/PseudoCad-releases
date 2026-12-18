@@ -1,6 +1,6 @@
 {
-  "version": "0.47",
-  "notes": "New in 0.47: shoot paintballs in Walk Through.",
+  "version": "0.48",
+  "notes": "New in 0.48: more realistic paintballs: arcs, drips, and paint that runs off edges.",
   "history": [
     {
       "version": "0.04",
@@ -320,6 +320,14 @@
         "Paintball: while walking, click (or press Space) to shoot a paintball at the crosshair. It splats in random rainbow colors on walls, the floor, desks and furniture. On phones, use the Fire button or tap the view.",
         "Clear Paint removes the splats. Paint is just for fun: it isn't saved with the layout or included in 3D exports.",
         "Fixed: lifting one finger during a two-finger touch while walking no longer causes an error."
+      ]
+    },
+    {
+      "version": "0.48",
+      "changes": [
+        "Paintballs fly on a real arc and can glance off surfaces at shallow angles.",
+        "Splats look more real: an irregular body with swirled colors and spatter that stretches in the direction of the shot.",
+        "Paint drips down walls and other upright surfaces. Paint that reaches an edge drips off and lands on whatever is below, like the floor or a desk."
       ]
     }
   ]
