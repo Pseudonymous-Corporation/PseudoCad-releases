@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PseudoCad</title>
-<meta name="pseudocad-version" content="0.57">
+<meta name="pseudocad-version" content="0.59">
 <meta name="pseudocad-token" content="">
 <meta name="pseudocad-scheme" content="2">
 <link rel="manifest" href="manifest.webmanifest">
@@ -70,7 +70,7 @@ header p{margin:0;font-size:13px;font-family:var(--mono);color:var(--mut)}
 .bar .upd.new{background:var(--or);border-color:var(--or);color:#fff}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none}
 </style>
-<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.57</p></div>
+<header><div class="in"><div class="brand"><button id="pm" class="pm" data-a="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Profile and settings menu"><span class="av">P</span><span aria-hidden="true">▾</span></button><h1>Pseudo<span>Cad</span></h1></div><p id="sub">PseudoCad v0.59</p></div>
 <div id="menu" class="menu" role="menu" hidden></div>
 <div id="cmenu" class="menu" role="menu" hidden></div>
 <div id="tmenu" class="menu" role="menu" hidden></div>
@@ -265,6 +265,7 @@ body.ph .itip{bottom:calc(var(--tbh,64px) + 8px)}
 <div class="row"><input id="lname" placeholder="Layout Name" style="flex:1 1 140px;width:auto"><button data-a="save">Save</button></div>
 <ul id="lays"></ul>
 <div id="shared"></div>
+<div class="row" id="psrow" hidden><button data-a="psplay" class="p2">Play This Level</button><button data-a="psadd">Add to Pshooter</button></div>
 <div class="row"><button data-a="fsave">Save to File</button><button data-a="fopen">Open File</button><button data-a="fbackup">Back Up Everything</button></div>
 <div class="row"><button data-a="export">Copy as Text</button><button data-a="import">Paste Text</button><button data-a="reset">Start Over</button></div><input type="file" id="fileIn" accept=".pslevel,.json,application/json" hidden></div>
 </aside>
@@ -394,7 +395,7 @@ const area=()=>polys().reduce((t,P)=>{let s=0;P.forEach((a,i)=>{const b=P[(i+1)%
 const byId=(arr,id)=>arr.find(x=>x.id===id);
 const solids=()=>[...S.desks,...(S.items||[])];
 /* object shapes: key, label, round footprint, default 3D height, has a front (drawn like a desk front in 2D) */
-const SHAPES=[['box','Box',0,30,0],['round','Round',1,30,0],['table','Table',0,29,0],['rtable','Round Table',1,29,0],['chair','Chair',0,36,1],['cabinet','Cabinet',0,30,1],['shelf','Bookshelf',0,72,1],['couch','Couch',0,32,1],['plant','Plant',1,42,0]];
+const SHAPES=[['box','Box',0,30,0],['round','Round',1,30,0],['table','Table',0,29,0],['rtable','Round Table',1,29,0],['chair','Chair',0,36,1],['cabinet','Cabinet',0,30,1],['shelf','Bookshelf',0,72,1],['couch','Couch',0,32,1],['plant','Plant',1,42,0],['bench','Bench',0,34,1],['planter','Planter',0,60,0],['kiosk','Kiosk',0,102,1],['shutter','Roller Shutter',0,110,1]];
 const SH=k=>SHAPES.find(x=>x[0]===k)||SHAPES[0],ROUND=o=>!!SH(o.shape)[2];
 /* colors for 3D (objects, desks, walls, floors); '' = the default look */
 const COLS={black:['Black','#141414'],dark:['Dark Grey','#2a2a2a'],grey:['Grey','#5a5a5a'],light:['Light Grey','#a8a8a8'],white:['White','#e8e8e8'],wood:['Wood','#6b4528'],oak:['Light Wood','#a87d4f'],beige:['Beige','#c8b79a'],red:['Red','#b3261e'],blue:['Blue','#2f5d8a'],green:['Green','#3e6b3a']};
@@ -763,9 +764,10 @@ function insertTree(){const obj=(name,shape,w,d)=>mi(name,c=>insertObj({name,sha
   mi('Outlets',null,[mi('Power Outlet',c=>insertOutlet('power',c.w)),mi('Network Jack',c=>insertOutlet('data',c.w)),mi('Power + Network',c=>insertOutlet('both',c.w))],{small:'Cosmetic'}),
   mi('Desks',null,[[48,24],[60,30],[72,30]].map(([w,d])=>mi(`Desk ${fmt(w)} × ${fmt(d)}`,c=>insertDesk(w,d,c.w)))),
   mi('Tables',null,[obj('Table','table',60,30),obj('Round Table','rtable',42,42),obj('Conference Table','table',96,42)]),
-  mi('Seating',null,[obj('Chair','chair',20,20),obj('Couch','couch',72,34)]),
+  mi('Seating',null,[obj('Chair','chair',20,20),obj('Couch','couch',72,34),obj('Bench','bench',72,24)]),
   mi('Storage',null,[obj('Cabinet','cabinet',36,18),obj('Bookshelf','shelf',36,12)]),
-  mi('Decor',null,[obj('Plant','plant',18,18)]),
+  mi('Decor',null,[obj('Plant','plant',18,18),obj('Planter','planter',72,30)]),
+  mi('Mall',null,[mi('Kiosk',c=>insertObj({name:'Kiosk',shape:'kiosk',w:96,d:72},c.w),null,{small:'Its name shows on the sign'}),mi('Roller Shutter',c=>insertObj({name:'Roller Shutter',shape:'shutter',w:120,d:8},c.w),null,{small:'A closed shop; its name shows above it'}),obj('Bench','bench',72,24),obj('Planter','planter',72,30)]),
   mi('Shapes',null,[obj('Box','box',24,24),obj('Round','round',24,24)]),
   mi('Custom',null,[...P.objs.map(x=>mi(x.name,c=>{placeItem(x,c.w);commit()},null,{small:fmt(x.w)+' × '+fmt(x.d)})),mi('New Custom Object…',()=>act('cnew')),...(P.objs.length?[mi('Edit Custom List…',()=>act('cedit'))]:[])])]}
 function selName(){const o=selObj();if(!sel)return'';if(sel.k==='spawn'&&o)return spName(o);if(sel.k==='wall')return wNm(sel.i,'Wall');if(sel.k==='vert')return'Corner';if(sel.k==='door')return'Door';return o&&o.name||''}
@@ -1023,6 +1025,10 @@ function act(a,b){const o=selObj();
   case'fs':{try{const pr=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(pr&&pr.catch)pr.catch(()=>toast('Full screen is not available here. Try F11.'))}catch(_){toast('Full screen is not available here. Try F11.')}return}
   case'wsz':{const v=$('#ws').value,w=parseInt($('#ww').value,10),h=parseInt($('#wh').value,10);if(v==='custom'&&!(w>=480&&h>=360)){toast('Use at least 480 × 360 pixels.');return}P.set.win=v;if(v==='custom'){P.set.winW=w;P.set.winH=h}else if(/x/.test(v)){[P.set.winW,P.set.winH]=v.split('x').map(Number)}persist();if(v)applyWin();else toast('PseudoCad will keep whatever size you leave the window at.');return}
   case'fsave':saveBlob(new Blob([JSON.stringify(level3(),null,1)],{type:'application/json'}),fileName3('pslevel'));toast('Saved as a file. Open File brings it back, and the Pshooter game can load it.');return;
+  case'psadd':psSave(false);return;
+  case'psplay':psSave(true);return;
+  case'pspick':psPick().then(h=>{if(h){closeDlg();psSave(psPlay,{h})}});return;
+  case'psover':closeDlg();psSave(psPlay,{over:true});return;
   case'fopen':$('#fileIn').value='';$('#fileIn').click();return;
   case'fbackup':{const d=new Date(),day=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
    saveBlob(new Blob([JSON.stringify({format:'pseudocad-backup',version:1,app:'PseudoCad '+(document.querySelector('meta[name=pseudocad-version]')||{}).content,saved:day,store})],{type:'application/json'}),`PseudoCad Backup ${day}.json`);toast('Backup saved: every profile, open tab and saved layout.');return}
@@ -1242,7 +1248,7 @@ function build3(opt){refresh();const eye=opt.eye||[0,1e6,0],T=[],Ln=[],X=[],XL=[
  /* custom objects */
  /* object models; the local front is +d/2 (like desks), backs of chairs/couches are at -d/2 */
  const model3=(o,h,col,ec0)=>{const R=(x0,z0,x1,z1)=>rect(o.x,o.y,o.rot,x0,z0,x1,z1),E=(rx,rz,n=28)=>ell(o.x,o.y,o.rot,rx,rz,n),hw=o.w/2,hd=o.d/2,sh=SH(o.shape)[0];
-  const c=col||hex3({box:'#202020',round:'#202020',table:'#2a2a2a',rtable:'#2a2a2a',chair:'#3c3c3c',cabinet:'#333333',shelf:'#3a3a3a',couch:'#3c3c3c',plant:'#3a3a3a'}[sh]),ec=ec0===cR?cR:edge3(c,ec0),pr=(fp,y0,y1,cc=c,e=ec)=>prism(fp,y0,Math.max(y0+0.05,y1),cc,e);
+  const c=col||hex3({box:'#202020',round:'#202020',table:'#2a2a2a',rtable:'#2a2a2a',chair:'#3c3c3c',cabinet:'#333333',shelf:'#3a3a3a',couch:'#3c3c3c',plant:'#3a3a3a',bench:'#6b4528',planter:'#6b4528',kiosk:'#2a2a2a',shutter:'#8a8a8a'}[sh]),ec=ec0===cR?cR:edge3(c,ec0),pr=(fp,y0,y1,cc=c,e=ec)=>prism(fp,y0,Math.max(y0+0.05,y1),cc,e);
   const vline=e=>{for(let k=0;k<e.length;k+=7)line([e[k][0],0,e[k][1]],[e[k][0],h,e[k][1]],ec)};
   if(sh==='round'){const e=E(hw,hd);pr(e,0,h);vline(e)}
   else if(sh==='table'){const t=Math.min(1.5,h/6),l=Math.min(2,hw/4,hd/4);pr(R(-hw,-hd,hw,hd),h-t,h);for(const[sx,sz]of[[-1,-1],[1,-1],[1,1],[-1,1]])pr(R(sx>0?hw-l-1:-hw+1,sz>0?hd-l-1:-hd+1,sx>0?hw-1:-hw+l+1,sz>0?hd-1:-hd+l+1),0,h-t)}
@@ -1256,6 +1262,10 @@ function build3(opt){refresh();const eye=opt.eye||[0,1e6,0],T=[],Ln=[],X=[],XL=[
    const bk=[hex3('#7a2e2a'),hex3('#2f4f6a'),hex3('#5a6b3a'),hex3('#8a7a5a'),hex3('#4a4a4a')];for(let k=0;k<n;k++){const y0=k*(h-t)/n+t,top=(k+1)*(h-t)/n-1.5;let x=-hw+t+0.5,j=k;while(x<hw-t-2.5){const bw=1+((j*7)%3)*0.5,bh=Math.max(4,(top-y0)*(0.65+((j*5)%4)*0.08));if(x+bw>hw-t-0.5)break;pr(R(x,-hd+1,x+bw,Math.min(hd-0.5,-hd+1+Math.max(5,o.d*0.75))),y0,y0+Math.min(bh,top-y0),bk[j%5],null);x+=bw+0.15;j++;if((j%9)===0)x+=2}}}
   else if(sh==='couch'){const seat=Math.min(17,h*0.55),bt=Math.max(4,o.d*0.22),aw=Math.min(6,o.w*0.12);pr(R(-hw,-hd+bt,hw,hd),0,seat);pr(R(-hw,-hd,hw,-hd+bt),0,h);for(const sx of[-1,1])pr(R(sx>0?hw-aw:-hw,-hd+bt,sx>0?hw:-hw+aw,hd),0,Math.min(h,seat+8));
    const nC=Math.max(1,Math.min(4,Math.round((o.w-2*aw)/26)));for(let k=1;k<nC;k++){const x=-hw+aw+(o.w-2*aw)*k/nC,a=R(x,-hd+bt,x,hd);line([a[0][0],seat+0.1,a[0][1]],[a[3][0],seat+0.1,a[3][1]],ec)}}
+  else if(sh==='bench'){const seat=Math.min(17.5,h*0.55),lg=hex3('#2a2a2a');pr(R(-hw,-hd+3,hw,hd),seat-1.5,seat);pr(R(-hw,-hd,hw,-hd+2),seat+3,h);for(const sx of[-1,1])pr(R(sx>0?hw-5:-hw+2,-hd+2,sx>0?hw-2:-hw+5,hd-1),0,seat-1.5,lg,null)}
+  else if(sh==='planter'){const b=Math.min(34,h*0.55),lf=hex3('#2f6b33'),n=Math.max(1,Math.round(o.w/30));pr(R(-hw,-hd,hw,hd),0,b);for(let k=0;k<n;k++){const cx=-hw+(k+0.5)*o.w/n,q=rect(o.x,o.y,o.rot,cx,0,cx,0)[0],r=Math.min(o.w/n,o.d)*0.42;pr(ell(q[0],q[1],o.rot,r,r,10),b,b+(h-b)*(0.75+0.25*((k*2)%3)/2),lf,ec0===cR?cR:hex3('#7fbf6f'))}}
+  else if(sh==='kiosk'){const ct=Math.min(42,h*0.45),t=Math.min(18,hw*0.5,hd*0.5),cp=Math.max(ct+10,h-14);pr(R(-hw,-hd,hw,-hd+t),0,ct);pr(R(-hw,hd-t,hw,hd),0,ct);for(const s of[-1,1]){pr(R(s>0?hw-t:-hw,-hd+t,s>0?hw:-hw+t,hd-t),0,ct);for(const z of[-1,1])pr(R(s>0?hw-3:-hw+1,z>0?hd-3:-hd+1,s>0?hw-1:-hw+3,z>0?hd-1:-hd+3),ct,cp,c,null)}pr(R(-hw-2,-hd-2,hw+2,hd+2),cp,h)}
+  else if(sh==='shutter'){const top=Math.max(h*0.6,h-16);pr(R(-hw,-hd,hw,hd),0,top);pr(R(-hw,-hd,hw,hd+3),top,h,hex3('#1c1c1c'));for(let y=8;y<top;y+=8){const a=R(-hw,hd+0.15,hw,hd+0.15);line([a[0][0],y,a[0][1]],[a[1][0],y,a[1][1]],ec)}}
   else if(sh==='plant'){const r=Math.min(hw,hd),ph=Math.min(h*0.32,16),pot=col||hex3('#3a3a3a'),lf=hex3('#2f6b33'),lfe=hex3('#7fbf6f');pr(E(r*0.55,r*0.55,16),0,ph,pot,edge3(pot,ec0));
    const fr=(r0,r1,y0,y1)=>{const n=10,a=E(r0,r0,n),b=E(r1,r1,n);for(let k=0;k<n;k++){const j=(k+1)%n;quad([a[k][0],y0,a[k][1]],[a[j][0],y0,a[j][1]],[b[j][0],y1,b[j][1]],[b[k][0],y1,b[k][1]],lf);line([a[k][0],y0,a[k][1]],[b[k][0],y1,b[k][1]],ec0===cR?cR:lfe)}};
    const H2=h-ph;fr(r*0.35,r*0.95,ph,ph+H2*0.4);fr(r*0.95,r*0.8,ph+H2*0.4,ph+H2*0.75);fr(r*0.8,r*0.12,ph+H2*0.75,h)}
@@ -1634,6 +1644,34 @@ function setView3(on){if(on){draft=null;rmenu()}if(!on)walkBack=false;npc3.lengt
  view3=!!on;if(view3&&wallMode){wallMode=false}$('#v3bar').hidden=!view3;$('#selbar').hidden=true;$('#hud').hidden=true;document.body.classList.remove('fps');$('#xhair').hidden=true;$('#clrp').hidden=!tabPaint3().length;$('#wlock').hidden=true;if(locked3())document.exitPointerLock();$('.stage').classList.remove('walking');keys3.clear();expOpen(false);pshBtn(false);svg.style.display=view3?'none':'';if(cv3)cv3.hidden=!view3;
  $('#d3b').textContent=view3?'2D':'3D';$('#d3b').setAttribute('aria-pressed',String(view3));$('#d3b').setAttribute('aria-label',view3?'Back to 2D':'3D view');
  if(view3){fit3(false);r3()}all()}
+/* Pshooter (the Godot game) on this PC: levels go in Documents\Pshooter\Levels. The browser lets a page write to a folder once the
+   user has picked it, so the first click asks; the picked folder is remembered in IndexedDB. Desktop only. */
+const psCan=()=>typeof window.showDirectoryPicker==='function';
+function psDb(mode,fn){return new Promise((ok,no)=>{const q=indexedDB.open('pseudocad-pshooter',1);q.onupgradeneeded=()=>q.result.createObjectStore('h');q.onerror=()=>no(q.error);
+ q.onsuccess=()=>{try{const d=q.result,t=d.transaction('h',mode),r=fn(t.objectStore('h'));t.oncomplete=()=>{d.close();ok(r&&r.result)};t.onerror=()=>{d.close();no(t.error)}}catch(e){no(e)}}})}
+/* the remembered folder, if it's still there and the browser still allows it */
+let psDir=null;
+async function psFolder(){let h=psDir;if(!h)try{h=await psDb('readonly',s=>s.get('levels'))}catch(_){}if(!h)return null;
+ try{if(await h.queryPermission({mode:'readwrite'})!=='granted'&&await h.requestPermission({mode:'readwrite'})!=='granted')return null;for await(const _ of h.keys())break;return psDir=h}catch(_){return null}}
+async function psPick(){let h;try{h=await window.showDirectoryPicker({id:'pshooter',mode:'readwrite',startIn:'documents'})}catch(e){if(e&&e.name!=='AbortError')toast('The browser didn\'t allow that folder.');return null}
+ if(h.name.toLowerCase()==='pshooter')h=await h.getDirectoryHandle('Levels',{create:true});
+ if(h.name.toLowerCase()!=='levels'){toast('Pick the Levels folder inside Documents > Pshooter.');return null}
+ psDir=h;try{await psDb('readwrite',s=>s.put(h,'levels'))}catch(_){}return h}
+async function psPut(h,name,text){const f=await h.getFileHandle(name,{create:true}),w=await f.createWritable();await w.write(text);await w.close()}
+let psPlay=false;
+async function psSave(play,o={}){psPlay=play;const t=curTab(),name=fileName3('pslevel'),text=JSON.stringify(level3(),null,1);
+ if(!psCan()){await saveBlob(new Blob([text],{type:'application/json'}),name);toast('This browser can\'t save to the game\'s folder. The level is in your downloads; drop it on the Maps page in the game.');return}
+ const h=o.h||await psFolder();
+ if(!h){openDlg(`<h2>Choose the Levels Folder</h2><p>Pick <b>Documents &gt; Pshooter &gt; Levels</b> once, and PseudoCad can put levels straight into the game.</p><p class="note">The game makes this folder the first time it runs. If the browser asks to let PseudoCad save changes there, choose Allow or Save changes.</p><div class="row"><button class="p2" data-a="pspick">Choose Folder</button><button data-a="close">Cancel</button></div>`);return}
+ try{let there=false;try{await h.getFileHandle(name);there=true}catch(_){}
+  if(there&&t.psf!==name&&!o.over){openDlg(`<h2>Replace This Level?</h2><p>Pshooter already has a level named <b>${esc(t.name)}</b>.</p><div class="row"><button class="p2" data-a="psover">Replace It</button><button data-a="close">Cancel</button></div><p class="note">To keep both, cancel and rename this tab.</p>`);return}
+  await psPut(h,name,text);t.psf=name;persist();
+  if(!play){toast(`"${t.name}" is in Pshooter. You'll find it in the game under Maps.`);return}
+  await psPut(h,'play.txt',name+'\n'+Date.now());
+  const a=document.createElement('a');a.href='pseudocad-play:open';document.body.appendChild(a);a.click();a.remove();
+  toast('Starting Pshooter. If it doesn\'t open, start it yourself and this level will load.')
+ }catch(e){toast('Could not save to the Levels folder. Try again, or use Save to File.')}}
+$('#psrow').hidden=!DESK||PHQ.matches;
 /* phone layout: switched on for small screens */
 /* legend dropdown under the Fit button; sized to stay inside the plan area */
 function legOpen(o){const m=$('#legm'),b=$('#lgb'),z=$('.zoom');if(o){const st=$('.stage'),below=st.clientHeight-(z.offsetTop+z.offsetHeight)-16,side=below<230;m.classList.toggle('side',side);

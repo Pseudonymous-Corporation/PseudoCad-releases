@@ -1,6 +1,6 @@
 {
-  "version": "0.57",
-  "notes": "New in 0.57: Save to File, Open File and Back Up Everything; outlets are back as cosmetic items under Insert.",
+  "version": "0.59",
+  "notes": "New in 0.59: four new objects for malls and shops, and levels can go straight into the Pshooter game.",
   "history": [
     {
       "version": "0.04",
@@ -393,6 +393,13 @@
         "Save to File, Open File and Back Up Everything (in the side panel). Your layouts no longer live only in the browser. Opening a backup adds its layouts without replacing anything.",
         "Outlets are back as cosmetic items: right-click > Insert > Outlets.",
         "On a computer, Insert is in the right-click menu. Phones keep the Insert button in the toolbar."
+      ]
+    },
+    {
+      "version": "0.59",
+      "changes": [
+        "Right-click > Insert > Mall has four new objects: Kiosk, Roller Shutter, Bench and Planter. The name you give a kiosk or roller shutter shows on its sign in the Pshooter game.",
+        "Play This Level and Add to Pshooter (in the side panel, on a computer) put the open layout straight into the Pshooter game. They need the game."
       ]
     }
   ]
