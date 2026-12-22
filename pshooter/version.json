@@ -1,10 +1,21 @@
 {
- "version": "0.33",
- "notes": "The launcher has its own name and icon now",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.33/Pshooter-0.33.zip",
- "sha256": "a41003eadc181c83e0254f84bb1dcab80292ccaf3c1e1f333885cd535a3e8842",
- "size": 214797295,
+ "version": "0.34",
+ "notes": "PseudoCorp Launcher has its own shortcut with its own icon, on the desktop and i",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.34/Pshooter-0.34.zip",
+ "sha256": "fb9ece7aeeb4798eaae84dc0404b36546f3c119ebcd8cf3fd134ebf2351b522c",
+ "size": 214798284,
  "history": [
+  {
+   "version": "0.34",
+   "changes": [
+    "PseudoCorp Launcher has its own shortcut with its own icon, on the desktop and i",
+    "The Pshooter shortcut starts the game right away. Only when there's an update do",
+    "The setup asks which desktop shortcuts you want",
+    "Updating from an older version adds the launcher's shortcut once. If you delete "
+   ],
+   "notes": "### Launcher\n- **PseudoCorp Launcher** has its own shortcut with its own icon, on the desktop and in the Start menu. Open it for updates and the patch notes.\n- The **Pshooter** shortcut starts the game right away. Only when there's an update does it show the launcher first, so you never miss one. No internet: the game just starts.\n- The setup asks which desktop shortcuts you want: PseudoCorp Launcher, Pshooter, or both.\n- Updating from an older version adds the launcher's shortcut once. If you delete it, it doesn't come back.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.34.png"
+  },
   {
    "version": "0.33",
    "changes": [
