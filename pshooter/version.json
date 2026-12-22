@@ -1,10 +1,18 @@
 {
- "version": "0.32",
- "notes": "Pshooter Launcher",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.32/Pshooter-0.32.zip",
- "sha256": "73c4fd86a17dbabe2afec6677666bcce68681f5229e2ab824430fe855b7b68f8",
- "size": 214724712,
+ "version": "0.33",
+ "notes": "The launcher has its own name and icon now",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.33/Pshooter-0.33.zip",
+ "sha256": "a41003eadc181c83e0254f84bb1dcab80292ccaf3c1e1f333885cd535a3e8842",
+ "size": 214797295,
  "history": [
+  {
+   "version": "0.33",
+   "changes": [
+    "The launcher has its own name and icon now"
+   ],
+   "notes": "### Launcher\n- The launcher has its own name and icon now: **PseudoCorp Launcher**. Your shortcuts open it as before.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.33.png"
+  },
   {
    "version": "0.32",
    "changes": [
