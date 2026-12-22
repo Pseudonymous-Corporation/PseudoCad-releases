@@ -1,6 +1,6 @@
 {
-  "version": "0.60",
-  "notes": "Floors and stairs: plan a second story",
+  "version": "0.61",
+  "notes": "Windows and yards: plan what's outside the house too",
   "history": [
     {
       "version": "0.04",
@@ -410,6 +410,15 @@
         "New furniture: beds, bathroom, kitchen island, TV, pool table, gym, garage and more under Insert, House",
         "The 3D view shows the open floor and the ones below it",
         "Pshooter levels keep all their floors (Pshooter 0.42 or newer)"
+      ]
+    },
+    {
+      "version": "0.61",
+      "changes": [
+        "Windows: right-click > Insert > Walls & Doors > Window. Set how wide, how high and how far above the floor on its card.",
+        "Outside: click a wall and set This Room Is to Lawn, Paving or Deck. Its walls become a fence, or a railing upstairs.",
+        "13 things for the garden under Insert > Outside, from trees and hedges to a grill and a fire pit, and a porch roof.",
+        "Long menus scroll when they don't fit on the screen."
       ]
     }
   ]
