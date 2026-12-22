@@ -1,0 +1,255 @@
+{
+ "version": "0.32",
+ "notes": "Pshooter Launcher",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.32/Pshooter-0.32.zip",
+ "sha256": "73c4fd86a17dbabe2afec6677666bcce68681f5229e2ab824430fe855b7b68f8",
+ "size": 214724712,
+ "history": [
+  {
+   "version": "0.32",
+   "changes": [
+    "Pshooter Launcher",
+    "Patch Notes in the launcher",
+    "No internet? The launcher says so and Play works as always. The patch notes it h",
+    "From now on you only need the setup once"
+   ],
+   "notes": "### Launcher\n- **Pshooter Launcher:** the desktop and Start menu shortcuts now open a launcher. It checks for a new version, and **Update Now** downloads and installs it in your game folder. Your levels, settings and scores are never touched.\n- **Patch Notes** in the launcher: every version's notes, newest first. What you don't have yet is marked **New**. Click a picture to see it full size.\n- No internet? The launcher says so and **Play** works as always. The patch notes it has seen before still show.\n- From now on you only need the setup once: after that the launcher keeps the game up to date.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.32.png"
+  },
+  {
+   "version": "0.31",
+   "changes": [
+    "Back to Lobby",
+    "Back on Game Modes still asks first before it closes the party."
+   ],
+   "notes": "### Game Modes\n- **Back to Lobby:** when a match ends in a party, the host's results have **Back to Lobby**. The map closes for everybody and the party is back in its lobby: friends see their cards, Ready (everybody starts as not ready again), Loadout and teams, while the host picks the next mode and map.\n- Back on Game Modes still asks first before it closes the party.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.31.png"
+  },
+  {
+   "version": "0.30",
+   "changes": [
+    "Teams in the lobby",
+    "Friends get the smaller team when they join. A friend can Switch Team at the bot",
+    "In a party, Friends Play on the Game Options page can't change any more"
+   ],
+   "notes": "### Game Modes\n- **Teams in the lobby:** with Team Deathmatch picked in a party, every card shows **Your Team** (blue) or **Enemy Team** (red), like the armbands in the game.\n- Friends get the smaller team when they join. A friend can **Switch Team** at the bottom of the lobby; the host can move anybody with **Switch Team** on their card (Party page).\n- In a party, Friends Play on the Game Options page can't change any more: the lobby decides. A team that's full still sends the next one to the other side.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.30.png"
+  },
+  {
+   "version": "0.29",
+   "changes": [
+    "Remove a player",
+    "They read \"The host removed you from the party.\" on the Join a Friend page. In T",
+    "Without accounts, somebody who was removed can still join again with the code.",
+    "Party page for the host",
+    "Bullets no longer stop on the leaves of plants. A plant's pot and a planter's bo"
+   ],
+   "notes": "### Game Modes\n- **Remove a player:** the host can take somebody out of the party, while picking or during a match. Click **Remove** on their card, then **Confirm Remove**.\n- They read \"The host removed you from the party.\" on the Join a Friend page. In Team Deathmatch a bot takes their place, as when somebody leaves.\n- Without accounts, somebody who was removed can still join again with the code.\n\n### Menus\n- **Party page** for the host: click the party box at the bottom of the menus while picking, or **Party** in the Esc menu while friends are in your game. It shows everybody's card; Back goes to the page before.\n\n### Bug Fixes\n- Bullets no longer stop on the leaves of plants. A plant's pot and a planter's box still stop them (found by Jordan).",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.29.png"
+  },
+  {
+   "version": "0.28",
+   "changes": [
+    "Player cards in the lobby",
+    "Ready",
+    "Loadout in the lobby",
+    "The host can still click Play at any time.",
+    "The lobby uses the whole width of the screen"
+   ],
+   "notes": "### Game Modes\n- **Player cards** in the lobby: a card for everybody with their name, weapon and design, and a tag: Host, Ready or Not Ready.\n- **Ready:** while the host picks, friends click **Ready** (and again to take it back). The host's party box says how many are ready (\"2 of 3 Ready\") and who.\n- **Loadout in the lobby:** friends can change their weapon and design while they wait, and their card shows it.\n- The host can still click Play at any time.\n\n### Menus\n- The lobby uses the whole width of the screen: more cards in a row.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.28.png"
+  },
+  {
+   "version": "0.27",
+   "changes": [
+    "Host a Game on the start menu",
+    "Your friends wait in the lobby and see what you pick as you pick it",
+    "When you click Play, everybody loads the map together. No second lobby",
+    "The party's code and who's in are at the bottom of every menu page while you pic",
+    "Modes you can't play with friends yet (Psurvival) are greyed out while a party i",
+    "Back on Game Modes asks \"Are you Psure?\" first while a party is open"
+   ],
+   "notes": "### Game Modes\n- **Host a Game** on the start menu: pick Internet or Home Wi-Fi, and your party is open right away. Friends join while you pick the game mode, the options and the map.\n- Your friends wait in the lobby and see what you pick as you pick it: the game mode, the difficulty, the map, and who's in.\n- When you click **Play**, everybody loads the map together. No second lobby: you're all in already.\n- The party's code and who's in are at the bottom of every menu page while you pick.\n- Modes you can't play with friends yet (Psurvival) are greyed out while a party is open.\n\n### Menus\n- **Back** on Game Modes asks \"Are you Psure?\" first while a party is open: going back to the start menu closes the party for everybody. Main Menu says so too.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.27.png"
+  },
+  {
+   "version": "0.26",
+   "changes": [
+    "Lobby",
+    "Your friends see the same lobby and wait there until you start.",
+    "After that they come along by themselves",
+    "Back in the lobby asks \"Are you Psure?\" first",
+    "The room code is no longer a message at the top of the screen"
+   ],
+   "notes": "### Game Modes\n- **Lobby:** with Friends Can Join on, a lobby comes up before the match. It shows your room code (or address) and everybody who's in, with their weapon. Nothing starts until you click **Start Match** (or press Enter), so your friends never miss the start.\n- Your friends see the same lobby and wait there until you start.\n- After that they come along by themselves: Rematch and another map don't need the lobby again.\n- **Back** in the lobby asks \"Are you Psure?\" first: it takes you out of the party (as the host, it closes the party for everybody) and back to the Main Menu.\n\n### Menus\n- The room code is no longer a message at the top of the screen: it's in the lobby and in the Esc menu.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.26.png"
+  },
+  {
+   "version": "0.25",
+   "changes": [
+    "Play Over the Internet",
+    "Home Wi-Fi still works the old way, with your address.",
+    "Works in Free Play, Team Deathmatch and Zombies.",
+    "Join a Friend",
+    "If something goes wrong, the game says what"
+   ],
+   "notes": "### Game Modes\n- **Play Over the Internet:** set Friends Can Join to Internet, and your game gets a room code at the top of your screen and in the Esc menu. Friends anywhere type it on the Join a Friend page and they're in: no addresses, no accounts.\n- Home Wi-Fi still works the old way, with your address.\n- Works in Free Play, Team Deathmatch and Zombies.\n\n### Menus\n- **Join a Friend:** one field for a room code or an address. Codes have 8 characters and no letters that look alike, so they are hard to mistype or guess.\n- If something goes wrong, the game says what: a wrong code, no internet, or a friend's game that has ended. You just keep playing alone.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.25.png"
+  },
+  {
+   "version": "0.24",
+   "changes": [
+    "Better Hands",
+    "On the M14, the shotgun and the bolt-action rifle, your right hand no longer lie",
+    "On the shotgun, your left hand now holds the pump.",
+    "Your left arm covers less of the screen while you reload.",
+    "The sights of the Uzi and the UMP now show where your bullets go.",
+    "When you're in a friend's game and click as fast as your gun can shoot, every sh"
+   ],
+   "notes": "### Combat\n- **Better Hands:** on the rifles, submachine guns and the shotgun, your left thumb now lies along the gun and no longer stands up beside the sights, so you see more when you aim.\n- On the M14, the shotgun and the bolt-action rifle, your right hand no longer lies across the gun in front of your eye.\n- On the shotgun, your left hand now holds the pump.\n- Your left arm covers less of the screen while you reload.\n- The sights of the Uzi and the UMP now show where your bullets go.\n\n### Bug Fixes\n- When you're in a friend's game and click as fast as your gun can shoot, every shot counts. Some used to get lost.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.24.png"
+  },
+  {
+   "version": "0.23",
+   "changes": [
+    "Zombies With Friends",
+    "Whoever goes down is back on their feet when the wave is over. It only ends when",
+    "Every extra player brings half as many zombies again.",
+    "With friends in your game, Rematch waits 5 seconds so everybody can read their r",
+    "Pick Your Weapon Before You Join"
+   ],
+   "notes": "### Game Modes\n- **Zombies With Friends:** turn on Friends Can Join on its Game Options page, and friends on your home network can help you survive. They can come in during any wave.\n- Whoever goes down is back on their feet when the wave is over. It only ends when all of you are down, so watch each other's backs.\n- Every extra player brings half as many zombies again.\n\n### Menus\n- With friends in your game, Rematch waits 5 seconds so everybody can read their results.\n- **Pick Your Weapon Before You Join:** there's a Loadout button on the Join a Friend page.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.23.png"
+  },
+  {
+   "version": "0.22",
+   "changes": [
+    "Team Deathmatch With Friends",
+    "Friends Play",
+    "If a friend leaves, a bot takes over. Pick another map or a Rematch and everybod",
+    "Everybody gets their own results page with the final scoreboard. Only the host c",
+    "Fair Shots"
+   ],
+   "notes": "### Game Modes\n- **Team Deathmatch With Friends:** turn on Friends Can Join on its Game Options page. Friends on your home network can come in at any time, and each one takes the place of a bot.\n- **Friends Play:** pick On Both Teams to play against each other, or On My Team to take on the bots together.\n- If a friend leaves, a bot takes over. Pick another map or a Rematch and everybody comes along: small maps make room for all of you. The countdown waits for the slowest PC.\n- Everybody gets their own results page with the final scoreboard. Only the host can start a Rematch.\n\n### Combat\n- **Fair Shots:** playing with friends, you hit what you see on your screen, even when the other one is running.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.22.png"
+  },
+  {
+   "version": "0.21",
+   "changes": [
+    "Play With Friends",
+    "You see each other move, aim, shoot, open doors and change weapons, with names o",
+    "Everybody needs the same version. Over the internet, and in the other modes, com",
+    "Join a Friend on the start menu",
+    "Pick your name there, or in Psettings."
+   ],
+   "notes": "### Game Modes\n- **Play With Friends:** up to 15 friends on the same home network can join your Free Play, even in the middle of it. Turn on Friends Can Join on the Game Options page and tell them the address at the top of your screen.\n- You see each other move, aim, shoot, open doors and change weapons, with names over your heads. The scoreboard (hold Tab) has everybody.\n- Everybody needs the same version. Over the internet, and in the other modes, comes later.\n\n### Menus\n- **Join a Friend** on the start menu: type your friend's address and you're in.\n- Pick your name there, or in Psettings.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.21.png"
+  },
+  {
+   "version": "0.20",
+   "changes": [
+    "Ready for Friends",
+    "Rematch in Team Deathmatch"
+   ],
+   "notes": "### Game Modes\n- **Ready for Friends:** the whole game was rebuilt on the inside so more than one person can be in a match. You can't connect yet, that's next!\n\n### Bug Fixes\n- **Rematch in Team Deathmatch:** after a Rematch the bots' shots did nothing, to you or to each other. Now the second game is as deadly as the first.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.20.png"
+  },
+  {
+   "version": "0.19",
+   "changes": [
+    "Doors Work",
+    "Sliding",
+    "New Way to Move",
+    "Bullets fly through the gaps in a bookshelf.",
+    "New Uzi, UMP and 12 Gauge Shotgun",
+    "New Hands"
+   ],
+   "notes": "### Combat\n- **Doors Work:** they start closed and stop you, bullets and prying eyes. Press F to open or close one. NPCs open them too, and zombies just push.\n- **Sliding:** crouch in the middle of a sprint and you slide.\n- **New Way to Move:** you run by default now. Hold Ctrl to walk, hold Shift to sprint, press C to crouch.\n- Bullets fly through the gaps in a bookshelf.\n\n### New Weapons\n- **New Uzi, UMP and 12 Gauge Shotgun:** all three look like the real thing now.\n- **New Hands:** real gloved hands that hold every gun the way you should, and they don't lag behind any more.\n\n### Game Modes\n- **Loadouts:** change your weapon in the middle of a game, in the Esc menu. In Team Deathmatch you get it when you come back. In Psurvival only between rounds, and after the first one it comes with one magazine. Not in Zombies!\n- Team Deathmatch on the Office starts with 2 against 2.\n- The final scoreboard shows your kill/death ratio.\n\n### Maps\n- **The Office Makes Sense Now:** desks along the walls, a meeting room you can meet in, a break room, and nothing in front of the doors.\n\n### Sounds\n- Every hit on an enemy can be heard now. Headshots sound the same, only higher.\n- Menu buttons answer right away, with a hint of a shotgun.\n\n### Graphics\n- Nothing covers the top of the screen at the start any more. The version is small, at the bottom left.\n\n### Bug Fixes\n- Zombies no longer freeze on the spot for no reason.\n- Changing the mode in the middle of a firefight no longer causes an error.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.19.png"
+  },
+  {
+   "version": "0.18",
+   "changes": [
+    "New Names for the Bots",
+    "The Office Runs More Than Twice as Fast",
+    "Walls are smooth"
+   ],
+   "notes": "### Game Modes\n- **New Names for the Bots:** say hello to Pstephen, Psamantha and the rest. The P is silent.\n\n### Graphics\n- **The Office Runs More Than Twice as Fast:** it has the same saved, natural light as the Mall now.\n- Walls are smooth: no more faint lines above doors.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.18.png"
+  },
+  {
+   "version": "0.17",
+   "changes": [
+    "Twice as Many Frames in the Mall",
+    "Softer, More Natural Light in the Mall",
+    "Furniture, boxes and plants are much lighter for your graphics card and look the",
+    "Shop shutters no longer reflect a blue sky that isn't there."
+   ],
+   "notes": "### Graphics\n- **Twice as Many Frames in the Mall:** its light is now worked out ahead of time instead of while you play.\n- **Softer, More Natural Light in the Mall:** it bounces off floors and walls, and corners and counters have real shading.\n- Furniture, boxes and plants are much lighter for your graphics card and look the same. That helps on every map.\n\n### Bug Fixes\n- Shop shutters no longer reflect a blue sky that isn't there.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.17.png"
+  },
+  {
+   "version": "0.16",
+   "changes": [
+    "Team Deathmatch",
+    "Back in the Fight",
+    "Points",
+    "Make It Yours",
+    "Scoreboard",
+    "Bots Use Every Weapon"
+   ],
+   "notes": "### Game Modes\n- **Team Deathmatch:** you and five bots against six others. First team to 50 kills wins, or the one ahead after 10 minutes.\n- **Back in the Fight:** go down and you're back on your own side 5 seconds later, with full health and ammo.\n- **Points:** 100 for a kill, 150 with a headshot, 50 for an assist.\n- **Make It Yours:** kills to win, minutes, team size, friendly fire and name tags are on the Game Options page.\n- **Scoreboard:** hold Tab to see kills, assists and deaths of both teams. The final one is on the results page.\n\n### Combat\n- **Bots Use Every Weapon:** each gets a random one, and it matters. Watch out for shotguns up close and sniper rifles far away.\n- A bot's first shots go wide, so you have a moment to react. Moving makes you harder to hit.\n\n### Maps\n- **Mall:** about four times as many Health and Ammo Packs, spread over the whole map.\n\n### Graphics\n- Blue armbands are your team, red ones the enemy.\n- The game runs a lot faster on High, most of all on big maps: lamp shadows take much less work.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.16.png"
+  },
+  {
+   "version": "0.15",
+   "changes": [
+    "Mall",
+    "Outer Lanes",
+    "Both Sides Are Equal",
+    "Shelves are filled with books and boxes now, on every map.",
+    "High ceilings get bigger, stronger lights.",
+    "On big maps, NPCs and zombies come looking for you, so you don't have to go and "
+   ],
+   "notes": "### Maps\n- **Mall:** a brand new map, more than 60 meters long. One big middle room full of kiosks, and three lanes between two sides.\n- **Outer Lanes:** shops, a stock room and a food court, with more to hide behind than the middle.\n- **Both Sides Are Equal:** the left and right half are mirrored, ready for Team Deathmatch.\n\n### Graphics\n- Shelves are filled with books and boxes now, on every map.\n- High ceilings get bigger, stronger lights.\n\n### Game Modes\n- On big maps, NPCs and zombies come looking for you, so you don't have to go and find them.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.15.png"
+  },
+  {
+   "version": "0.14",
+   "changes": [
+    "HK416",
+    "M14",
+    "NPCs carry the new HK416 too.",
+    "The game draws through Direct3D 12 now instead of Vulkan, to stop a rare freeze "
+   ],
+   "notes": "### New Weapons\n- **HK416:** takes the place of the M16. A realistic model, with sights you look right through.\n- **M14:** rebuilt from scratch with a worn wooden stock and real iron sights.\n\n### Graphics\n- NPCs carry the new HK416 too.\n\n### Bug Fixes\n- The game draws through Direct3D 12 now instead of Vulkan, to stop a rare freeze you couldn't close. The first start takes a few seconds longer, once.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.14.png"
+  },
+  {
+   "version": "0.13",
+   "changes": [
+    "Melee",
+    "Packs Come Back",
+    "Headshots",
+    "Psurvival",
+    "Scoreboard",
+    "Game Modes"
+   ],
+   "notes": "### Combat\n- **Melee:** press V to hit with the gun in your hands. Two hits take an NPC down, one is enough from behind.\n- **Packs Come Back:** 20 seconds after you take one on Easy, 35 on Normal, 60 on Hard, somewhere else on the map.\n- **Headshots:** the hit marker gets a ring around it, so you can tell them apart.\n\n### Game Modes\n- **Psurvival:** the new name for Round.\n- **Scoreboard:** hold Tab in any mode to see score, kills, headshots and accuracy.\n\n### Menus\n- **Game Modes:** click a mode to see a picture and what it's about, then Confirm.\n- **Maps:** the new name for Levels, now with a picture and a floor plan.\n- **Loadout:** the Uzi, UMP and Desert Eagle fit on the screen.\n- New names: Pstart, Full Pscreen, and Confirm instead of Next.\n\n### Sounds\n- Menu buttons click like metal instead of beeping.\n- Headshots sound like a bullet hitting a sandbag. No more ding.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.13.png"
+  },
+  {
+   "version": "0.12",
+   "changes": [
+    "Uzi",
+    "UMP",
+    "12 Gauge Shotgun",
+    "Desert Eagle",
+    "Climbing",
+    "Limited Ammo"
+   ],
+   "notes": "### New Weapons\n- **Uzi:** small, fast and full auto.\n- **UMP:** a steady submachine gun.\n- **12 Gauge Shotgun:** loads one shell at a time. Shoot to stop loading.\n- **Desert Eagle:** a heavy pistol that hits hard.\n\n### Combat\n- **Climbing:** Space jumps onto desks and tables, and pulls you up onto higher things.\n- **Limited Ammo:** in Round and Zombies you can run out. Free Play never does.\n- **Health Packs:** small ones give back 25%, regular ones 50%.\n- **Ammo Packs:** small ones give back 50%, regular ones 100%.\n\n### Game Modes\n- **Round Is Now Survival:** round after round of NPCs, each one harder, until they get you.\n- **Nothing Is Refilled:** in Round and Zombies, health and ammo carry over to the next round. Only Easy fills them back up.\n\n### Menus\n- **Main Menu Button:** on the Esc menu and after every game.\n- **Clearer Warnings:** Quit and Main Menu tell you what you'll lose first.\n- **Resolution:** pick one under Psettings > Graphics.\n- **Loading Screen:** shown while a level loads.\n\n### Graphics\n- New doors and door frames, smoother wood, better lighting and reflections.\n- Furniture has the colors picked in the level.\n- NPCs look down their sights when they aim.\n\n### Bug Fixes\n- You no longer get stuck in the air next to furniture.\n- Zombies and NPCs no longer get caught in doorways.\n- Less stutter when the first zombies show up.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.12.png"
+  }
+ ]
+}
