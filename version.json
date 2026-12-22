@@ -1,6 +1,6 @@
 {
-  "version": "0.59",
-  "notes": "New in 0.59: four new objects for malls and shops, and levels can go straight into the Pshooter game.",
+  "version": "0.60",
+  "notes": "Floors and stairs: plan a second story",
   "history": [
     {
       "version": "0.04",
@@ -400,6 +400,16 @@
       "changes": [
         "Right-click > Insert > Mall has four new objects: Kiosk, Roller Shutter, Bench and Planter. The name you give a kiosk or roller shutter shows on its sign in the Pshooter game.",
         "Play This Level and Add to Pshooter (in the side panel, on a computer) put the open layout straight into the Pshooter game. They need the game."
+      ]
+    },
+    {
+      "version": "0.60",
+      "changes": [
+        "Floors: the Floor 1 button on the right adds an upstairs and switches between floors",
+        "Stairs that cut their own opening in the floor above, and floor openings with railings",
+        "New furniture: beds, bathroom, kitchen island, TV, pool table, gym, garage and more under Insert, House",
+        "The 3D view shows the open floor and the ones below it",
+        "Pshooter levels keep all their floors (Pshooter 0.42 or newer)"
       ]
     }
   ]
