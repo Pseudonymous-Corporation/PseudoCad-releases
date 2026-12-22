@@ -1,10 +1,36 @@
 {
- "version": "0.39",
- "notes": "Mini map in the top left corner",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.39/Pshooter-0.39.zip",
- "sha256": "33cd56462d4e380406a11555dd5a8b128bfbef9d93ba1370119eb7f0f5292242",
- "size": 215415416,
+ "version": "0.41",
+ "notes": "Bash through doors",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.41/Pshooter-0.41.zip",
+ "sha256": "c17f7b6bef3e506606db327056c7f3f661cbda5fd10dcc20516c7e77bfdc6367",
+ "size": 234706811,
  "history": [
+  {
+   "version": "0.41",
+   "changes": [
+    "Bash through doors",
+    "Open doors move when you walk or run into them, and you can push them shut that ",
+    "Zombies can't open closed doors any more. They take another way if there is one.",
+    "Bullets go through a door. A second door behind it stops them.",
+    "The mini map shows only your own team. Enemies no longer show up on it when they",
+    "The Office is more than twice as big"
+   ],
+   "notes": "### Combat\n- **Bash through doors:** sprint or slide into a closed door and it flies open with a bang, without slowing you down.\n- **Open doors move** when you walk or run into them, and you can push them shut that way. A closed one still needs F, or a sprint.\n- **Zombies can't open closed doors any more.** They take another way if there is one. If not, they claw at the door until it breaks, faster with more of them, and a broken door is gone until the next game.\n- **Bullets go through a door.** A second door behind it stops them.\n\n### Menus\n- **The mini map shows only your own team.** Enemies no longer show up on it when they fire.\n\n### Maps\n- **The Office is more than twice as big:** new lobby, large open office, conference room, server room, copy room, team room and lounge, two more corridors and 17 more doors.\n- Team Deathmatch on the Office starts with 4 against 4.\n\n### Graphics\n- **Soldiers:** everybody with a gun is a soldier now, with helmet, vest and gloves. Your team and your friends wear camouflage, enemies dark grey. Zombies are still ordinary people.\n- **New kiosks in the Mall:** wooden slats, stone counters, touch screen tills, card readers, and lit menus with what each kiosk sells.\n- **Glass shop fronts** with lit shops behind them instead of the roller shutters.\n- New benches and planters, adverts on the walls, banners, signs that point the way, pipes, vents, sprinklers and cameras in the ceiling.\n- The Mall is brighter.\n- **New furniture in the Office:** modern desks, screens, office chairs, sofas, shelves, a kitchen, a reception desk, whiteboards and pictures on the walls.\n- People are easier to see in dark corners.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.41.png"
+  },
+  {
+   "version": "0.40",
+   "changes": [
+    "The Mall has a new look",
+    "Stronger contrast and colors on every map.",
+    "Muzzle flashes look different with every shot and light up what's close to you.",
+    "On High, the floor also reflects what's on the screen (Psettings > Graphics).",
+    "In Team Deathmatch a bot could stand still for good behind somebody who didn't m",
+    "A bot could get the same name as a player."
+   ],
+   "notes": "### Graphics\n- **The Mall has a new look:** polished floor tiles that reflect the lights, kiosks and shop fronts with colored light strips, lit signs, darker ceiling, wall panels with a steel rail. The colored light falls on the floor, the walls and the people.\n- Stronger contrast and colors on every map.\n- Muzzle flashes look different with every shot and light up what's close to you.\n- On High, the floor also reflects what's on the screen (Psettings > Graphics).\n\n### Bug Fixes\n- In Team Deathmatch a bot could stand still for good behind somebody who didn't move. It walks around them now.\n- A bot could get the same name as a player.\n- With friends on Home Wi-Fi: somebody who left could stay standing in the host's game for up to half a minute when the connection was bad.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.40.png"
+  },
   {
    "version": "0.39",
    "changes": [
