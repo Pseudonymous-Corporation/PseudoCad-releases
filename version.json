@@ -1,6 +1,6 @@
 {
-  "version": "0.61",
-  "notes": "Windows and yards: plan what's outside the house too",
+  "version": "0.62",
+  "notes": "Doors and windows stay out of fences",
   "history": [
     {
       "version": "0.04",
@@ -419,6 +419,14 @@
         "Outside: click a wall and set This Room Is to Lawn, Paving or Deck. Its walls become a fence, or a railing upstairs.",
         "13 things for the garden under Insert > Outside, from trees and hedges to a grill and a fire pit, and a porch roof.",
         "Long menus scroll when they don't fit on the screen."
+      ]
+    },
+    {
+      "version": "0.62",
+      "changes": [
+        "Layout Check tells you when a door or window is in a fence, and the level leaves it out",
+        "New doors and windows go into the nearest house wall, never into a fence",
+        "Windows can't be narrower than 12 inches, so a level always opens in Pshooter"
       ]
     }
   ]

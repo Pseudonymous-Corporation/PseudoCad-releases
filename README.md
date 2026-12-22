@@ -23,7 +23,7 @@ It opens full screen from its icon, works offline after the first visit, and upd
 
 1. Click **Download PseudoCad Setup** above, then open `PseudoCad-Setup.exe` (no need for "Run as administrator").
    If your browser asks whether to keep the file, choose **Keep**. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**.
-2. PseudoCad installs and opens. The installer offers to delete the downloaded setup file.
+2. PseudoCad installs and opens. You can delete the downloaded setup file.
 
 With the zip instead: extract it and double-click `Install PseudoCad.bat`.
 
