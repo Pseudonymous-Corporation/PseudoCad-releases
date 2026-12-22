@@ -1,10 +1,23 @@
 {
- "version": "0.41",
- "notes": "Bash through doors",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.41/Pshooter-0.41.zip",
- "sha256": "c17f7b6bef3e506606db327056c7f3f661cbda5fd10dcc20516c7e77bfdc6367",
- "size": 234706811,
+ "version": "0.42",
+ "notes": "New map",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.42/Pshooter-0.42.zip",
+ "sha256": "b41a2513918ad080c4c471360538c8d13eb90a7dbbde4ef081ce80e5d0861315",
+ "size": 254491206,
  "history": [
+  {
+   "version": "0.42",
+   "changes": [
+    "New map",
+    "Two floors, two staircases. Every room has at least two ways in and out, on both",
+    "Works in every mode, also with friends. In Team Deathmatch one side starts in th",
+    "You can look and shoot down into the hall over the railing. Railings stop you, n",
+    "NPCs, zombies and bots use the stairs to get to you.",
+    "The mini map shows the floor you're on. Teammates on another floor are triangles"
+   ],
+   "notes": "### Maps\n- **New map: The McMansion.** A large, modern house on two floors: kitchen, dining room, living room, study, garage and an entrance hall open to the floor above; upstairs a lounge with a pool table, a gym, three bedrooms, two bathrooms and a walk-in closet.\n- **Two floors, two staircases.** Every room has at least two ways in and out, on both floors.\n- Works in every mode, also with friends. In Team Deathmatch one side starts in the garage, the other in the main bedroom upstairs.\n- You can look and shoot down into the hall over the railing. Railings stop you, not your bullets.\n\n### Combat\n- NPCs, zombies and bots use the stairs to get to you.\n\n### Menus\n- **The mini map shows the floor you're on.** Teammates on another floor are triangles: pointing up when they're above you, down when below.\n\n### Graphics\n- 20 new pieces of furniture, from beds and a bathtub to a pool table, a treadmill and two cars.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.42.png"
+  },
   {
    "version": "0.41",
    "changes": [
