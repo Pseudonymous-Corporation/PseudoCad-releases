@@ -1,10 +1,23 @@
 {
- "version": "0.42",
- "notes": "New map",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.42/Pshooter-0.42.zip",
- "sha256": "b41a2513918ad080c4c471360538c8d13eb90a7dbbde4ef081ce80e5d0861315",
- "size": 254491206,
+ "version": "0.43",
+ "notes": "The McMansion has an outside. A front yard with a driveway and a porch, a back y",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.43/Pshooter-0.43.zip",
+ "sha256": "f985fb216427358f3fc997e141dd76e7b7aa1e4dc34da3d8507d0ab3968bcbc6",
+ "size": 270492376,
  "history": [
+  {
+   "version": "0.43",
+   "changes": [
+    "The McMansion has an outside. A front yard with a driveway and a porch, a back y",
+    "A balcony over the back yard, from the lounge and the gym upstairs.",
+    "More ways in and out",
+    "Windows break. Bullets go through the glass and shatter it, and so does a hit wi",
+    "Jump through windows with Space, in or out, broken or not. From upstairs you lan",
+    "NPCs and bots see and shoot through windows. Zombies still have to take a door."
+   ],
+   "notes": "### Maps\n- **The McMansion has an outside.** A front yard with a driveway and a porch, a back yard with a patio, fire pit, grill and loungers, a strip of lawn on both sides, and a fence around all of it.\n- **A balcony** over the back yard, from the lounge and the gym upstairs.\n- **More ways in and out:** the front door, the garage door, a side door and two ways to the patio.\n\n### Combat\n- **Windows break.** Bullets go through the glass and shatter it, and so does a hit with your gun. They're whole again in the next game.\n- **Jump through windows** with Space, in or out, broken or not. From upstairs you land in the yard without getting hurt.\n- NPCs and bots see and shoot through windows. Zombies still have to take a door.\n\n### Menus\n- The mini map shows the fences.\n\n### Graphics\n- **Daylight:** sun, clouds, and trees that throw their shadow on the lawn and the house. The light falls in through the windows.\n- The McMansion runs faster: what's hidden behind its walls isn't drawn.\n\n### Bug Fixes\n- A lamp hung in the air over the open hall of The McMansion.\n- The side of the upstairs shower was black.\n\n### Sounds\n- Breaking glass.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.43.png"
+  },
   {
    "version": "0.42",
    "changes": [
