@@ -1,10 +1,65 @@
 {
- "version": "0.34",
- "notes": "PseudoCorp Launcher has its own shortcut with its own icon, on the desktop and i",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.34/Pshooter-0.34.zip",
- "sha256": "fb9ece7aeeb4798eaae84dc0404b36546f3c119ebcd8cf3fd134ebf2351b522c",
- "size": 214798284,
+ "version": "0.39",
+ "notes": "Mini map in the top left corner",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.39/Pshooter-0.39.zip",
+ "sha256": "33cd56462d4e380406a11555dd5a8b128bfbef9d93ba1370119eb7f0f5292242",
+ "size": 215415416,
  "history": [
+  {
+   "version": "0.39",
+   "changes": [
+    "Mini map in the top left corner",
+    "Enemies only show up on it, in red, for 2 seconds after they fire. Zombies never",
+    "You can turn it off under Psettings > Graphics.",
+    "An update that gets interrupted (Pshooter opened meanwhile, or an antivirus hold",
+    "If the host went back to the lobby while your map was still loading, you could s"
+   ],
+   "notes": "### Menus\n- **Mini map** in the top left corner: the walls and furniture around you, and the way you look is always up. Your team and your friends are blue, also when they're far away (then at the edge).\n- Enemies only show up on it, in red, for 2 seconds after they fire. Zombies never do.\n- You can turn it off under Psettings > Graphics.\n\n### Bug Fixes\n- An update that gets interrupted (Pshooter opened meanwhile, or an antivirus holding a file) can be repeated from the launcher now. Before, it could say you had the newest version with half of the files missing.\n- If the host went back to the lobby while your map was still loading, you could see an old or empty lobby.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.39.png"
+  },
+  {
+   "version": "0.38",
+   "changes": [
+    "Chat with friends",
+    "Vote for the next map",
+    "While the host picks a game, the party box at the bottom shows the last thing so"
+   ],
+   "notes": "### Game Modes\n- **Chat with friends:** press **T** while you play, write, and Enter sends it. Esc stops writing. The lobby and the results page have the chat too. You can change the key in Psettings.\n- **Vote for the next map:** in the lobby and on the results page everybody can vote. The host's Rematch button turns into the map with the most votes, for example **Play Mall**, and the Maps page shows the votes. The host still decides when it starts.\n\n### Menus\n- While the host picks a game, the party box at the bottom shows the last thing somebody wrote.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.38.png"
+  },
+  {
+   "version": "0.37",
+   "changes": [
+    "Psurvival with friends",
+    "Every friend brings half a round's NPCs more, like in Zombies.",
+    "Whoever goes down is back after the round. It's over when everybody is down.",
+    "Health and ammo carry over for everybody. Between rounds everybody can pick anot",
+    "Best scores with friends are kept apart from the ones you set alone.",
+    "A friend's game could trip over an NPC that had just been cleared away."
+   ],
+   "notes": "### Game Modes\n- **Psurvival with friends:** turn on Friends Can Join on its Game Options page, or pick it in a party. Everybody fights the same rounds, on the internet or on Home Wi-Fi.\n- Every friend brings half a round's NPCs more, like in Zombies.\n- Whoever goes down is back after the round. It's over when everybody is down.\n- Health and ammo carry over for everybody. Between rounds everybody can pick another weapon: it comes with one full magazine.\n- Best scores with friends are kept apart from the ones you set alone.\n\n### Bug Fixes\n- A friend's game could trip over an NPC that had just been cleared away.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.37.png"
+  },
+  {
+   "version": "0.36",
+   "changes": [
+    "Removed means removed",
+    "Let Back In",
+    "For this, Pshooter knows every PC by a lasting number from Epic. There's no acco"
+   ],
+   "notes": "### Game Modes\n- **Removed means removed:** a friend the host removes from a party can't come back in with the code, also not in the next party or after a restart. On Home Wi-Fi it lasts until the host closes Pshooter.\n- **Let Back In:** the host's Party page shows who was removed. One click and they can join again.\n- For this, Pshooter knows every PC by a lasting number from Epic. There's no account to make and nothing to sign in to.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.36.png"
+  },
+  {
+   "version": "0.35",
+   "changes": [
+    "The launcher has the PseudoCorp banner, with Pshooter below it.",
+    "Close the Launcher When Pshooter Starts",
+    "Only one launcher and one Pshooter open at a time. Open either one again and the"
+   ],
+   "notes": "### Launcher\n- The launcher has the **PseudoCorp** banner, with Pshooter below it.\n- **Close the Launcher When Pshooter Starts:** untick it and the launcher stays open while you play. It remembers what you picked.\n- Only one launcher and one Pshooter open at a time. Open either one again and the one you had comes to the front.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.35.png"
+  },
   {
    "version": "0.34",
    "changes": [
@@ -63,7 +118,7 @@
     "Party page for the host",
     "Bullets no longer stop on the leaves of plants. A plant's pot and a planter's bo"
    ],
-   "notes": "### Game Modes\n- **Remove a player:** the host can take somebody out of the party, while picking or during a match. Click **Remove** on their card, then **Confirm Remove**.\n- They read \"The host removed you from the party.\" on the Join a Friend page. In Team Deathmatch a bot takes their place, as when somebody leaves.\n- Without accounts, somebody who was removed can still join again with the code.\n\n### Menus\n- **Party page** for the host: click the party box at the bottom of the menus while picking, or **Party** in the Esc menu while friends are in your game. It shows everybody's card; Back goes to the page before.\n\n### Bug Fixes\n- Bullets no longer stop on the leaves of plants. A plant's pot and a planter's box still stop them (found by Jordan).",
+   "notes": "### Game Modes\n- **Remove a player:** the host can take somebody out of the party, while picking or during a match. Click **Remove** on their card, then **Confirm Remove**.\n- They read \"The host removed you from the party.\" on the Join a Friend page. In Team Deathmatch a bot takes their place, as when somebody leaves.\n- Without accounts, somebody who was removed can still join again with the code.\n\n### Menus\n- **Party page** for the host: click the party box at the bottom of the menus while picking, or **Party** in the Esc menu while friends are in your game. It shows everybody's card; Back goes to the page before.\n\n### Bug Fixes\n- Bullets no longer stop on the leaves of plants. A plant's pot and a planter's box still stop them.",
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.29.png"
   },
   {
