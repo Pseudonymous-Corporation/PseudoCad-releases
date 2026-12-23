@@ -1,10 +1,20 @@
 {
- "version": "0.43",
- "notes": "The McMansion has an outside. A front yard with a driveway and a porch, a back y",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.43/Pshooter-0.43.zip",
- "sha256": "f985fb216427358f3fc997e141dd76e7b7aa1e4dc34da3d8507d0ab3968bcbc6",
- "size": 270492376,
+ "version": "0.44",
+ "notes": "Stand on the porch roof of The McMansion",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.44/Pshooter-0.44.zip",
+ "sha256": "ec73997663e19e9ff7fdd1a56cb754ec7239262da13afdc23f678eb85940fb10",
+ "size": 270479798,
  "history": [
+  {
+   "version": "0.44",
+   "changes": [
+    "Stand on the porch roof of The McMansion",
+    "Zombies come after you there",
+    "Bodies no longer fly off when somebody goes down."
+   ],
+   "notes": "### Maps\n- **Stand on the porch roof** of The McMansion: jump onto it from the windows over the front door.\n\n### Game Modes\n- **Zombies come after you there:** they tumble headfirst through the same windows, glass and all, and follow you back in or off the edge.\n\n### Bug Fixes\n- Bodies no longer fly off when somebody goes down.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.44.png"
+  },
   {
    "version": "0.43",
    "changes": [
