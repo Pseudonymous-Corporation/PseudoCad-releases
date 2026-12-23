@@ -1,10 +1,23 @@
 {
- "version": "0.44",
- "notes": "Stand on the porch roof of The McMansion",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.44/Pshooter-0.44.zip",
- "sha256": "ec73997663e19e9ff7fdd1a56cb754ec7239262da13afdc23f678eb85940fb10",
- "size": 270479798,
+ "version": "0.45",
+ "notes": "Catch an edge in the air",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.45/Pshooter-0.45.zip",
+ "sha256": "02d9340f6a521ea6b5850d016fdb1c8d4f142c72be0510909a54c4ea5f9420b0",
+ "size": 274359434,
  "history": [
+  {
+   "version": "0.45",
+   "changes": [
+    "Catch an edge in the air",
+    "Climb on cars, trash bins and more that you couldn't get onto before. You can st",
+    "Bigger yards at The McMansion, front and back, with cover that stops bullets",
+    "No more invisible walls",
+    "Doors swing open a little wider. Run along an open door into its end and it move",
+    "Team Deathmatch on The McMansion starts outside"
+   ],
+   "notes": "### Combat\n- **Catch an edge in the air:** jump at something too high to jump onto and you grab it and pull yourself up. Fridges and tall shelves too.\n- **Climb on cars, trash bins** and more that you couldn't get onto before. You can step into the bathtub.\n\n### Maps\n- **Bigger yards at The McMansion**, front and back, with cover that stops bullets: a garden shed, privacy fences, firewood and stone walls.\n- **No more invisible walls:** cars, trash bins, plants, the grill, the gym, the bathrooms and more now stop you where you see them, not in the air around them.\n- **Doors swing open a little wider.** Run along an open door into its end and it moves out of your way, or you slip past.\n\n### Game Modes\n- **Team Deathmatch on The McMansion starts outside:** your team in the front yard, the enemy in the back yard.\n- **Zombies come up the kitchen stairs** of The McMansion. They used to stop at the top step or take the long way around.\n\n### Menus\n- **Chat opens with Enter** instead of T. You can still change it.\n\n### Bug Fixes\n- **Long shots land where you aim.** Beyond 15 meters bullets flew too high, so aiming at the chest hit the head.\n- **Friends stay in** when the host's PC takes long to load the next map. Over about 8 seconds they could be thrown out.\n- A door you were already touching didn't give way when you started walking.\n- Touching a friend at the moment they came back into the game could throw you across the map.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.45.png"
+  },
   {
    "version": "0.44",
    "changes": [
