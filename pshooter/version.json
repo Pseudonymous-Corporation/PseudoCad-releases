@@ -1,4 +1,5 @@
 {
+ "name": "Pshooter",
  "version": "0.46",
  "notes": "The McMansion is 42 feet longer, with an indoor swimming pool in the middle",
  "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.46/Pshooter-0.46.zip",
@@ -412,5 +413,6 @@
    "notes": "### New Weapons\n- **Uzi:** small, fast and full auto.\n- **UMP:** a steady submachine gun.\n- **12 Gauge Shotgun:** loads one shell at a time. Shoot to stop loading.\n- **Desert Eagle:** a heavy pistol that hits hard.\n\n### Combat\n- **Climbing:** Space jumps onto desks and tables, and pulls you up onto higher things.\n- **Limited Ammo:** in Round and Zombies you can run out. Free Play never does.\n- **Health Packs:** small ones give back 25%, regular ones 50%.\n- **Ammo Packs:** small ones give back 50%, regular ones 100%.\n\n### Game Modes\n- **Round Is Now Survival:** round after round of NPCs, each one harder, until they get you.\n- **Nothing Is Refilled:** in Round and Zombies, health and ammo carry over to the next round. Only Easy fills them back up.\n\n### Menus\n- **Main Menu Button:** on the Esc menu and after every game.\n- **Clearer Warnings:** Quit and Main Menu tell you what you'll lose first.\n- **Resolution:** pick one under Psettings > Graphics.\n- **Loading Screen:** shown while a level loads.\n\n### Graphics\n- New doors and door frames, smoother wood, better lighting and reflections.\n- Furniture has the colors picked in the level.\n- NPCs look down their sights when they aim.\n\n### Bug Fixes\n- You no longer get stuck in the air next to furniture.\n- Zombies and NPCs no longer get caught in doorways.\n- Less stutter when the first zombies show up.",
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.12.png"
   }
- ]
+ ],
+ "signature": "dU/36wCv7S1DBPI7asyHZlZtj8aFgmHiIqf+Krq+AVk6b9RNnoVNzkQNf23Od69vYTo06smdm1UDOEQTxLooyA3GZqmdsZCWAE3140q39oTUep8FXapr6orsJgOWUxjP0Kv7XkFI6kn75zlpdOSJeCKBJtLADzErp8AAB4Qhg9PKjPOqiBRCSvyGt99gf+wdfKOF4+JeFEv1vfpBeg4+rdxNJUdqYESbbb1XVblmLSNCTEHkCbjmR409PDKqIcY9kfEw7xQ9d9kovWsC4R6eyca/bPs0NO1AF+vrjqBHcboQH/pOOc5/O14SQGx61Xc7iFMp+FV412R9c8FRvgjZWIe1ONzPf7d0p4wPzAns8RSOE1O7Il2thUsM2BUa4iDY1Z//1kZh9tpcReFLgl1HG2y9sN0vqwmsaY17QiePtDEfOYsooRWi1WQ26rnZa3XYhsbA6n2Rd4g71T4sC6qw3/ToO3gLWD3ht5ha2ZV+P+Ff6kafK5oJS9wjh7MReMNv"
 }
