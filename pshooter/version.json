@@ -1,10 +1,22 @@
 {
- "version": "0.45",
- "notes": "Catch an edge in the air",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.45/Pshooter-0.45.zip",
- "sha256": "02d9340f6a521ea6b5850d016fdb1c8d4f142c72be0510909a54c4ea5f9420b0",
- "size": 274359434,
+ "version": "0.46",
+ "notes": "The McMansion is 42 feet longer, with an indoor swimming pool in the middle",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.46/Pshooter-0.46.zip",
+ "sha256": "ad4140a41e89207592d85f3c3b49fa0db059ddf8e12d9bef37b56d4030e9aab6",
+ "size": 282425174,
  "history": [
+  {
+   "version": "0.46",
+   "changes": [
+    "The McMansion is 42 feet longer, with an indoor swimming pool in the middle",
+    "The pool room's doors are on the left and right, through a hallway on each side.",
+    "You can get into the pool",
+    "No more shooting from spawn to spawn in Team Deathmatch on The McMansion. From n",
+    "Wading, splashing into the pool, and bullets hitting water."
+   ],
+   "notes": "### Maps\n- **The McMansion is 42 feet longer,** with an indoor swimming pool in the middle: two stories high, a balcony on either side upstairs, and windows onto the pool to jump through.\n- **The pool room's doors are on the left and right,** through a hallway on each side. Columns, stone walls, planters and privacy screens give cover.\n- **You can get into the pool:** walk down the steps or drop in from a window. Water slows you down, and Space gets you out at the side. Zombies come in after you.\n\n### Game Modes\n- **No more shooting from spawn to spawn** in Team Deathmatch on The McMansion. From nowhere in one yard can you see into the other.\n\n### Sounds\n- Wading, splashing into the pool, and bullets hitting water.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.46.png"
+  },
   {
    "version": "0.45",
    "changes": [
