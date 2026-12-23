@@ -1,18 +1,31 @@
 {
  "name": "Pshooter",
- "version": "0.46",
- "notes": "The McMansion is 42 feet longer, with an indoor swimming pool in the middle",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.46/Pshooter-0.46.zip",
- "sha256": "ad4140a41e89207592d85f3c3b49fa0db059ddf8e12d9bef37b56d4030e9aab6",
- "size": 282425174,
+ "version": "0.47",
+ "notes": "Add Friend",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.47/Pshooter-0.47.zip",
+ "sha256": "f3878ee0ac7a143c2bf669c2f1f215a941884c5b412dae6c45ccc64e555b4eca",
+ "size": 282458587,
  "history": [
+  {
+   "version": "0.47",
+   "changes": [
+    "Add Friend",
+    "Join friends without a code",
+    "You decide who's on the list",
+    "See each other's weapon colors",
+    "The PseudoCorp Launcher is a program of its own now. It moves out of the game's folder by itself, with its shortcuts, and keeps itself up to date.",
+    "Easier for new players"
+   ],
+   "notes": "### Friends\n- **Add Friend:** play together with a room code, open Friends in the lobby or the Esc menu, and click Add Friend. When both of you did, you're friends.\n- **Join friends without a code:** the new Friends page on the start menu shows which friends have a room open. Click Join and you're in.\n- **You decide who's on the list:** nobody gets on it unless you click too, and Remove takes them off again. A friend you removed needs the code like everybody else.\n- **See each other's weapon colors:** the design a friend picks in Loadout now shows on the gun in their hands.\n\n### Launcher\n- **The PseudoCorp Launcher is a program of its own now.** It moves out of the game's folder by itself, with its shortcuts, and keeps itself up to date.\n- **Easier for new players:** a small download installs the launcher, and the launcher installs Pshooter.\n- **Safer updates:** the launcher only installs updates signed by PseudoCorp.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.47.png"
+  },
   {
    "version": "0.46",
    "changes": [
     "The McMansion is 42 feet longer, with an indoor swimming pool in the middle",
-    "The pool room's doors are on the left and right, through a hallway on each side.",
+    "The pool room's doors are on the left and right, through a hallway on each side. Columns, stone walls, planters and privacy screens give cover.",
     "You can get into the pool",
-    "No more shooting from spawn to spawn in Team Deathmatch on The McMansion. From n",
+    "No more shooting from spawn to spawn in Team Deathmatch on The McMansion. From nowhere in one yard can you see into the other.",
     "Wading, splashing into the pool, and bullets hitting water."
    ],
    "notes": "### Maps\n- **The McMansion is 42 feet longer,** with an indoor swimming pool in the middle: two stories high, a balcony on either side upstairs, and windows onto the pool to jump through.\n- **The pool room's doors are on the left and right,** through a hallway on each side. Columns, stone walls, planters and privacy screens give cover.\n- **You can get into the pool:** walk down the steps or drop in from a window. Water slows you down, and Space gets you out at the side. Zombies come in after you.\n\n### Game Modes\n- **No more shooting from spawn to spawn** in Team Deathmatch on The McMansion. From nowhere in one yard can you see into the other.\n\n### Sounds\n- Wading, splashing into the pool, and bullets hitting water.",
@@ -22,10 +35,10 @@
    "version": "0.45",
    "changes": [
     "Catch an edge in the air",
-    "Climb on cars, trash bins and more that you couldn't get onto before. You can st",
+    "Climb on cars, trash bins and more that you couldn't get onto before. You can step into the bathtub.",
     "Bigger yards at The McMansion, front and back, with cover that stops bullets",
     "No more invisible walls",
-    "Doors swing open a little wider. Run along an open door into its end and it move",
+    "Doors swing open a little wider. Run along an open door into its end and it moves out of your way, or you slip past.",
     "Team Deathmatch on The McMansion starts outside"
    ],
    "notes": "### Combat\n- **Catch an edge in the air:** jump at something too high to jump onto and you grab it and pull yourself up. Fridges and tall shelves too.\n- **Climb on cars, trash bins** and more that you couldn't get onto before. You can step into the bathtub.\n\n### Maps\n- **Bigger yards at The McMansion**, front and back, with cover that stops bullets: a garden shed, privacy fences, firewood and stone walls.\n- **No more invisible walls:** cars, trash bins, plants, the grill, the gym, the bathrooms and more now stop you where you see them, not in the air around them.\n- **Doors swing open a little wider.** Run along an open door into its end and it moves out of your way, or you slip past.\n\n### Game Modes\n- **Team Deathmatch on The McMansion starts outside:** your team in the front yard, the enemy in the back yard.\n- **Zombies come up the kitchen stairs** of The McMansion. They used to stop at the top step or take the long way around.\n\n### Menus\n- **Chat opens with Enter** instead of T. You can still change it.\n\n### Bug Fixes\n- **Long shots land where you aim.** Beyond 15 meters bullets flew too high, so aiming at the chest hit the head.\n- **Friends stay in** when the host's PC takes long to load the next map. Over about 8 seconds they could be thrown out.\n- A door you were already touching didn't give way when you started walking.\n- Touching a friend at the moment they came back into the game could throw you across the map.",
@@ -44,11 +57,11 @@
   {
    "version": "0.43",
    "changes": [
-    "The McMansion has an outside. A front yard with a driveway and a porch, a back y",
+    "The McMansion has an outside. A front yard with a driveway and a porch, a back yard with a patio, fire pit, grill and loungers, a strip of lawn on both sides, and a fence around all of it.",
     "A balcony over the back yard, from the lounge and the gym upstairs.",
     "More ways in and out",
-    "Windows break. Bullets go through the glass and shatter it, and so does a hit wi",
-    "Jump through windows with Space, in or out, broken or not. From upstairs you lan",
+    "Windows break. Bullets go through the glass and shatter it, and so does a hit with your gun. They're whole again in the next game.",
+    "Jump through windows with Space, in or out, broken or not. From upstairs you land in the yard without getting hurt.",
     "NPCs and bots see and shoot through windows. Zombies still have to take a door."
    ],
    "notes": "### Maps\n- **The McMansion has an outside.** A front yard with a driveway and a porch, a back yard with a patio, fire pit, grill and loungers, a strip of lawn on both sides, and a fence around all of it.\n- **A balcony** over the back yard, from the lounge and the gym upstairs.\n- **More ways in and out:** the front door, the garage door, a side door and two ways to the patio.\n\n### Combat\n- **Windows break.** Bullets go through the glass and shatter it, and so does a hit with your gun. They're whole again in the next game.\n- **Jump through windows** with Space, in or out, broken or not. From upstairs you land in the yard without getting hurt.\n- NPCs and bots see and shoot through windows. Zombies still have to take a door.\n\n### Menus\n- The mini map shows the fences.\n\n### Graphics\n- **Daylight:** sun, clouds, and trees that throw their shadow on the lawn and the house. The light falls in through the windows.\n- The McMansion runs faster: what's hidden behind its walls isn't drawn.\n\n### Bug Fixes\n- A lamp hung in the air over the open hall of The McMansion.\n- The side of the upstairs shower was black.\n\n### Sounds\n- Breaking glass.",
@@ -58,9 +71,9 @@
    "version": "0.42",
    "changes": [
     "New map",
-    "Two floors, two staircases. Every room has at least two ways in and out, on both",
-    "Works in every mode, also with friends. In Team Deathmatch one side starts in th",
-    "You can look and shoot down into the hall over the railing. Railings stop you, n",
+    "Two floors, two staircases. Every room has at least two ways in and out, on both floors.",
+    "Works in every mode, also with friends. In Team Deathmatch one side starts in the garage, the other in the main bedroom upstairs.",
+    "You can look and shoot down into the hall over the railing. Railings stop you, not your bullets.",
     "NPCs, zombies and bots use the stairs to get to you.",
     "The mini map shows the floor you're on. Teammates on another floor are triangles"
    ],
@@ -71,10 +84,10 @@
    "version": "0.41",
    "changes": [
     "Bash through doors",
-    "Open doors move when you walk or run into them, and you can push them shut that ",
-    "Zombies can't open closed doors any more. They take another way if there is one.",
+    "Open doors move when you walk or run into them, and you can push them shut that way. A closed one still needs F, or a sprint.",
+    "Zombies can't open closed doors any more. They take another way if there is one. If not, they claw at the door until it breaks, faster with more of them, and a broken door is gone until the next game.",
     "Bullets go through a door. A second door behind it stops them.",
-    "The mini map shows only your own team. Enemies no longer show up on it when they",
+    "The mini map shows only your own team. Enemies no longer show up on it when they fire.",
     "The Office is more than twice as big"
    ],
    "notes": "### Combat\n- **Bash through doors:** sprint or slide into a closed door and it flies open with a bang, without slowing you down.\n- **Open doors move** when you walk or run into them, and you can push them shut that way. A closed one still needs F, or a sprint.\n- **Zombies can't open closed doors any more.** They take another way if there is one. If not, they claw at the door until it breaks, faster with more of them, and a broken door is gone until the next game.\n- **Bullets go through a door.** A second door behind it stops them.\n\n### Menus\n- **The mini map shows only your own team.** Enemies no longer show up on it when they fire.\n\n### Maps\n- **The Office is more than twice as big:** new lobby, large open office, conference room, server room, copy room, team room and lounge, two more corridors and 17 more doors.\n- Team Deathmatch on the Office starts with 4 against 4.\n\n### Graphics\n- **Soldiers:** everybody with a gun is a soldier now, with helmet, vest and gloves. Your team and your friends wear camouflage, enemies dark grey. Zombies are still ordinary people.\n- **New kiosks in the Mall:** wooden slats, stone counters, touch screen tills, card readers, and lit menus with what each kiosk sells.\n- **Glass shop fronts** with lit shops behind them instead of the roller shutters.\n- New benches and planters, adverts on the walls, banners, signs that point the way, pipes, vents, sprinklers and cameras in the ceiling.\n- The Mall is brighter.\n- **New furniture in the Office:** modern desks, screens, office chairs, sofas, shelves, a kitchen, a reception desk, whiteboards and pictures on the walls.\n- People are easier to see in dark corners.",
@@ -87,7 +100,7 @@
     "Stronger contrast and colors on every map.",
     "Muzzle flashes look different with every shot and light up what's close to you.",
     "On High, the floor also reflects what's on the screen (Psettings > Graphics).",
-    "In Team Deathmatch a bot could stand still for good behind somebody who didn't m",
+    "In Team Deathmatch a bot could stand still for good behind somebody who didn't move. It walks around them now.",
     "A bot could get the same name as a player."
    ],
    "notes": "### Graphics\n- **The Mall has a new look:** polished floor tiles that reflect the lights, kiosks and shop fronts with colored light strips, lit signs, darker ceiling, wall panels with a steel rail. The colored light falls on the floor, the walls and the people.\n- Stronger contrast and colors on every map.\n- Muzzle flashes look different with every shot and light up what's close to you.\n- On High, the floor also reflects what's on the screen (Psettings > Graphics).\n\n### Bug Fixes\n- In Team Deathmatch a bot could stand still for good behind somebody who didn't move. It walks around them now.\n- A bot could get the same name as a player.\n- With friends on Home Wi-Fi: somebody who left could stay standing in the host's game for up to half a minute when the connection was bad.",
@@ -97,10 +110,10 @@
    "version": "0.39",
    "changes": [
     "Mini map in the top left corner",
-    "Enemies only show up on it, in red, for 2 seconds after they fire. Zombies never",
+    "Enemies only show up on it, in red, for 2 seconds after they fire. Zombies never do.",
     "You can turn it off under Psettings > Graphics.",
-    "An update that gets interrupted (Pshooter opened meanwhile, or an antivirus hold",
-    "If the host went back to the lobby while your map was still loading, you could s"
+    "An update that gets interrupted (Pshooter opened meanwhile, or an antivirus holding a file) can be repeated from the launcher now. Before, it could say you had the newest version with half of the files missing.",
+    "If the host went back to the lobby while your map was still loading, you could see an old or empty lobby."
    ],
    "notes": "### Menus\n- **Mini map** in the top left corner: the walls and furniture around you, and the way you look is always up. Your team and your friends are blue, also when they're far away (then at the edge).\n- Enemies only show up on it, in red, for 2 seconds after they fire. Zombies never do.\n- You can turn it off under Psettings > Graphics.\n\n### Bug Fixes\n- An update that gets interrupted (Pshooter opened meanwhile, or an antivirus holding a file) can be repeated from the launcher now. Before, it could say you had the newest version with half of the files missing.\n- If the host went back to the lobby while your map was still loading, you could see an old or empty lobby.",
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.39.png"
@@ -110,7 +123,7 @@
    "changes": [
     "Chat with friends",
     "Vote for the next map",
-    "While the host picks a game, the party box at the bottom shows the last thing so"
+    "While the host picks a game, the party box at the bottom shows the last thing somebody wrote."
    ],
    "notes": "### Game Modes\n- **Chat with friends:** press **T** while you play, write, and Enter sends it. Esc stops writing. The lobby and the results page have the chat too. You can change the key in Psettings.\n- **Vote for the next map:** in the lobby and on the results page everybody can vote. The host's Rematch button turns into the map with the most votes, for example **Play Mall**, and the Maps page shows the votes. The host still decides when it starts.\n\n### Menus\n- While the host picks a game, the party box at the bottom shows the last thing somebody wrote.",
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.38.png"
@@ -121,7 +134,7 @@
     "Psurvival with friends",
     "Every friend brings half a round's NPCs more, like in Zombies.",
     "Whoever goes down is back after the round. It's over when everybody is down.",
-    "Health and ammo carry over for everybody. Between rounds everybody can pick anot",
+    "Health and ammo carry over for everybody. Between rounds everybody can pick another weapon",
     "Best scores with friends are kept apart from the ones you set alone.",
     "A friend's game could trip over an NPC that had just been cleared away."
    ],
@@ -133,7 +146,7 @@
    "changes": [
     "Removed means removed",
     "Let Back In",
-    "For this, Pshooter knows every PC by a lasting number from Epic. There's no acco"
+    "For this, Pshooter knows every PC by a lasting number from Epic. There's no account to make and nothing to sign in to."
    ],
    "notes": "### Game Modes\n- **Removed means removed:** a friend the host removes from a party can't come back in with the code, also not in the next party or after a restart. On Home Wi-Fi it lasts until the host closes Pshooter.\n- **Let Back In:** the host's Party page shows who was removed. One click and they can join again.\n- For this, Pshooter knows every PC by a lasting number from Epic. There's no account to make and nothing to sign in to.",
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.36.png"
@@ -143,7 +156,7 @@
    "changes": [
     "The launcher has the PseudoCorp banner, with Pshooter below it.",
     "Close the Launcher When Pshooter Starts",
-    "Only one launcher and one Pshooter open at a time. Open either one again and the"
+    "Only one launcher and one Pshooter open at a time. Open either one again and the one you had comes to the front."
    ],
    "notes": "### Launcher\n- The launcher has the **PseudoCorp** banner, with Pshooter below it.\n- **Close the Launcher When Pshooter Starts:** untick it and the launcher stays open while you play. It remembers what you picked.\n- Only one launcher and one Pshooter open at a time. Open either one again and the one you had comes to the front.",
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.35.png"
@@ -151,10 +164,10 @@
   {
    "version": "0.34",
    "changes": [
-    "PseudoCorp Launcher has its own shortcut with its own icon, on the desktop and i",
-    "The Pshooter shortcut starts the game right away. Only when there's an update do",
+    "PseudoCorp Launcher has its own shortcut with its own icon, on the desktop and in the Start menu. Open it for updates and the patch notes.",
+    "The Pshooter shortcut starts the game right away. Only when there's an update does it show the launcher first, so you never miss one. No internet",
     "The setup asks which desktop shortcuts you want",
-    "Updating from an older version adds the launcher's shortcut once. If you delete "
+    "Updating from an older version adds the launcher's shortcut once. If you delete it, it doesn't come back."
    ],
    "notes": "### Launcher\n- **PseudoCorp Launcher** has its own shortcut with its own icon, on the desktop and in the Start menu. Open it for updates and the patch notes.\n- The **Pshooter** shortcut starts the game right away. Only when there's an update does it show the launcher first, so you never miss one. No internet: the game just starts.\n- The setup asks which desktop shortcuts you want: PseudoCorp Launcher, Pshooter, or both.\n- Updating from an older version adds the launcher's shortcut once. If you delete it, it doesn't come back.",
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.34.png"
@@ -172,7 +185,7 @@
    "changes": [
     "Pshooter Launcher",
     "Patch Notes in the launcher",
-    "No internet? The launcher says so and Play works as always. The patch notes it h",
+    "No internet? The launcher says so and Play works as always. The patch notes it has seen before still show.",
     "From now on you only need the setup once"
    ],
    "notes": "### Launcher\n- **Pshooter Launcher:** the desktop and Start menu shortcuts now open a launcher. It checks for a new version, and **Update Now** downloads and installs it in your game folder. Your levels, settings and scores are never touched.\n- **Patch Notes** in the launcher: every version's notes, newest first. What you don't have yet is marked **New**. Click a picture to see it full size.\n- No internet? The launcher says so and **Play** works as always. The patch notes it has seen before still show.\n- From now on you only need the setup once: after that the launcher keeps the game up to date.",
@@ -191,7 +204,7 @@
    "version": "0.30",
    "changes": [
     "Teams in the lobby",
-    "Friends get the smaller team when they join. A friend can Switch Team at the bot",
+    "Friends get the smaller team when they join. A friend can Switch Team at the bottom of the lobby; the host can move anybody with Switch Team on their card (Party page).",
     "In a party, Friends Play on the Game Options page can't change any more"
    ],
    "notes": "### Game Modes\n- **Teams in the lobby:** with Team Deathmatch picked in a party, every card shows **Your Team** (blue) or **Enemy Team** (red), like the armbands in the game.\n- Friends get the smaller team when they join. A friend can **Switch Team** at the bottom of the lobby; the host can move anybody with **Switch Team** on their card (Party page).\n- In a party, Friends Play on the Game Options page can't change any more: the lobby decides. A team that's full still sends the next one to the other side.",
@@ -201,10 +214,10 @@
    "version": "0.29",
    "changes": [
     "Remove a player",
-    "They read \"The host removed you from the party.\" on the Join a Friend page. In T",
+    "They read \"The host removed you from the party.\" on the Join a Friend page. In Team Deathmatch a bot takes their place, as when somebody leaves.",
     "Without accounts, somebody who was removed can still join again with the code.",
     "Party page for the host",
-    "Bullets no longer stop on the leaves of plants. A plant's pot and a planter's bo"
+    "Bullets no longer stop on the leaves of plants. A plant's pot and a planter's box still stop them."
    ],
    "notes": "### Game Modes\n- **Remove a player:** the host can take somebody out of the party, while picking or during a match. Click **Remove** on their card, then **Confirm Remove**.\n- They read \"The host removed you from the party.\" on the Join a Friend page. In Team Deathmatch a bot takes their place, as when somebody leaves.\n- Without accounts, somebody who was removed can still join again with the code.\n\n### Menus\n- **Party page** for the host: click the party box at the bottom of the menus while picking, or **Party** in the Esc menu while friends are in your game. It shows everybody's card; Back goes to the page before.\n\n### Bug Fixes\n- Bullets no longer stop on the leaves of plants. A plant's pot and a planter's box still stop them.",
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.29.png"
@@ -227,8 +240,8 @@
     "Host a Game on the start menu",
     "Your friends wait in the lobby and see what you pick as you pick it",
     "When you click Play, everybody loads the map together. No second lobby",
-    "The party's code and who's in are at the bottom of every menu page while you pic",
-    "Modes you can't play with friends yet (Psurvival) are greyed out while a party i",
+    "The party's code and who's in are at the bottom of every menu page while you pick.",
+    "Modes you can't play with friends yet (Psurvival) are greyed out while a party is open.",
     "Back on Game Modes asks \"Are you Psure?\" first while a party is open"
    ],
    "notes": "### Game Modes\n- **Host a Game** on the start menu: pick Internet or Home Wi-Fi, and your party is open right away. Friends join while you pick the game mode, the options and the map.\n- Your friends wait in the lobby and see what you pick as you pick it: the game mode, the difficulty, the map, and who's in.\n- When you click **Play**, everybody loads the map together. No second lobby: you're all in already.\n- The party's code and who's in are at the bottom of every menu page while you pick.\n- Modes you can't play with friends yet (Psurvival) are greyed out while a party is open.\n\n### Menus\n- **Back** on Game Modes asks \"Are you Psure?\" first while a party is open: going back to the start menu closes the party for everybody. Main Menu says so too.",
@@ -262,11 +275,11 @@
    "version": "0.24",
    "changes": [
     "Better Hands",
-    "On the M14, the shotgun and the bolt-action rifle, your right hand no longer lie",
+    "On the M14, the shotgun and the bolt-action rifle, your right hand no longer lies across the gun in front of your eye.",
     "On the shotgun, your left hand now holds the pump.",
     "Your left arm covers less of the screen while you reload.",
     "The sights of the Uzi and the UMP now show where your bullets go.",
-    "When you're in a friend's game and click as fast as your gun can shoot, every sh"
+    "When you're in a friend's game and click as fast as your gun can shoot, every shot counts. Some used to get lost."
    ],
    "notes": "### Combat\n- **Better Hands:** on the rifles, submachine guns and the shotgun, your left thumb now lies along the gun and no longer stands up beside the sights, so you see more when you aim.\n- On the M14, the shotgun and the bolt-action rifle, your right hand no longer lies across the gun in front of your eye.\n- On the shotgun, your left hand now holds the pump.\n- Your left arm covers less of the screen while you reload.\n- The sights of the Uzi and the UMP now show where your bullets go.\n\n### Bug Fixes\n- When you're in a friend's game and click as fast as your gun can shoot, every shot counts. Some used to get lost.",
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.24.png"
@@ -275,9 +288,9 @@
    "version": "0.23",
    "changes": [
     "Zombies With Friends",
-    "Whoever goes down is back on their feet when the wave is over. It only ends when",
+    "Whoever goes down is back on their feet when the wave is over. It only ends when all of you are down, so watch each other's backs.",
     "Every extra player brings half as many zombies again.",
-    "With friends in your game, Rematch waits 5 seconds so everybody can read their r",
+    "With friends in your game, Rematch waits 5 seconds so everybody can read their results.",
     "Pick Your Weapon Before You Join"
    ],
    "notes": "### Game Modes\n- **Zombies With Friends:** turn on Friends Can Join on its Game Options page, and friends on your home network can help you survive. They can come in during any wave.\n- Whoever goes down is back on their feet when the wave is over. It only ends when all of you are down, so watch each other's backs.\n- Every extra player brings half as many zombies again.\n\n### Menus\n- With friends in your game, Rematch waits 5 seconds so everybody can read their results.\n- **Pick Your Weapon Before You Join:** there's a Loadout button on the Join a Friend page.",
@@ -288,8 +301,8 @@
    "changes": [
     "Team Deathmatch With Friends",
     "Friends Play",
-    "If a friend leaves, a bot takes over. Pick another map or a Rematch and everybod",
-    "Everybody gets their own results page with the final scoreboard. Only the host c",
+    "If a friend leaves, a bot takes over. Pick another map or a Rematch and everybody comes along",
+    "Everybody gets their own results page with the final scoreboard. Only the host can start a Rematch.",
     "Fair Shots"
    ],
    "notes": "### Game Modes\n- **Team Deathmatch With Friends:** turn on Friends Can Join on its Game Options page. Friends on your home network can come in at any time, and each one takes the place of a bot.\n- **Friends Play:** pick On Both Teams to play against each other, or On My Team to take on the bots together.\n- If a friend leaves, a bot takes over. Pick another map or a Rematch and everybody comes along: small maps make room for all of you. The countdown waits for the slowest PC.\n- Everybody gets their own results page with the final scoreboard. Only the host can start a Rematch.\n\n### Combat\n- **Fair Shots:** playing with friends, you hit what you see on your screen, even when the other one is running.",
@@ -299,8 +312,8 @@
    "version": "0.21",
    "changes": [
     "Play With Friends",
-    "You see each other move, aim, shoot, open doors and change weapons, with names o",
-    "Everybody needs the same version. Over the internet, and in the other modes, com",
+    "You see each other move, aim, shoot, open doors and change weapons, with names over your heads. The scoreboard (hold Tab) has everybody.",
+    "Everybody needs the same version. Over the internet, and in the other modes, comes later.",
     "Join a Friend on the start menu",
     "Pick your name there, or in Psettings."
    ],
@@ -344,7 +357,7 @@
    "changes": [
     "Twice as Many Frames in the Mall",
     "Softer, More Natural Light in the Mall",
-    "Furniture, boxes and plants are much lighter for your graphics card and look the",
+    "Furniture, boxes and plants are much lighter for your graphics card and look the same. That helps on every map.",
     "Shop shutters no longer reflect a blue sky that isn't there."
    ],
    "notes": "### Graphics\n- **Twice as Many Frames in the Mall:** its light is now worked out ahead of time instead of while you play.\n- **Softer, More Natural Light in the Mall:** it bounces off floors and walls, and corners and counters have real shading.\n- Furniture, boxes and plants are much lighter for your graphics card and look the same. That helps on every map.\n\n### Bug Fixes\n- Shop shutters no longer reflect a blue sky that isn't there.",
@@ -371,7 +384,7 @@
     "Both Sides Are Equal",
     "Shelves are filled with books and boxes now, on every map.",
     "High ceilings get bigger, stronger lights.",
-    "On big maps, NPCs and zombies come looking for you, so you don't have to go and "
+    "On big maps, NPCs and zombies come looking for you, so you don't have to go and find them."
    ],
    "notes": "### Maps\n- **Mall:** a brand new map, more than 60 meters long. One big middle room full of kiosks, and three lanes between two sides.\n- **Outer Lanes:** shops, a stock room and a food court, with more to hide behind than the middle.\n- **Both Sides Are Equal:** the left and right half are mirrored, ready for Team Deathmatch.\n\n### Graphics\n- Shelves are filled with books and boxes now, on every map.\n- High ceilings get bigger, stronger lights.\n\n### Game Modes\n- On big maps, NPCs and zombies come looking for you, so you don't have to go and find them.",
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.15.png"
@@ -382,7 +395,7 @@
     "HK416",
     "M14",
     "NPCs carry the new HK416 too.",
-    "The game draws through Direct3D 12 now instead of Vulkan, to stop a rare freeze "
+    "The game draws through Direct3D 12 now instead of Vulkan, to stop a rare freeze you couldn't close. The first start takes a few seconds longer, once."
    ],
    "notes": "### New Weapons\n- **HK416:** takes the place of the M16. A realistic model, with sights you look right through.\n- **M14:** rebuilt from scratch with a worn wooden stock and real iron sights.\n\n### Graphics\n- NPCs carry the new HK416 too.\n\n### Bug Fixes\n- The game draws through Direct3D 12 now instead of Vulkan, to stop a rare freeze you couldn't close. The first start takes a few seconds longer, once.",
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.14.png"
@@ -414,5 +427,5 @@
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.12.png"
   }
  ],
- "signature": "dU/36wCv7S1DBPI7asyHZlZtj8aFgmHiIqf+Krq+AVk6b9RNnoVNzkQNf23Od69vYTo06smdm1UDOEQTxLooyA3GZqmdsZCWAE3140q39oTUep8FXapr6orsJgOWUxjP0Kv7XkFI6kn75zlpdOSJeCKBJtLADzErp8AAB4Qhg9PKjPOqiBRCSvyGt99gf+wdfKOF4+JeFEv1vfpBeg4+rdxNJUdqYESbbb1XVblmLSNCTEHkCbjmR409PDKqIcY9kfEw7xQ9d9kovWsC4R6eyca/bPs0NO1AF+vrjqBHcboQH/pOOc5/O14SQGx61Xc7iFMp+FV412R9c8FRvgjZWIe1ONzPf7d0p4wPzAns8RSOE1O7Il2thUsM2BUa4iDY1Z//1kZh9tpcReFLgl1HG2y9sN0vqwmsaY17QiePtDEfOYsooRWi1WQ26rnZa3XYhsbA6n2Rd4g71T4sC6qw3/ToO3gLWD3ht5ha2ZV+P+Ff6kafK5oJS9wjh7MReMNv"
+ "signature": "S44FiYAjwIUVKA/pwrQ5TL570n6AQUeCEKYdGb1h+vjM0gvHSuNtR+x7Pq+uM1rbYb021we3x0TBovgxebi09cpEzQ+QufkiSbrTTZrx/z4xpJ+ap02ticud7k5GUYjCl5U0ztZsRmB8H4u7k3uyJJUnpjHIYZwaTpQfCKdEmtVMOocR6T3ii7EwXZAMfT3RpJ1DIhHtJXt9/wX31rXNc9rx1YgCX2YflTe5XF5fuidlMn+r4qNuX/QhYuDOoOQMV3KzwTUC7tUUuISyPnpRfkXlv4Aph9GgeS6L5RbEJM+Xu4tZjyHgq0ECHBeWBsPluGklYfAVMnCtJ4PCP4+V0qWKkW3srOovPJBNtyKS2JeUX2SCwJZntXLZcgsybEVfWpfg09SUnV8a2IXkVh+OlVBUwoGCSwKhWVXk+bFYDz0mSSM9ur6H0YzjtY9vZJCh3CtScBMPYO9gOSrNXdDX5w4Z5RcVpgxxPf+m8FT1q6zoPIJLOr8VedUol3y03UkG"
 }
