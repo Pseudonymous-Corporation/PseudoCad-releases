@@ -1,11 +1,21 @@
 {
  "name": "Pshooter",
- "version": "0.49",
- "notes": "Pshipyard",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.49/Pshooter-0.49.zip",
- "sha256": "c460fbf8fd034f58f10af89e117435064f96b404d4e2163d88899de2b40e243f",
- "size": 313181968,
+ "version": "0.50",
+ "notes": "Pshipyard, second half",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.50/Pshooter-0.50.zip",
+ "sha256": "f7e8c6fba51074c7aafb947a8f2a476fbdbfa2720df4fc52f8ede163d0596002",
+ "size": 319296273,
  "history": [
+  {
+   "version": "0.50",
+   "changes": [
+    "Pshipyard, second half",
+    "Footbridges",
+    "The yard crane"
+   ],
+   "notes": "### Maps\n- **Pshipyard, second half:** go aboard the ship. Two stairways lead up from the quay to its deck, with containers to hide behind and to climb, and a bridge house you can walk through.\n- **Footbridges:** one leads from the ship to the warehouse's upstairs, one from there to the yard crane. Everything one story up is connected now.\n- **The yard crane:** a walkway across the south of the yard, with a stairway at each end.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.50.png"
+  },
   {
    "version": "0.49",
    "changes": [
@@ -447,5 +457,5 @@
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.12.png"
   }
  ],
- "signature": "P6h3budFY9Q2DwWCpIcL64Lrf5XHPINCufbpOCXjCCjQmtzDZXOskSN+1PgYKxI7IQQ51XqjGe4Wwm4JEEDIikCkvbmaxFzwAgbOQZYhqfPDBFv7INsQCvj5VGSqzFOAbgLXqG7n7e4AgMDZs82FmjFgdSXK7yzUR6EiIn237sdswFYZCg4KBndC7LYTEAiQXK/YoQrjBCJ5mJLxoNt2eJcruPypDQ3lT7t4lnAhVvVP8iMEyZZWOx+J99XrbqindMkmrMXYUm71iMVz/Yv9uNSSHkX7ct9mw/nebk+HrA/yS4vzg+5X0OOsDNJPACFsuyCp/dNoJntaX00ESWVndOnq1PJsA7mJizpB8oQL2lbAx8IP6c+/HIRgtcsx98QMZ1H67DyX7mpptfUcup9+x9Q1OeqmaRjY5iPMwhh6kft80dDRwwbPmzm7vq0GcvsPey5fkNTY1ivyHlQgPLRiMt9zjJjEvOwdrc0a0zAbtzGH6D/JsVKnARcngcec1Jf9"
+ "signature": "TF+z9EFyT4A4Ylt4oqpDlXyku5emklZNw4T1FiWEhQAVmhV8DcvX2nHXA+DvDnBFn9o14bQw9hn3627xsmKaO7xl15S83Zh7/9XutHvqhEXhH5ZXkYpxkF6xzRvm+SeT7oUW15lFXLvhCSaYmS21rINMZ5WkulwVdcA5Sheww6pxNhVEBe0mCZsiklyOBcs6nNO5DVazShCWuC+1f/sAjLMPtPrZCuHRVyaZrhPI0404N8+48/bdBJqX9Aopc29fAE98Q3J3QhS/KRJEfVxuzLMZ44t4RA+ALBw7Qu72eXzzADV7CFufQwgxbYLAqi5Kq3qW1s7bvlDM147gsrcyhSVTzekK+CL8hV55fOtwg9TLMyGWIfnwJSNPwNU3TFYQludz8DhdbYj5NKvVcoT/bN25vqKttmYwT5ZI+wUs8+wJcwU2A2+I9hjg0GmksiBoeb3LRAYJeBtkY/9VZkAB3lolpU87QRFSGAvAmH16q7N4UpOdYDHSQqHSK5Rkrf8S"
 }
