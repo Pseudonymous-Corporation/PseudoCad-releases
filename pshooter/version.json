@@ -1,11 +1,23 @@
 {
  "name": "Pshooter",
- "version": "0.51",
- "notes": "Psubway",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.51/Pshooter-0.51.zip",
- "sha256": "4873abd268b2f738bd45c7345289fc7b25fb08ee7414f4cadff53ebd63ef2e5a",
- "size": 368622461,
+ "version": "0.52",
+ "notes": "Psubway, second half",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.52/Pshooter-0.52.zip",
+ "sha256": "ac38c23ef8f728e8639878b417c76bebb1e65ff28e4c331c3d15debeefb46cb3",
+ "size": 368675335,
  "history": [
+  {
+   "version": "0.52",
+   "changes": [
+    "Psubway, second half",
+    "You get a warning",
+    "Nowhere to go? Climb onto a platform, or step into the steps beside the track. It can't reach you there.",
+    "Use it",
+    "The express train and its horn."
+   ],
+   "notes": "### Maps\n- **Psubway, second half: the express train.** Every 60 to 90 seconds it races through on the middle track, from either side. Whoever it hits goes down at once: players, NPCs and zombies.\n- **You get a warning:** the horn sounds, orange lights flash, the gates over the tunnels roll up and the rails rumble. Then you have about 4 seconds to get off the track.\n- **Nowhere to go?** Climb onto a platform, or step into the steps beside the track. It can't reach you there.\n- **Use it:** zombies don't hear it coming.\n\n### Sounds\n- The express train and its horn.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.52.png"
+  },
   {
    "version": "0.51",
    "changes": [
@@ -468,5 +480,5 @@
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.12.png"
   }
  ],
- "signature": "DUlG7hJ17eP6o877J+VGAB81gnjmEOIPoRsLPl0SKpfiku+C8LZVU+kkioB7uDGypyi/6CeUrXlQkJFs9Tt9aGP7ONRN7H56ElTwAbinn0iZfZQu6k3oUVIBAo8TSQVLli6B0bFmUr9nGqJpWxZoEZLPTe3+NlcVY7m4GdHooDAieA6nebbGLoj6DKOvlV/PM9JHQ/amLySWgKeDVX2weygKojSSVgujfyQ/4SS0mwNbwwVDMzf4dsU03OO7ZhtO5im67LgheVVqmW+nW+mGMyCWIOetAOTvcQsTRSlkDP+595cG13MwYk+vKiuGhqMFTO+/LVzSvdYFX578Fj6nrQXOacqOShdZvmRRnWx/+D02moPauVLtN3PelRrId/3Fv6QmRUdlqUSKXszjd/iP4Wp2wU2zhMC/SIkXvLamaPbyd6/YVduSPiZccJwh64fcTnyK3ASV25VkjLqTA9n/i38xaW8w8qieXhFUpb7q8kXxoBUFGt2EBE/JSCpJikeC"
+ "signature": "mo+VRh+3JsyNbgadm952P2KSyiSOYL03StFXWUp7DeQN1GhOAsXyiyDzEX6M0YD0A7yxSzGE08uQEcsFnFpHaytznrTfMrtv+Jzpj/VIp4heYrIwv8VQfzgklwu0r0wWI+PRTlZG9V7cKKcDsVX0lSA+F44zyJfANGY5gtSjNCG1LwIPi0NLHjsvUHslIThz3KKaJjxOtXi0GhViT9MBpUhfYUc6Vi31SCP23TfGZTC1rPVOIZwJ+6qNgcqTzdZ8GcngCGUIPioNb9Ct5cB6pSUL4QdKcJCpIMGdicziJ96lIW32GqZqH7ipnHjwD6z+TfjuyA8YWlzU4cUNeeAbDwXzRF7KJ2Cy7Mu31V/fXVDRrRVJiuvN8+8FHdragObCr03bbNjzKG60/LWhh4wrAhYhpZKpG8cAgbQ0BIFfcBSC/guf7jEjrByBvskfHN0VYfi+c+/9JJoHWa5zbVOlOTjG7SlA9N8erSmirpFLBnOefmQEYYvwP20k6m6fUV6m"
 }
