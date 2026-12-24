@@ -1,11 +1,31 @@
 {
  "name": "Pshooter",
- "version": "0.47",
- "notes": "Add Friend",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.47/Pshooter-0.47.zip",
- "sha256": "f3878ee0ac7a143c2bf669c2f1f215a941884c5b412dae6c45ccc64e555b4eca",
- "size": 282458587,
+ "version": "0.49",
+ "notes": "Pshipyard",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.49/Pshooter-0.49.zip",
+ "sha256": "c460fbf8fd034f58f10af89e117435064f96b404d4e2163d88899de2b40e243f",
+ "size": 313181968,
  "history": [
+  {
+   "version": "0.49",
+   "changes": [
+    "Pshipyard",
+    "Get up on the containers",
+    "Team Deathmatch on Pshipyard"
+   ],
+   "notes": "### Maps\n- **Pshipyard:** a new map, a container port at night. Lanes between stacked containers, open ones to run through, a warehouse with seven ways in and a gallery upstairs, a dock crane and a ship at the quay.\n- **Get up on the containers:** climb onto a crate or a pallet first, then up. You're not safe there: zombies climb after you.\n- **Team Deathmatch on Pshipyard:** the teams start at the two ends of the yard and can't see each other from there. It's on the Maps page and in the map vote.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.49.png"
+  },
+  {
+   "version": "0.48",
+   "changes": [
+    "Cleaner light on the walls",
+    "Closed doors are closed",
+    "The McMansion's outside walls go all the way up to the second floor, without the grey strip."
+   ],
+   "notes": "### Graphics\n- **Cleaner light on the walls:** no more hard edges in the light next to windows and doors, and no more bright specks in the corners.\n- **Closed doors are closed:** no light shines through around them any more.\n- **The McMansion's outside walls** go all the way up to the second floor, without the grey strip.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.48.png"
+  },
   {
    "version": "0.47",
    "changes": [
@@ -427,5 +447,5 @@
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.12.png"
   }
  ],
- "signature": "S44FiYAjwIUVKA/pwrQ5TL570n6AQUeCEKYdGb1h+vjM0gvHSuNtR+x7Pq+uM1rbYb021we3x0TBovgxebi09cpEzQ+QufkiSbrTTZrx/z4xpJ+ap02ticud7k5GUYjCl5U0ztZsRmB8H4u7k3uyJJUnpjHIYZwaTpQfCKdEmtVMOocR6T3ii7EwXZAMfT3RpJ1DIhHtJXt9/wX31rXNc9rx1YgCX2YflTe5XF5fuidlMn+r4qNuX/QhYuDOoOQMV3KzwTUC7tUUuISyPnpRfkXlv4Aph9GgeS6L5RbEJM+Xu4tZjyHgq0ECHBeWBsPluGklYfAVMnCtJ4PCP4+V0qWKkW3srOovPJBNtyKS2JeUX2SCwJZntXLZcgsybEVfWpfg09SUnV8a2IXkVh+OlVBUwoGCSwKhWVXk+bFYDz0mSSM9ur6H0YzjtY9vZJCh3CtScBMPYO9gOSrNXdDX5w4Z5RcVpgxxPf+m8FT1q6zoPIJLOr8VedUol3y03UkG"
+ "signature": "P6h3budFY9Q2DwWCpIcL64Lrf5XHPINCufbpOCXjCCjQmtzDZXOskSN+1PgYKxI7IQQ51XqjGe4Wwm4JEEDIikCkvbmaxFzwAgbOQZYhqfPDBFv7INsQCvj5VGSqzFOAbgLXqG7n7e4AgMDZs82FmjFgdSXK7yzUR6EiIn237sdswFYZCg4KBndC7LYTEAiQXK/YoQrjBCJ5mJLxoNt2eJcruPypDQ3lT7t4lnAhVvVP8iMEyZZWOx+J99XrbqindMkmrMXYUm71iMVz/Yv9uNSSHkX7ct9mw/nebk+HrA/yS4vzg+5X0OOsDNJPACFsuyCp/dNoJntaX00ESWVndOnq1PJsA7mJizpB8oQL2lbAx8IP6c+/HIRgtcsx98QMZ1H67DyX7mpptfUcup9+x9Q1OeqmaRjY5iPMwhh6kft80dDRwwbPmzm7vq0GcvsPey5fkNTY1ivyHlQgPLRiMt9zjJjEvOwdrc0a0zAbtzGH6D/JsVKnARcngcec1Jf9"
 }
