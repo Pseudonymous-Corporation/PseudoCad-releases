@@ -1,11 +1,22 @@
 {
  "name": "Pshooter",
- "version": "0.50",
- "notes": "Pshipyard, second half",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.50/Pshooter-0.50.zip",
- "sha256": "f7e8c6fba51074c7aafb947a8f2a476fbdbfa2720df4fc52f8ede163d0596002",
- "size": 319296273,
+ "version": "0.51",
+ "notes": "Psubway",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.51/Pshooter-0.51.zip",
+ "sha256": "4873abd268b2f738bd45c7345289fc7b25fb08ee7414f4cadff53ebd63ef2e5a",
+ "size": 368622461,
  "history": [
+  {
+   "version": "0.51",
+   "changes": [
+    "Psubway",
+    "Run through the trains",
+    "Down on the tracks",
+    "Team Deathmatch on Psubway"
+   ],
+   "notes": "### Maps\n- **Psubway:** a new map, a subway station with two floors. Four platforms, tracks between them, and a ticket hall upstairs with a coffee kiosk, a cafe and a newsstand.\n- **Run through the trains:** two trains stand at the platforms with their doors open, from the first car to the last. Their windows break.\n- **Down on the tracks:** jump down and duck behind the edge of the platform. Climb out anywhere, or take the steps. Zombies come down after you.\n- **Team Deathmatch on Psubway:** the teams start in the halls at the two sides and can't see each other from there. It's on the Maps page and in the map vote.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.51.png"
+  },
   {
    "version": "0.50",
    "changes": [
@@ -457,5 +468,5 @@
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.12.png"
   }
  ],
- "signature": "TF+z9EFyT4A4Ylt4oqpDlXyku5emklZNw4T1FiWEhQAVmhV8DcvX2nHXA+DvDnBFn9o14bQw9hn3627xsmKaO7xl15S83Zh7/9XutHvqhEXhH5ZXkYpxkF6xzRvm+SeT7oUW15lFXLvhCSaYmS21rINMZ5WkulwVdcA5Sheww6pxNhVEBe0mCZsiklyOBcs6nNO5DVazShCWuC+1f/sAjLMPtPrZCuHRVyaZrhPI0404N8+48/bdBJqX9Aopc29fAE98Q3J3QhS/KRJEfVxuzLMZ44t4RA+ALBw7Qu72eXzzADV7CFufQwgxbYLAqi5Kq3qW1s7bvlDM147gsrcyhSVTzekK+CL8hV55fOtwg9TLMyGWIfnwJSNPwNU3TFYQludz8DhdbYj5NKvVcoT/bN25vqKttmYwT5ZI+wUs8+wJcwU2A2+I9hjg0GmksiBoeb3LRAYJeBtkY/9VZkAB3lolpU87QRFSGAvAmH16q7N4UpOdYDHSQqHSK5Rkrf8S"
+ "signature": "DUlG7hJ17eP6o877J+VGAB81gnjmEOIPoRsLPl0SKpfiku+C8LZVU+kkioB7uDGypyi/6CeUrXlQkJFs9Tt9aGP7ONRN7H56ElTwAbinn0iZfZQu6k3oUVIBAo8TSQVLli6B0bFmUr9nGqJpWxZoEZLPTe3+NlcVY7m4GdHooDAieA6nebbGLoj6DKOvlV/PM9JHQ/amLySWgKeDVX2weygKojSSVgujfyQ/4SS0mwNbwwVDMzf4dsU03OO7ZhtO5im67LgheVVqmW+nW+mGMyCWIOetAOTvcQsTRSlkDP+595cG13MwYk+vKiuGhqMFTO+/LVzSvdYFX578Fj6nrQXOacqOShdZvmRRnWx/+D02moPauVLtN3PelRrId/3Fv6QmRUdlqUSKXszjd/iP4Wp2wU2zhMC/SIkXvLamaPbyd6/YVduSPiZccJwh64fcTnyK3ASV25VkjLqTA9n/i38xaW8w8qieXhFUpb7q8kXxoBUFGt2EBE/JSCpJikeC"
 }
