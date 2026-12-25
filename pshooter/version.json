@@ -1,11 +1,24 @@
 {
  "name": "Pshooter",
- "version": "0.61",
- "notes": "New look for every menu",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.61/Pshooter-0.61.zip",
- "sha256": "625a7045a99f5adcef2042e61ad021d3afe048570bb9d1167a7c5e16920d1fa8",
- "size": 556907821,
+ "version": "0.62",
+ "notes": "Capture the Flag",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.62/Pshooter-0.62.zip",
+ "sha256": "3cbf68913b67f36ef1fce871475b13e8d66dbc7ce752236230fcc2a6f8a0bb4b",
+ "size": 563303119,
  "history": [
+  {
+   "version": "0.62",
+   "changes": [
+    "Capture the Flag",
+    "Go down and you drop it. Touch your own flag to bring it back, or it goes back by itself after 30 seconds.",
+    "With a flag on your back you only have your pistol. First to 3 captures, or the team ahead after 10 minutes. Both can be changed.",
+    "Marks on your screen and the mini map show where the flags are. When an enemy has yours, you have to find them yourself.",
+    "Bots play for the flag",
+    "A pistol as second weapon"
+   ],
+   "notes": "### Game Modes\n- **Capture the Flag:** a new mode for two teams, with bots and friends, on every map. Take the enemy's flag and bring it to yours. It only counts while your own flag is on its stand.\n- **Go down and you drop it.** Touch your own flag to bring it back, or it goes back by itself after 30 seconds.\n- **With a flag on your back you only have your pistol.** First to 3 captures, or the team ahead after 10 minutes. Both can be changed.\n- Marks on your screen and the mini map show where the flags are. When an enemy has yours, you have to find them yourself.\n- Bots play for the flag: some guard yours, some run for theirs, the rest fight their way there and cover whoever has it.\n\n### New Weapons\n- **A pistol as second weapon:** you carry a main weapon and a pistol now, in every mode. Switch with **1** and **2** or the mouse wheel. Each has its own ammo, and drawing your pistol is faster than any reload.\n- **Schofield Revolver:** 6 rounds that hit harder than any other pistol. It breaks open to reload, and that takes a while.\n- **Five-seveN:** 20 rounds, light, quick and accurate, but each one does little.\n- **Beretta 93R:** three shots with every click.\n- **P38** is the new name of the Pistol. It and the Desert Eagle are second weapons now.\n\n### Menus\n- **Loadout** has two lists: Main Weapon and Pistol. Every design and skin works on both.\n- The keys for switching can be changed under Psettings > Controls and Keybinds.\n- The All-Rounder achievement asks for 25 takedowns with any 8 of the 11 guns.\n\n### Combat\n- Bots draw their pistol when their big gun is empty and you're close.\n- An Ammo Pack has rounds for both of your guns.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.62.png"
+  },
   {
    "version": "0.61",
    "changes": [
@@ -117,19 +130,7 @@
    ],
    "notes": "### Maps\n- **Pshipyard: go below deck.** An open hatch in the ship's bridge house leads down to five new rooms: the crew's mess with its galley, the cabins, a workshop, the engine room and the cargo hold.\n- **Two ways in:** a second hatch near the bow leads into the hold. Every room has at least two ways out, and zombies come down after you.\n- **The bridge** has its console, wheel and screens now.\n\n### Graphics\n- **Pshipyard looks a lot more real:** wet concrete with puddles, painted lines and crane rails on the quay, dented and rusty containers with names on them, welded plates on the ship and the cranes, ropes and fenders at the quay, and a new skyline behind thin haze.",
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.53.png"
-  },
-  {
-   "version": "0.52",
-   "changes": [
-    "Psubway, second half",
-    "You get a warning",
-    "Nowhere to go? Climb onto a platform, or step into the steps beside the track. It can't reach you there.",
-    "Use it",
-    "The express train and its horn."
-   ],
-   "notes": "### Maps\n- **Psubway, second half: the express train.** Every 60 to 90 seconds it races through on the middle track, from either side. Whoever it hits goes down at once: players, NPCs and zombies.\n- **You get a warning:** the horn sounds, orange lights flash, the gates over the tunnels roll up and the rails rumble. Then you have about 4 seconds to get off the track.\n- **Nowhere to go?** Climb onto a platform, or step into the steps beside the track. It can't reach you there.\n- **Use it:** zombies don't hear it coming.\n\n### Sounds\n- The express train and its horn.",
-   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.52.png"
   }
  ],
- "signature": "o+c4wyGuU4FfgXxjjsyOLLDtqyamEvae+Q0l18kkVLBO1SoPLYFsFiJ7rZ4mGVEcVdbCNWMsGKqN78+IsC1bc1SxOcNev+vKC/YyLk+i8g82kJSqSdnHtxSrT+GOamFKfVF7raqJeq1Az5HAKxoEgEcr92zdV+3cV5nLK/KPTnyEKTsp37KyzyLGs1dbONaMb0sGADbAHZywBlYJ6MP4ueNionrmHAn/WA3CiMZ9j5kBfvFwWTz2PN399J4t5zdq6BPn/du8We1tVTf52gy8SCg8JCNgW8QyvjLeZfVzENDrpH3crUaqlWzzx9l4B6KIZ1bZ190dVeDtzY9KUh4iiDseyRAVucoQAROYh9k52N3HsyC413x1pzGPIe5kMpd63F4iQamg1eKCRq5qckUzL7TBxqJKz2Dglz+9l6Rsf4Vpw7EatKR7PARd+nRybXBW0+wHHyVQcYcRzJ800dAIGUIi/63OPZLhpfmJMpAAzaqCjV8nwdKyZ+p1P4wqZCgJ"
+ "signature": "DNB21nR8rgfgaWgOjpU6AVPZA9GFjlCjex0dvrtOYs1zEG7oB2TUoZRks92afEnXsLJmVDQdNPhkhjy9H3DKpKSYJDt6YKg1b/Cf2fezegGblgR0MlmQejbq7flXBA/kK7zR6xR/1w2WqMkjwMUDFJPFdw1H0TA1hWcVDo9XYf7cikL99ZxM+h6lTIsQpO86EH+TAFxPd5lMJZ5N+0atHs0eQSIB8Y2EnNdA9uzQL9R6sw5yc3lv+s+N5oEcjNt8wKj+h4/RVJfCmTjdjVd6sDwdRcZjmsIILXHzq4V9UYvrPh+7HhB6ezkAul1qn88h1n9Uy6ZxUxKWdBHCtVikXBJub6od0ndSY0f4zqMZErA8D3R4VTg+MwSrJciIh2JzY7utDF1K+JQ/tUxc6eixuB+3u0FSt30Atg/YfKZPiPwR27MfUWo5lr1b3Fv8JukvVZMuzDr64b6qj3mQH+ZYtYwsVG6PTPWYwnfWoIwAO88Rvp5LaLxBE0H7b2YiiiAI"
 }
