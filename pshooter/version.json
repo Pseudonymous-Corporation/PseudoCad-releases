@@ -1,11 +1,24 @@
 {
  "name": "Pshooter",
- "version": "0.62",
- "notes": "Capture the Flag",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.62/Pshooter-0.62.zip",
- "sha256": "3cbf68913b67f36ef1fce871475b13e8d66dbc7ce752236230fcc2a6f8a0bb4b",
- "size": 563303119,
+ "version": "0.63",
+ "notes": "Sights for your main weapon",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.63/Pshooter-0.63.zip",
+ "sha256": "e9db186f3e6f44f2221c95d9c1227a44affb2b1abb436de6470c00e73911f129",
+ "size": 617123681,
  "history": [
+  {
+   "version": "0.63",
+   "changes": [
+    "Sights for your main weapon",
+    "Each saved loadout has its own sight, your friends see it on your gun, and you can change it at any time without losing ammo.",
+    "The Bolt-Action Rifle's scope can come off too.",
+    "Nine new guns, 20 altogether. Each has its own sounds, and bots use them too. Every sight fits, but the KRISS Vector and the PSG-1 have no iron sights.",
+    "AK-47",
+    "MP7"
+   ],
+   "notes": "### Weapons\n- **Sights for your main weapon:** Iron Sights, Red Dot, Holographic, 4x Scope and Sniper Scope, on every gun that isn't a pistol. The dots give you a clear view, the scopes see farther but take longer to bring up.\n- Each saved loadout has its own sight, your friends see it on your gun, and you can change it at any time without losing ammo.\n- The Bolt-Action Rifle's scope can come off too.\n- **Nine new guns**, 20 altogether. Each has its own sounds, and bots use them too. Every sight fits, but the KRISS Vector and the PSG-1 have no iron sights.\n- **AK-47:** hits harder than the HK416 and kicks harder too. **M4:** fires faster and is quicker to aim, but each round does less.\n- **MP7:** 40 rounds, small, quick and accurate. **KRISS Vector:** no other automatic fires faster, and it hardly kicks.\n- **Benelli M4:** a shotgun that fires with every click, no pumping. Each shell does less than the 12 Gauge's.\n- **SVD Dragunov:** a marksman rifle with its own scope and 10 rounds.\n- **PSG-1:** a sniper rifle that fires with every click. **Swiss K31:** six rounds, the quickest of the bolt-action rifles. **Kar98k:** the slowest, and it hits the hardest.\n- **M14:** less damage. It takes three body shots or two headshots now, one more of each than before.\n- Your hand moves more smoothly while it puts in a new magazine, on every gun.\n\n### Menus\n- **Saved loadouts:** five of your own, each with a main weapon, a pistol, a design for both and a name you pick. One click switches to another one, on the way to a match and under Loadouts in the Esc menu.\n- What you had before is Loadout 1. The other four come with guns in them, change them however you like.\n- **Weapons in categories:** Assault Rifles, SMGs, Shotguns, Marksman Rifles, Sniper Rifles and Pistols. Click one to open it.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.63.png"
+  },
   {
    "version": "0.62",
    "changes": [
@@ -119,18 +132,7 @@
    ],
    "notes": "### Graphics\n- **Psubway looks like a station people use:** old glazed tiles with dirt, cracks and water stains, worn stone floors with chewing gum and litter, terrazzo in the ticket hall and a stained concrete ceiling.\n- **Trains:** ribbed stainless steel with dirt from the tracks, a real driver's end with windows, wipers and handles, signs over the windows and vents inside. The express train got the same, in red.\n- **Under the ceiling:** steel beams, pipes and cables, cameras, loudspeakers, clocks and lit boards with the next trains.\n- **Tracks:** gravel, sooty walls, cables and the rail that carries the current. The yellow strip along the edge has bumps.",
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.54.png"
-  },
-  {
-   "version": "0.53",
-   "changes": [
-    "Pshipyard",
-    "Two ways in",
-    "The bridge has its console, wheel and screens now.",
-    "Pshipyard looks a lot more real"
-   ],
-   "notes": "### Maps\n- **Pshipyard: go below deck.** An open hatch in the ship's bridge house leads down to five new rooms: the crew's mess with its galley, the cabins, a workshop, the engine room and the cargo hold.\n- **Two ways in:** a second hatch near the bow leads into the hold. Every room has at least two ways out, and zombies come down after you.\n- **The bridge** has its console, wheel and screens now.\n\n### Graphics\n- **Pshipyard looks a lot more real:** wet concrete with puddles, painted lines and crane rails on the quay, dented and rusty containers with names on them, welded plates on the ship and the cranes, ropes and fenders at the quay, and a new skyline behind thin haze.",
-   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.53.png"
   }
  ],
- "signature": "DNB21nR8rgfgaWgOjpU6AVPZA9GFjlCjex0dvrtOYs1zEG7oB2TUoZRks92afEnXsLJmVDQdNPhkhjy9H3DKpKSYJDt6YKg1b/Cf2fezegGblgR0MlmQejbq7flXBA/kK7zR6xR/1w2WqMkjwMUDFJPFdw1H0TA1hWcVDo9XYf7cikL99ZxM+h6lTIsQpO86EH+TAFxPd5lMJZ5N+0atHs0eQSIB8Y2EnNdA9uzQL9R6sw5yc3lv+s+N5oEcjNt8wKj+h4/RVJfCmTjdjVd6sDwdRcZjmsIILXHzq4V9UYvrPh+7HhB6ezkAul1qn88h1n9Uy6ZxUxKWdBHCtVikXBJub6od0ndSY0f4zqMZErA8D3R4VTg+MwSrJciIh2JzY7utDF1K+JQ/tUxc6eixuB+3u0FSt30Atg/YfKZPiPwR27MfUWo5lr1b3Fv8JukvVZMuzDr64b6qj3mQH+ZYtYwsVG6PTPWYwnfWoIwAO88Rvp5LaLxBE0H7b2YiiiAI"
+ "signature": "jimZSFaK9lsxHJthYFIIkvOEXFJwrbwNWrDOplgg6gfWifaGISHNE4gwuHpCX86yjO0yVkyUuQmJGsun8s9rQ2buKP9rnrDiiLrmCrwr0x37LGf4tYoX0PdQAseGmeKCZ3Mi9UeYxtOyRn1lQrPjGbyIWaWiQjzE9jW/DP52TMcZzcaclduYTC8rzHsSgfocmJyDA7OZHo3COyCZzrBzWDtmqU0y0kciRbnGKBW+jjIBDeLzDj0zMFUwod4SKvijhLPZDf0WOfhozzDOG2qcbT3uAiVG6yBAXZfBD5/x81Uu0iD7ZYSDeoHaYUYPB669HzplQdN/oJbcFvqdsnAa23sn09jWk7O0tCjxdKD6tzj8m1UJRA7flyXGVa+ZtJJaium/WS1GT1osjgvNJaJw8Rp2RCX2WCe0ryego57f7nE7JSzrsKVosdfxmWfyfUTgh/IhPv3vrHCN51ULpY0En54StxcXvO0ktWj+aW2ciSE/vrWTJYCSe6Wls0l+mWEE"
 }
