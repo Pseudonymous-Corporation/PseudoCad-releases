@@ -1,11 +1,97 @@
 {
  "name": "Pshooter",
- "version": "0.52",
- "notes": "Psubway, second half",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.52/Pshooter-0.52.zip",
- "sha256": "ac38c23ef8f728e8639878b417c76bebb1e65ff28e4c331c3d15debeefb46cb3",
- "size": 368675335,
+ "version": "0.59",
+ "notes": "Does it still say 0.59 is out after updating? Then your launcher is an old one. Get the new one at github.com/Pseudonymous-Corporation/PseudoCad-releases and open it once. Your scores and settings stay.",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.59/Pshooter-0.59.zip",
+ "sha256": "d42ed4fcb2a270a0346406c32a15d3f8ff30c9d377630572e58738eaafcab380",
+ "size": 510852874,
  "history": [
+  {
+   "version": "0.59",
+   "changes": [
+    "Does it still say 0.59 is out after updating? Then your launcher is an old one. Get the new one at github.com/Pseudonymous-Corporation/PseudoCad-releases and open it once. Your scores and settings stay.",
+    "12 weapon skins you unlock with achievements, for all 8 guns, and your friends see them too",
+    "The six designs you know stay free for everybody. Skins only change how a gun looks.",
+    "20 achievements, in Psurvival, Zombies and Team Deathmatch, alone or with friends",
+    "Jump off Psubway's express track at the very last moment, reach wave 30, or take somebody down from 40 meters.",
+    "Achievements on the start menu and in the Esc menu"
+   ],
+   "notes": "### Launcher\n- **Does it still say 0.59 is out after updating?** Then your launcher is an old one. Get the new one at github.com/Pseudonymous-Corporation/PseudoCad-releases and open it once. Your scores and settings stay.\n\n### New Weapons\n- **12 weapon skins you unlock with achievements**, for all 8 guns, and your friends see them too: Bloody Steel, Boneyard, Neon City, Blueprint, Infected, Rotten, Hazard, Carbon, Neon Navy with flashing light strips, Pstation Tile, Shipping Label and Gold.\n- The six designs you know stay free for everybody. Skins only change how a gun looks.\n\n### Game Modes\n- **20 achievements**, in Psurvival, Zombies and Team Deathmatch, alone or with friends: from First Blood to One Thousand. Free Play doesn't count.\n- Jump off Psubway's express track at the very last moment, reach wave 30, or take somebody down from 40 meters.\n\n### Menus\n- **Achievements** on the start menu and in the Esc menu: what there is, how far you are, and the skin you get.\n- **Loadout:** click a locked skin to see it on your gun and what to do for it.\n\n### Graphics\n- **Your own arms match your soldier:** the same camouflage sleeves and green gloves the others see on you, instead of a brown jacket.\n- **Your hands really hold every gun:** each finger lies on the grip, the stock or the magazine, a wooden stock is held like a wooden stock, and your hands are the right size for the guns. Wrists stay straight instead of bending at odd angles. Others see it too: pistols are held with both hands.\n- **All soldiers wear gloves and long sleeves** now, so everybody's arms fit what they see themselves.\n\n### Bug Fixes\n- No short stutter the first time somebody near you reloads a weapon.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.59.png"
+  },
+  {
+   "version": "0.58",
+   "changes": [
+    "The Office and The McMansion look a lot more real",
+    "The Office has windows now, with daylight behind their blinds, and brighter lamps.",
+    "The small things",
+    "The McMansion",
+    "Colored walls"
+   ],
+   "notes": "### Graphics\n- **The Office and The McMansion look a lot more real:** new floors, walls and lawn, all painted for the game: oak boards that all differ, carpet tiles, a sealed garage floor, grass with real blades, rough plaster outside.\n- **The Office** has windows now, with daylight behind their blinds, and brighter lamps.\n- **The small things:** light switches, sockets, thermostats, air vents, sprinklers, smoke detectors, loudspeakers, room signs, exit signs and fire extinguishers.\n- **The McMansion:** curtains, lamps over the kitchen island and the dining table, spots in the ceilings, a moulding along every ceiling.\n- **Colored walls:** most larger rooms have one, so you know better where you are.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.58.png"
+  },
+  {
+   "version": "0.57",
+   "changes": [
+    "Every place sounds like itself",
+    "Maps have a background now",
+    "Steps by floor",
+    "Bullets by what they hit",
+    "Zombies",
+    "Real recordings for doors, breaking glass, falling bodies and steps. Empty cases fall to the floor."
+   ],
+   "notes": "### Sounds\n- **Every place sounds like itself:** a big hall echoes long, a tiled station rings, a carpeted office swallows sound, and outside there's hardly any echo. Your own shots and steps too.\n- **Maps have a background now:** the harbor at night with a ship's horn far away, birds and insects in the McMansion's garden and its pool, the rumble and dripping water in Psubway, the hum inside the ship, air in the Mall and the Office.\n- **Steps by floor:** concrete, tiles, wood, carpet, grass, metal and gravel all sound different, yours and everybody else's.\n- **Bullets by what they hit:** metal rings, wood knocks, soft things thud. Some whine off a wall, and one that just misses your head cracks past your ear.\n- **Zombies:** three times as many voices, deeper and more torn, each zombie with its own. They breathe near you, cry out when you hit them, drag their feet, and their voices move along with them.\n- **Real recordings** for doors, breaking glass, falling bodies and steps. Empty cases fall to the floor.\n- **Behind walls:** sounds around a corner are a little dull, those behind walls a lot. Shots carry farther.\n- **Your heart** beats in your ears after a hit that leaves you with little health.\n\n### Menus\n- **Psettings > Audio:** Background Volume, for the sounds of the maps alone.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.57.png"
+  },
+  {
+   "version": "0.56",
+   "changes": [
+    "Zombies look dead now",
+    "Eight different zombies, thinner than living people, and each one that comes at you has its own amount of blood and its own faded clothes.",
+    "They stagger",
+    "They reach for you once you're close, and strike in three ways",
+    "Your hits throw them back and make their knees give.",
+    "Smoother with many people around"
+   ],
+   "notes": "### Graphics\n- **Zombies look dead now:** pale, veined skin, blind eyes, open wounds, torn cheeks with the teeth showing, ripped and filthy clothes, and dried blood from the mouth down. The flat green skin is gone.\n- **Eight different zombies,** thinner than living people, and each one that comes at you has its own amount of blood and its own faded clothes.\n- **They stagger:** every zombie has its own limp, sway or hobbling run. Jaws hang open, heads loll and twitch, and some have an arm that just hangs.\n- **They reach for you** once you're close, and strike in three ways: a swipe from the right, one from the left, or both hands and a bite.\n- **Your hits throw them back** and make their knees give.\n- **Smoother with many people around:** NPCs, bots and zombies take less work from the processor.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.56.png"
+  },
+  {
+   "version": "0.55",
+   "changes": [
+    "Soldiers look real up close",
+    "Your hands move for real",
+    "Your gun has weight",
+    "Climbing",
+    "Everybody else moves like people",
+    "Reloading with rounds left skips the bolt, so the gun is back in front of you sooner. You can shoot again after the same time as before."
+   ],
+   "notes": "### Graphics\n- **Soldiers look real up close:** uniforms in deeper olive and sand with folds, threads and dust on knees and boots, sharper faces, eyes and goggles that catch the light. The enemy's dark grey uniform has no colored patches left.\n- **Your hands move for real:** in a reload the left hand lets go of the gun, pulls the magazine out, brings a full one up and pushes it in. An empty magazine drops out by itself, and then the hand closes the bolt or pulls the slide.\n- **Your gun has weight:** it follows a moment after you turn, sinks when you land, is carried across your chest in a sprint and tips over in a slide.\n- **Climbing:** you see your hand on the edge while you pull yourself up.\n- **Everybody else moves like people:** a proper slide with one leg out in front, a hand on the edge and a knee over it when they climb, reloads with a magazine in the hand, sidesteps, jumps, gun hits, a firm stance to shoot from, and a jolt when they're hit. Friends and bots alike.\n\n### Combat\n- **Reloading with rounds left** skips the bolt, so the gun is back in front of you sooner. You can shoot again after the same time as before.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.55.png"
+  },
+  {
+   "version": "0.54",
+   "changes": [
+    "Psubway looks like a station people use",
+    "Trains",
+    "Under the ceiling",
+    "Tracks"
+   ],
+   "notes": "### Graphics\n- **Psubway looks like a station people use:** old glazed tiles with dirt, cracks and water stains, worn stone floors with chewing gum and litter, terrazzo in the ticket hall and a stained concrete ceiling.\n- **Trains:** ribbed stainless steel with dirt from the tracks, a real driver's end with windows, wipers and handles, signs over the windows and vents inside. The express train got the same, in red.\n- **Under the ceiling:** steel beams, pipes and cables, cameras, loudspeakers, clocks and lit boards with the next trains.\n- **Tracks:** gravel, sooty walls, cables and the rail that carries the current. The yellow strip along the edge has bumps.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.54.png"
+  },
+  {
+   "version": "0.53",
+   "changes": [
+    "Pshipyard",
+    "Two ways in",
+    "The bridge has its console, wheel and screens now.",
+    "Pshipyard looks a lot more real"
+   ],
+   "notes": "### Maps\n- **Pshipyard: go below deck.** An open hatch in the ship's bridge house leads down to five new rooms: the crew's mess with its galley, the cabins, a workshop, the engine room and the cargo hold.\n- **Two ways in:** a second hatch near the bow leads into the hold. Every room has at least two ways out, and zombies come down after you.\n- **The bridge** has its console, wheel and screens now.\n\n### Graphics\n- **Pshipyard looks a lot more real:** wet concrete with puddles, painted lines and crane rails on the quay, dented and rusty containers with names on them, welded plates on the ship and the cranes, ropes and fenders at the quay, and a new skyline behind thin haze.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.53.png"
+  },
   {
    "version": "0.52",
    "changes": [
@@ -480,5 +566,5 @@
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.12.png"
   }
  ],
- "signature": "mo+VRh+3JsyNbgadm952P2KSyiSOYL03StFXWUp7DeQN1GhOAsXyiyDzEX6M0YD0A7yxSzGE08uQEcsFnFpHaytznrTfMrtv+Jzpj/VIp4heYrIwv8VQfzgklwu0r0wWI+PRTlZG9V7cKKcDsVX0lSA+F44zyJfANGY5gtSjNCG1LwIPi0NLHjsvUHslIThz3KKaJjxOtXi0GhViT9MBpUhfYUc6Vi31SCP23TfGZTC1rPVOIZwJ+6qNgcqTzdZ8GcngCGUIPioNb9Ct5cB6pSUL4QdKcJCpIMGdicziJ96lIW32GqZqH7ipnHjwD6z+TfjuyA8YWlzU4cUNeeAbDwXzRF7KJ2Cy7Mu31V/fXVDRrRVJiuvN8+8FHdragObCr03bbNjzKG60/LWhh4wrAhYhpZKpG8cAgbQ0BIFfcBSC/guf7jEjrByBvskfHN0VYfi+c+/9JJoHWa5zbVOlOTjG7SlA9N8erSmirpFLBnOefmQEYYvwP20k6m6fUV6m"
+ "signature": "GqQlyuWm7XqCDj8Ot1+/N70FWu8fTClwccW+JSH/1/f0EYVa44wPgBB1knPUaTLTMNb6WLG1C4l24Z04C+AwyqhEtSgWP3jN/nO4eTDC+N13cvCfVImcAkozQpWA97+nXGr96RqMg2t45oWggq7hO7zADxTdifY3t9VxPuY6vmFVG1VzMgBw5sXWggAaumn4WHMEkH+06s/vIMOfePf6ANk3gLlUDPiYopakV9HePK36UeLzR51nBWiYDz5EzPNMTEUxMI0wE2kfJz4lkEDSh3zgafJ7FkioAJs3XevNj/mrjTHDLcIedgOkOSJ72Rfz6EljqxbrKDSt1wLCH8C37UOCB28dZe372PLn1h2lYnHHzYFzAtmstztUJEJNxDAD2+vD7/Xb6C+AhaF9epVwSKZ+yqBzIrC2tivDCAYElLw0fHm+qlxzC+S7XmVEyOEU/jb8hx6P2+vBCJ4eFP2efleVl4KPvTnpBuJDV6N0XWqlrFZzn+sRQwKf+ZUwlovS"
 }
