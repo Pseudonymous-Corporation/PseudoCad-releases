@@ -1,11 +1,24 @@
 {
  "name": "Pshooter",
- "version": "0.60",
- "notes": "Your friends' health is on your screen in Psurvival and Zombies",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.60/Pshooter-0.60.zip",
- "sha256": "3fa43921b333bbf492b273da2fd6a5f6a4af01d74761a68d5dc06ebdc286b3ae",
- "size": 556825660,
+ "version": "0.61",
+ "notes": "New look for every menu",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.61/Pshooter-0.61.zip",
+ "sha256": "625a7045a99f5adcef2042e61ad021d3afe048570bb9d1167a7c5e16920d1fa8",
+ "size": 556907821,
  "history": [
+  {
+   "version": "0.61",
+   "changes": [
+    "New look for every menu",
+    "Maps shows the real floor plan of every map on its card, with a few facts about the one you picked.",
+    "Player cards in the lobby and the friends list have the profile picture and a blueprint of their own.",
+    "The way to Play shows where you are",
+    "See who's online",
+    "Invite friends"
+   ],
+   "notes": "### Menus\n- **New look for every menu:** big picture cards, blueprint paper behind them, and made-up floor plans on the buttons, in black, white and red.\n- **Maps** shows the real floor plan of every map on its card, with a few facts about the one you picked.\n- **Player cards** in the lobby and the friends list have the profile picture and a blueprint of their own.\n- The way to Play shows where you are: Game Mode, Options, Map, Loadout. The loading screen shows the map.\n\n### Friends\n- **See who's online:** your friends list shows who has Pshooter open and what they're doing: in the menus, in a lobby or in a match.\n- **Invite friends:** click **+** at the top right of the menu, then Invite. They get a card on the right side of their screen and join with one click, no code needed. If you have no party yet, one opens by itself.\n- **Your profile** is at the top right of every menu now: your name and picture, with your party's pictures next to it. Whoever joins slides in.\n- **Friends list** as a drop-down: click the friends icon to see everybody, join them, or say yes to somebody who wants to be your friend.\n- **Profile pictures:** 4 to start with, and 8 more to unlock with achievements that had no reward until now.\n- **Show Me as Online** can be turned off under Psettings > Friends.\n- **Good for streaming:** with Home Wi-Fi your address stays hidden until you click Show. Copy works without showing it.\n- If a friend shows as offline although they're playing, remove each other and click Add Friend again.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.61.png"
+  },
   {
    "version": "0.60",
    "changes": [
@@ -579,5 +592,5 @@
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.12.png"
   }
  ],
- "signature": "AEhnDMBqvUB55Hwu184iAugirGjuxoeZMq/JF36uFrkRfXgjyrGwZEO30FTfek3BJQ8rcpwT4/frZL1bZBEcUZeQN/pJQ/jPhpzOGn9l7Cx6XMLEs7wfXndc6zDN1opo97U4dbk5nu8FqJiHblytALzEsgqXoSmsCOQIdJ17kWB7H0dQz2A0OhCngMXNVTSST5TxYFpe7EMqGkLlMIHUCEOH6RpOX7PiTFHX4T+LDzjVKSAP8MYI7pDWA3uwoJxKH8oMdgzgIIpL//w9h3kQvgcyd3jk8S81gmCBf50n23cIUiXZEDenD2vPWBcqV7Cno7Hd52xICO78orTG2pAASBHgqUP00kTeYbwWU7GxZ1WsojXB+mzeMVgMyiDsb7LikrAk2MCFMIORKa2iEF2opp8hfs27D/M4raHnn3JsQqpTqEaVnEZunBUFfikCg638gsELvvvAXTyhbdMRNFkXeABul9/6fWX3a4LKH4QjbdLpo9tpbN1RB8jkFYNOGw0Z"
+ "signature": "mvmzlzu9f6+qqRRZrtvavx1tr/jVhupJAC0YptNE8xdZSez6Rv/SjIdNHF7Gpav6iHFevZgfTskVBX7J3rqhvlxsFzIJkZ8L4rzp63bZgqiGa6wai+JuZVPlYFyXacr9zFkowrwAZB/YtITWicT0ZTcyTxmxLZV58+VOQvy1HwpSyVy+7MhPrlGuqQc2YjEmM0lNpCHoqxxsCtRSQcsu4HN/3iQ8EM2PSR7MvGKymGDaf9LmfTSTrgS/quo1RtjO/MzWozL7HVAfjQkJUsxiVodoHQWse27bsF47UrpwszVw2fEVNdFdZalwYepAkWWZ+MCljeflXWrBYKh3ADnjKuRs3gc66aRDatdJZIG6YLfsc9I92YZ6YqiigaU7tOEufy8nZmun8kWJXS+9Qqh3jdsXX1jaibmQiwMoQtrJnzSotbeQ76qayX0GFLHjYmYMraB5Hnv4qwJbMChJnlDSjwo4lsrGFNw5K6p5wopXo/k2pulyuWlmgXR47VAheBrn"
 }
