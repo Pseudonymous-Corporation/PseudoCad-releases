@@ -14,10 +14,10 @@ The launcher is a small download. It installs Pshooter and keeps it up to date.
 
 1. Click the download link above and open `PseudoCorpLauncherSetup.exe`. You don't need to run it as administrator.
 2. Your browser or Windows may warn you, because the file doesn't have a publisher certificate yet. In the browser, choose **Keep**. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**. Only do this for a file you downloaded from this page.
-3. In the launcher, choose a folder for Pshooter and install it. That download is about 280 MB.
+3. In the launcher, choose a folder for Pshooter and install it. That download is about 510 MB.
 4. Click Play.
 
-**You need:** 64-bit Windows, a graphics card that supports DirectX 12, and about 1 GB of free space. We test on Windows 11.
+**You need:** 64-bit Windows, a graphics card that supports DirectX 12, and about 2 GB of free space. We test on Windows 11.
 
 ## Game modes
 
