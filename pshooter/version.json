@@ -1,11 +1,24 @@
 {
  "name": "Pshooter",
- "version": "0.59",
- "notes": "Does it still say 0.59 is out after updating? Then your launcher is an old one. Get the new one at github.com/Pseudonymous-Corporation/PseudoCad-releases and open it once. Your scores and settings stay.",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.59/Pshooter-0.59.zip",
- "sha256": "d42ed4fcb2a270a0346406c32a15d3f8ff30c9d377630572e58738eaafcab380",
- "size": 510852874,
+ "version": "0.60",
+ "notes": "Your friends' health is on your screen in Psurvival and Zombies",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.60/Pshooter-0.60.zip",
+ "sha256": "3fa43921b333bbf492b273da2fd6a5f6a4af01d74761a68d5dc06ebdc286b3ae",
+ "size": 556825660,
  "history": [
+  {
+   "version": "0.60",
+   "changes": [
+    "Your friends' health is on your screen in Psurvival and Zombies",
+    "Down? Watch your friends until the round is over, from behind their shoulder. Shoot shows you the next one, Aim the one before.",
+    "Kill feed on the right, in every mode",
+    "Psandstorm",
+    "Psandstorm looks lived in and shot at",
+    "The trench"
+   ],
+   "notes": "### Friends\n- **Your friends' health** is on your screen in Psurvival and Zombies: a name and a bar for each, below the mini map.\n- **Down? Watch your friends** until the round is over, from behind their shoulder. Shoot shows you the next one, Aim the one before.\n\n### Combat\n- **Kill feed** on the right, in every mode: who took down whom, with which weapon, and whether it was a headshot. Your own lines have a frame.\n\n### Maps\n- **Psandstorm:** a new map, a town in the desert after a war. A big two-story hall with a hole in its floor and half its roof gone, two homes with flat roofs, two bunkers, ruins, a market street, and a burnt-out truck and a tank to climb on.\n- **Psandstorm looks lived in and shot at:** walls lose their plaster down to the brick, no two alike, with soot over burnt windows; sand with ripples, stones, tire tracks and drifts along the walls; rugs, market cloths in several colors, and palms and power lines outside the town.\n- **The trench:** three ways in, two covered parts, and sandbags in the middle, so nobody can shoot along all of it.\n- **Every mode works on it.** In Team Deathmatch the teams start behind walls at the two ends and can't see each other from there. Zombies come up the stairs, down into the trench and onto the wrecks after you.\n- Dust blows past you, the wrecks still smoke, and far away you hear guns.\n- The World Tour achievement still takes 5 different maps, any 5 of the 6 now.\n\n### Sounds\n- **New footsteps on every surface**, from recordings of real boots: concrete, tiles, wood, carpet, grass, gravel, sand and metal. Metal sounds like steel plates now, without the ringing note.\n- **New reloads for all 8 weapons:** real magazines, slides and bolts.\n- **New hits:** bullets in concrete, metal, wood, soft things and people, melee, and the hit you take yourself.\n- **Shots far away** lose their crack and roll over the land as a deep boom.\n- Landing, sliding and walking through water sound real too, and sliding over grass or sand sounds different from sliding over a floor.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.60.png"
+  },
   {
    "version": "0.59",
    "changes": [
@@ -566,5 +579,5 @@
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.12.png"
   }
  ],
- "signature": "GqQlyuWm7XqCDj8Ot1+/N70FWu8fTClwccW+JSH/1/f0EYVa44wPgBB1knPUaTLTMNb6WLG1C4l24Z04C+AwyqhEtSgWP3jN/nO4eTDC+N13cvCfVImcAkozQpWA97+nXGr96RqMg2t45oWggq7hO7zADxTdifY3t9VxPuY6vmFVG1VzMgBw5sXWggAaumn4WHMEkH+06s/vIMOfePf6ANk3gLlUDPiYopakV9HePK36UeLzR51nBWiYDz5EzPNMTEUxMI0wE2kfJz4lkEDSh3zgafJ7FkioAJs3XevNj/mrjTHDLcIedgOkOSJ72Rfz6EljqxbrKDSt1wLCH8C37UOCB28dZe372PLn1h2lYnHHzYFzAtmstztUJEJNxDAD2+vD7/Xb6C+AhaF9epVwSKZ+yqBzIrC2tivDCAYElLw0fHm+qlxzC+S7XmVEyOEU/jb8hx6P2+vBCJ4eFP2efleVl4KPvTnpBuJDV6N0XWqlrFZzn+sRQwKf+ZUwlovS"
+ "signature": "AEhnDMBqvUB55Hwu184iAugirGjuxoeZMq/JF36uFrkRfXgjyrGwZEO30FTfek3BJQ8rcpwT4/frZL1bZBEcUZeQN/pJQ/jPhpzOGn9l7Cx6XMLEs7wfXndc6zDN1opo97U4dbk5nu8FqJiHblytALzEsgqXoSmsCOQIdJ17kWB7H0dQz2A0OhCngMXNVTSST5TxYFpe7EMqGkLlMIHUCEOH6RpOX7PiTFHX4T+LDzjVKSAP8MYI7pDWA3uwoJxKH8oMdgzgIIpL//w9h3kQvgcyd3jk8S81gmCBf50n23cIUiXZEDenD2vPWBcqV7Cno7Hd52xICO78orTG2pAASBHgqUP00kTeYbwWU7GxZ1WsojXB+mzeMVgMyiDsb7LikrAk2MCFMIORKa2iEF2opp8hfs27D/M4raHnn3JsQqpTqEaVnEZunBUFfikCg638gsELvvvAXTyhbdMRNFkXeABul9/6fWX3a4LKH4QjbdLpo9tpbN1RB8jkFYNOGw0Z"
 }
