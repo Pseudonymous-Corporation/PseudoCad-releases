@@ -1,11 +1,24 @@
 {
  "name": "Pshooter",
- "version": "0.63",
- "notes": "Sights for your main weapon",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.63/Pshooter-0.63.zip",
- "sha256": "e9db186f3e6f44f2221c95d9c1227a44affb2b1abb436de6470c00e73911f129",
- "size": 617123681,
+ "version": "0.64",
+ "notes": "Melee hits like it should",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.64/Pshooter-0.64.zip",
+ "sha256": "826d76b06172b636abbc3f9d16b3df83ffbffd2aecc9b32ff2e0662cf9565cec",
+ "size": 617138953,
  "history": [
+  {
+   "version": "0.64",
+   "changes": [
+    "Melee hits like it should",
+    "Melee does twice the damage",
+    "You step into a hit when somebody is just out of reach.",
+    "3 seconds of protection when you come back",
+    "Nobody moves before the match starts",
+    "Zombies"
+   ],
+   "notes": "### Combat\n- **Melee hits like it should:** you pull the gun back and slam the stock across, or bring a pistol down with one hand. You feel it when it lands, and it sounds heavier.\n- **Melee does twice the damage:** one hit takes down anybody with normal health. Tougher enemies need more, but from behind one is still enough.\n- You step into a hit when somebody is just out of reach.\n- **3 seconds of protection when you come back:** no player, bot or zombie can hurt you (the express train still can), and you glow a little so others can see it. It ends as soon as you shoot, hit or take a flag. Bots get it too.\n- **Nobody moves before the match starts:** during the countdown you can look around, but everybody stays where they are.\n\n### Game Modes\n- **Zombies: Pseudodollars.** Every point you earn is also a Pseudodollar, and you get a few when a friend takes a zombie down. Press **B** while you play and buy upgrades with **1** to **4**: Damage, Fire Rate, Magazine and Ammo, Reload Speed.\n- Upgrades count for both of your guns, Damage for melee too. You keep them when you go down, and start fresh in the next game.\n- **Capture the Flag: the flags are out of the spawns.** They stand some way off on every map, out of sight of where their team comes in. On Psandstorm they're on the roofs.\n\n### Menus\n- **Maps:** the buttons are pictures of the maps now. The one you pick is still shown big on the right, with its floor plan and size below.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.64.png"
+  },
   {
    "version": "0.63",
    "changes": [
@@ -121,18 +134,7 @@
    ],
    "notes": "### Graphics\n- **Soldiers look real up close:** uniforms in deeper olive and sand with folds, threads and dust on knees and boots, sharper faces, eyes and goggles that catch the light. The enemy's dark grey uniform has no colored patches left.\n- **Your hands move for real:** in a reload the left hand lets go of the gun, pulls the magazine out, brings a full one up and pushes it in. An empty magazine drops out by itself, and then the hand closes the bolt or pulls the slide.\n- **Your gun has weight:** it follows a moment after you turn, sinks when you land, is carried across your chest in a sprint and tips over in a slide.\n- **Climbing:** you see your hand on the edge while you pull yourself up.\n- **Everybody else moves like people:** a proper slide with one leg out in front, a hand on the edge and a knee over it when they climb, reloads with a magazine in the hand, sidesteps, jumps, gun hits, a firm stance to shoot from, and a jolt when they're hit. Friends and bots alike.\n\n### Combat\n- **Reloading with rounds left** skips the bolt, so the gun is back in front of you sooner. You can shoot again after the same time as before.",
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.55.png"
-  },
-  {
-   "version": "0.54",
-   "changes": [
-    "Psubway looks like a station people use",
-    "Trains",
-    "Under the ceiling",
-    "Tracks"
-   ],
-   "notes": "### Graphics\n- **Psubway looks like a station people use:** old glazed tiles with dirt, cracks and water stains, worn stone floors with chewing gum and litter, terrazzo in the ticket hall and a stained concrete ceiling.\n- **Trains:** ribbed stainless steel with dirt from the tracks, a real driver's end with windows, wipers and handles, signs over the windows and vents inside. The express train got the same, in red.\n- **Under the ceiling:** steel beams, pipes and cables, cameras, loudspeakers, clocks and lit boards with the next trains.\n- **Tracks:** gravel, sooty walls, cables and the rail that carries the current. The yellow strip along the edge has bumps.",
-   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.54.png"
   }
  ],
- "signature": "jimZSFaK9lsxHJthYFIIkvOEXFJwrbwNWrDOplgg6gfWifaGISHNE4gwuHpCX86yjO0yVkyUuQmJGsun8s9rQ2buKP9rnrDiiLrmCrwr0x37LGf4tYoX0PdQAseGmeKCZ3Mi9UeYxtOyRn1lQrPjGbyIWaWiQjzE9jW/DP52TMcZzcaclduYTC8rzHsSgfocmJyDA7OZHo3COyCZzrBzWDtmqU0y0kciRbnGKBW+jjIBDeLzDj0zMFUwod4SKvijhLPZDf0WOfhozzDOG2qcbT3uAiVG6yBAXZfBD5/x81Uu0iD7ZYSDeoHaYUYPB669HzplQdN/oJbcFvqdsnAa23sn09jWk7O0tCjxdKD6tzj8m1UJRA7flyXGVa+ZtJJaium/WS1GT1osjgvNJaJw8Rp2RCX2WCe0ryego57f7nE7JSzrsKVosdfxmWfyfUTgh/IhPv3vrHCN51ULpY0En54StxcXvO0ktWj+aW2ciSE/vrWTJYCSe6Wls0l+mWEE"
+ "signature": "CmYMGRf8u7UQpdJTnmOC9jEghKsTGmWDQl8H3HeS22liCkllfDcbLFyPBJHccFZHQdvadTlEkc7u/kP+TtZXRTDnKaCzDs561Hd24ay8Egkmuj/VFb+ZFqOAlQOr9kC+Fj+XTAHJgsQ9QGw/N2NrM1T0LsO1pHN5VkkMmWE+r+/xLMmFczhbGXywMFIt53ysU53GMnyKzZqRMgJaNikOu+monEAuArtQklH4g4ayFeEEcr29s/mvllSyF3xErhsJDe/fPK4l/xEuKAGlz/6QPooP72d80h1fFzefNEfx5cwlrXD0nzgqIqgBk8lRKlmBNt92ugBghkTXLbBEAQY8P7bVr1NJrIPSqECd3JTCSx67ubc98jVvkR3OQZkSQMSIiA88lQD5+UMJBT8yUUPox2mb9JudYPTBJNdIL4aqIrsZsT3pV+5QId1gYQuOto8mKrcD1Cs4hcpNio+W+aZGFbZ5tOxSEjwJdYnXt0nWgOOn7Meex48x97eyOUmggK7c"
 }
