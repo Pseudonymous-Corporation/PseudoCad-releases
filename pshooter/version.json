@@ -1,11 +1,24 @@
 {
  "name": "Pshooter",
- "version": "0.65",
- "notes": "Your hands move like real ones on every rifle and submachine gun",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.65/Pshooter-0.65.zip",
- "sha256": "b7d7685f8589d01e2e43ef1296c0e10867ec99874b0c677bc3b3b17378466adf",
- "size": 662889499,
+ "version": "0.66",
+ "notes": "Pings",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.66/Pshooter-0.66.zip",
+ "sha256": "93c37e8795b03ec2f56b09b8b2f70a4d09f603312be69aa46db3a84e8235d0d7",
+ "size": 672030249,
  "history": [
+  {
+   "version": "0.66",
+   "changes": [
+    "Pings",
+    "Grenades",
+    "Deadly up close, weaker farther away. Walls, doors and furniture protect you, windows break. Your own grenades hurt you too, except in Free Play.",
+    "A red mark warns you of a grenade nearby. Bots in Team Deathmatch and Capture the Flag throw them too, and most enemies with guns run from them.",
+    "No grenades while you carry a flag.",
+    "Pseudo Corp runs smoother, most of all in Mission Control."
+   ],
+   "notes": "### Friends\n- **Pings:** press the **middle mouse button** to point something out to your team. A yellow pin marks a place, a red mark an enemy, with your name and how far away it is. Pings last 8 seconds; the other team never sees them.\n\n### Combat\n- **Grenades:** press **G** to throw one. You have two each time you come in, and Ammo Packs give you more. They bounce, roll and go off after 3.5 seconds.\n- Deadly up close, weaker farther away. Walls, doors and furniture protect you, windows break. Your own grenades hurt you too, except in Free Play.\n- A red mark warns you of a grenade nearby. Bots in Team Deathmatch and Capture the Flag throw them too, and most enemies with guns run from them.\n- No grenades while you carry a flag.\n\n### Graphics\n- **Pseudo Corp runs smoother,** most of all in Mission Control.\n\n### Bug Fixes\n- Dust and sparks show where a bullet hits. They were always there, but in the wrong place.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.66.png"
+  },
   {
    "version": "0.65",
    "changes": [
@@ -121,20 +134,7 @@
    ],
    "notes": "### Sounds\n- **Every place sounds like itself:** a big hall echoes long, a tiled station rings, a carpeted office swallows sound, and outside there's hardly any echo. Your own shots and steps too.\n- **Maps have a background now:** the harbor at night with a ship's horn far away, birds and insects in the McMansion's garden and its pool, the rumble and dripping water in Psubway, the hum inside the ship, air in the Mall and the Office.\n- **Steps by floor:** concrete, tiles, wood, carpet, grass, metal and gravel all sound different, yours and everybody else's.\n- **Bullets by what they hit:** metal rings, wood knocks, soft things thud. Some whine off a wall, and one that just misses your head cracks past your ear.\n- **Zombies:** three times as many voices, deeper and more torn, each zombie with its own. They breathe near you, cry out when you hit them, drag their feet, and their voices move along with them.\n- **Real recordings** for doors, breaking glass, falling bodies and steps. Empty cases fall to the floor.\n- **Behind walls:** sounds around a corner are a little dull, those behind walls a lot. Shots carry farther.\n- **Your heart** beats in your ears after a hit that leaves you with little health.\n\n### Menus\n- **Psettings > Audio:** Background Volume, for the sounds of the maps alone.",
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.57.png"
-  },
-  {
-   "version": "0.56",
-   "changes": [
-    "Zombies look dead now",
-    "Eight different zombies, thinner than living people, and each one that comes at you has its own amount of blood and its own faded clothes.",
-    "They stagger",
-    "They reach for you once you're close, and strike in three ways",
-    "Your hits throw them back and make their knees give.",
-    "Smoother with many people around"
-   ],
-   "notes": "### Graphics\n- **Zombies look dead now:** pale, veined skin, blind eyes, open wounds, torn cheeks with the teeth showing, ripped and filthy clothes, and dried blood from the mouth down. The flat green skin is gone.\n- **Eight different zombies,** thinner than living people, and each one that comes at you has its own amount of blood and its own faded clothes.\n- **They stagger:** every zombie has its own limp, sway or hobbling run. Jaws hang open, heads loll and twitch, and some have an arm that just hangs.\n- **They reach for you** once you're close, and strike in three ways: a swipe from the right, one from the left, or both hands and a bite.\n- **Your hits throw them back** and make their knees give.\n- **Smoother with many people around:** NPCs, bots and zombies take less work from the processor.",
-   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.56.png"
   }
  ],
- "signature": "gA6WXnpMWkxaELhbcOB3zsZcF47tK23NVJwwrT+e+7NTCQ8un/Hg8ASHx2vvwRYnlPSfoGPqzi3zLiWJ7As6YM6z0EXA6BxE5FJjePOw8t8fNrpgDraxKb0ia+Q7wOsqte1GBJ3TUfsNZk4I3fyudmYl9fht7y2aeVr7JQ63SxeYIAOGM1r2mYHlVVeiAZ0liu2KfL1lZ7v4hFCmmmZ89jANGIKX8NryxJuCh8iwqi7nKrWaNchJEIQpZBtvgJNFkkpK1+mtEZkhjj85sx77c9gQ8TGhAmE+1nnT4hBaAHKOiAQNr40ifapj2Mvv5RmLv7lJNvZ/SOPJLAiV5RoWe4eoiWhkxtDcMewTVuhp2vyDTED3tbQid69QSvo6v02c2UBpVI6zD5RMouiMCcjJ9Jm+WZU2Abr0sU39ZzCgBdVi8lNQfuiNFnHUGjMlMyJ+fOMmAqzdUDN3MunIgVrIpQKfFxu+HINX8Gy87OMjJDS/fMpk0jw4DWT9LUA3zKtI"
+ "signature": "O2QV1TyQiQCyPFzvu20EBpHAr+XCipaOzu5kAHEyQxgZ8sPMdVNL4hYzrpfxxWM/G2E/owvne3uPkf3SzsoZ5KqiqSXdIGkUJWsg2qELf3I65KbNf2BAImb79LJMFraEUvMyx5wCOb1R20FG+JRXT6G1LzyMjff2ZXMyaKAaL7jlMMmb+rfrwePE5C6R/MtalJSpJNl8tFpg3bVcVNL89l8v/I4Sml9MV8hWwHUYCXhM9bMasPKrQ4aAKygqAzqayaaHt5FEsJnCz0jM7F6yxjo9t4482V5qiBMP74WhhRO7+Nd1eZZFrFNwvySS1POajJACRGq+TDct5+q3qk6dHyqiWuej6S/wEdpLwppHfd58+5USABPoIUz/FOupnVDjL/KDC+Wfkm9J6wSA1US3BOry5tFQb39NvHJ+hw3Uy+YS2+3ZkRca7D319CNPEq9joVigN6nFPRjPIQXpA8XfhsEXadTOyQDQROE1LNWS+GKWu+Ss20Ib4qXmNRf2Dp7F"
 }
