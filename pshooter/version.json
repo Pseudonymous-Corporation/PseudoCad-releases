@@ -1,11 +1,21 @@
 {
  "name": "Pshooter",
- "version": "0.66",
- "notes": "Pings",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.66/Pshooter-0.66.zip",
- "sha256": "93c37e8795b03ec2f56b09b8b2f70a4d09f603312be69aa46db3a84e8235d0d7",
- "size": 672030249,
+ "version": "0.67",
+ "notes": "Zombies pays less",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.67/Pshooter-0.67.zip",
+ "sha256": "fa1ce1a1a7c628eda69e2d1015d2c4732ef30e72c174e76d39c49ba50db34e15",
+ "size": 672035279,
  "history": [
+  {
+   "version": "0.67",
+   "changes": [
+    "Zombies pays less",
+    "Upgrades cost twice as much, so choose them well.",
+    "Pseudodollars have their own sign"
+   ],
+   "notes": "### Game Modes\n- **Zombies pays less:** you get a quarter of the Pseudodollars you got before, for zombies, for lasting through a wave and when a friend takes one down. Your points stay the same.\n- **Upgrades cost twice as much,** so choose them well.\n- **Pseudodollars have their own sign:** a P with a stroke through it, in money green, in front of what you have and what an upgrade costs.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.67.png"
+  },
   {
    "version": "0.66",
    "changes": [
@@ -121,20 +131,7 @@
    ],
    "notes": "### Graphics\n- **The Office and The McMansion look a lot more real:** new floors, walls and lawn, all painted for the game: oak boards that all differ, carpet tiles, a sealed garage floor, grass with real blades, rough plaster outside.\n- **The Office** has windows now, with daylight behind their blinds, and brighter lamps.\n- **The small things:** light switches, sockets, thermostats, air vents, sprinklers, smoke detectors, loudspeakers, room signs, exit signs and fire extinguishers.\n- **The McMansion:** curtains, lamps over the kitchen island and the dining table, spots in the ceilings, a moulding along every ceiling.\n- **Colored walls:** most larger rooms have one, so you know better where you are.",
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.58.png"
-  },
-  {
-   "version": "0.57",
-   "changes": [
-    "Every place sounds like itself",
-    "Maps have a background now",
-    "Steps by floor",
-    "Bullets by what they hit",
-    "Zombies",
-    "Real recordings for doors, breaking glass, falling bodies and steps. Empty cases fall to the floor."
-   ],
-   "notes": "### Sounds\n- **Every place sounds like itself:** a big hall echoes long, a tiled station rings, a carpeted office swallows sound, and outside there's hardly any echo. Your own shots and steps too.\n- **Maps have a background now:** the harbor at night with a ship's horn far away, birds and insects in the McMansion's garden and its pool, the rumble and dripping water in Psubway, the hum inside the ship, air in the Mall and the Office.\n- **Steps by floor:** concrete, tiles, wood, carpet, grass, metal and gravel all sound different, yours and everybody else's.\n- **Bullets by what they hit:** metal rings, wood knocks, soft things thud. Some whine off a wall, and one that just misses your head cracks past your ear.\n- **Zombies:** three times as many voices, deeper and more torn, each zombie with its own. They breathe near you, cry out when you hit them, drag their feet, and their voices move along with them.\n- **Real recordings** for doors, breaking glass, falling bodies and steps. Empty cases fall to the floor.\n- **Behind walls:** sounds around a corner are a little dull, those behind walls a lot. Shots carry farther.\n- **Your heart** beats in your ears after a hit that leaves you with little health.\n\n### Menus\n- **Psettings > Audio:** Background Volume, for the sounds of the maps alone.",
-   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.57.png"
   }
  ],
- "signature": "O2QV1TyQiQCyPFzvu20EBpHAr+XCipaOzu5kAHEyQxgZ8sPMdVNL4hYzrpfxxWM/G2E/owvne3uPkf3SzsoZ5KqiqSXdIGkUJWsg2qELf3I65KbNf2BAImb79LJMFraEUvMyx5wCOb1R20FG+JRXT6G1LzyMjff2ZXMyaKAaL7jlMMmb+rfrwePE5C6R/MtalJSpJNl8tFpg3bVcVNL89l8v/I4Sml9MV8hWwHUYCXhM9bMasPKrQ4aAKygqAzqayaaHt5FEsJnCz0jM7F6yxjo9t4482V5qiBMP74WhhRO7+Nd1eZZFrFNwvySS1POajJACRGq+TDct5+q3qk6dHyqiWuej6S/wEdpLwppHfd58+5USABPoIUz/FOupnVDjL/KDC+Wfkm9J6wSA1US3BOry5tFQb39NvHJ+hw3Uy+YS2+3ZkRca7D319CNPEq9joVigN6nFPRjPIQXpA8XfhsEXadTOyQDQROE1LNWS+GKWu+Ss20Ib4qXmNRf2Dp7F"
+ "signature": "bVibttMOtokHfqCC6JKUIk+q5ri30PhmiHHWf9Jx8eCMifZ/+qWGWV9cTUMObhwBsdsPLo1Bz/Bb7+QY26L64FI5EMtZgDtp6dfFcmjUUTVsxvXS6JpdmLd0cr7/Uxt+LHxYVQcQ+XuCFquDl5tiILs9P93r2W1dc+4NcqBHfrAi06tVWHFJ4JSmG6PxEiXILQI9Pfhj/MEeB4Y9mdbheA3ui+8duP2NPJHIAGP33hMnYQWRE5iP+2e7saz+xgJb8gypVyTGtVW5L1wV1zbtgl9xZ2gwVmvUSeFHNq7teeoUEHKpfaftemabf6UzmvkaLrNUU+hpT44Mp27c8pc8wRX6mKaEA3T/G1GUMiU1YtnOy3GFCJxgoaQsrPm5qL+d94/+U7dy1vKPIc5xZdsNgwZQabNuzHYRuwm/hyd2I3pf9t7/CxTgcXCKC/4q6029OdR2Gn1YFC6eMlRzyS2PktydzXtTZk66BZJPgvyKwz9YuVjUphBTaV1jvEjAIUBS"
 }
