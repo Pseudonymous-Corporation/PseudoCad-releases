@@ -1,11 +1,23 @@
 {
  "name": "Pshooter",
- "version": "0.67",
- "notes": "Zombies pays less",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.67/Pshooter-0.67.zip",
- "sha256": "fa1ce1a1a7c628eda69e2d1015d2c4732ef30e72c174e76d39c49ba50db34e15",
- "size": 672035279,
+ "version": "0.68",
+ "notes": "Upgrade kiosks in Zombies",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.68/Pshooter-0.68.zip",
+ "sha256": "efc38c6e66b10d9feeb02be6b5cbfbd88e28aca972c146320a53f72a053d17ff",
+ "size": 672304451,
  "history": [
+  {
+   "version": "0.68",
+   "changes": [
+    "Upgrade kiosks in Zombies",
+    "Two on every map, always in the same places",
+    "Every gun has its own upgrades",
+    "You have to be up to buy. What you bought stays yours when you go down.",
+    "Melee and grenades always do their normal damage; upgrades are for guns only."
+   ],
+   "notes": "### Game Modes\n- **Upgrade kiosks in Zombies:** you now buy upgrades at a kiosk with a lit green cash sign. Walk up, press **F**, and buy with **1** to **4**. The game doesn't stop while you shop, so the break between waves is the best time. The B key is gone.\n- **Two on every map,** always in the same places: one near where you start, one deeper in. The green cash signs on the mini map show the way.\n- **Every gun has its own upgrades:** you buy for the gun in your hands. Your main weapon and your pistol are upgraded separately, each at the full price.\n- **You have to be up to buy.** What you bought stays yours when you go down.\n- **Melee and grenades** always do their normal damage; upgrades are for guns only.",
+   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.68.png"
+  },
   {
    "version": "0.67",
    "changes": [
@@ -119,19 +131,7 @@
    ],
    "notes": "### Launcher\n- **Does it still say 0.59 is out after updating?** Then your launcher is an old one. Get the new one at github.com/Pseudonymous-Corporation/PseudoCad-releases and open it once. Your scores and settings stay.\n\n### New Weapons\n- **12 weapon skins you unlock with achievements**, for all 8 guns, and your friends see them too: Bloody Steel, Boneyard, Neon City, Blueprint, Infected, Rotten, Hazard, Carbon, Neon Navy with flashing light strips, Pstation Tile, Shipping Label and Gold.\n- The six designs you know stay free for everybody. Skins only change how a gun looks.\n\n### Game Modes\n- **20 achievements**, in Psurvival, Zombies and Team Deathmatch, alone or with friends: from First Blood to One Thousand. Free Play doesn't count.\n- Jump off Psubway's express track at the very last moment, reach wave 30, or take somebody down from 40 meters.\n\n### Menus\n- **Achievements** on the start menu and in the Esc menu: what there is, how far you are, and the skin you get.\n- **Loadout:** click a locked skin to see it on your gun and what to do for it.\n\n### Graphics\n- **Your own arms match your soldier:** the same camouflage sleeves and green gloves the others see on you, instead of a brown jacket.\n- **Your hands really hold every gun:** each finger lies on the grip, the stock or the magazine, a wooden stock is held like a wooden stock, and your hands are the right size for the guns. Wrists stay straight instead of bending at odd angles. Others see it too: pistols are held with both hands.\n- **All soldiers wear gloves and long sleeves** now, so everybody's arms fit what they see themselves.\n\n### Bug Fixes\n- No short stutter the first time somebody near you reloads a weapon.",
    "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.59.png"
-  },
-  {
-   "version": "0.58",
-   "changes": [
-    "The Office and The McMansion look a lot more real",
-    "The Office has windows now, with daylight behind their blinds, and brighter lamps.",
-    "The small things",
-    "The McMansion",
-    "Colored walls"
-   ],
-   "notes": "### Graphics\n- **The Office and The McMansion look a lot more real:** new floors, walls and lawn, all painted for the game: oak boards that all differ, carpet tiles, a sealed garage floor, grass with real blades, rough plaster outside.\n- **The Office** has windows now, with daylight behind their blinds, and brighter lamps.\n- **The small things:** light switches, sockets, thermostats, air vents, sprinklers, smoke detectors, loudspeakers, room signs, exit signs and fire extinguishers.\n- **The McMansion:** curtains, lamps over the kitchen island and the dining table, spots in the ceilings, a moulding along every ceiling.\n- **Colored walls:** most larger rooms have one, so you know better where you are.",
-   "picture": "https://raw.githubusercontent.com/Pseudonymous-Corporation/PseudoCad-releases/main/pshooter/notes/0.58.png"
   }
  ],
- "signature": "bVibttMOtokHfqCC6JKUIk+q5ri30PhmiHHWf9Jx8eCMifZ/+qWGWV9cTUMObhwBsdsPLo1Bz/Bb7+QY26L64FI5EMtZgDtp6dfFcmjUUTVsxvXS6JpdmLd0cr7/Uxt+LHxYVQcQ+XuCFquDl5tiILs9P93r2W1dc+4NcqBHfrAi06tVWHFJ4JSmG6PxEiXILQI9Pfhj/MEeB4Y9mdbheA3ui+8duP2NPJHIAGP33hMnYQWRE5iP+2e7saz+xgJb8gypVyTGtVW5L1wV1zbtgl9xZ2gwVmvUSeFHNq7teeoUEHKpfaftemabf6UzmvkaLrNUU+hpT44Mp27c8pc8wRX6mKaEA3T/G1GUMiU1YtnOy3GFCJxgoaQsrPm5qL+d94/+U7dy1vKPIc5xZdsNgwZQabNuzHYRuwm/hyd2I3pf9t7/CxTgcXCKC/4q6029OdR2Gn1YFC6eMlRzyS2PktydzXtTZk66BZJPgvyKwz9YuVjUphBTaV1jvEjAIUBS"
+ "signature": "fmekYrMgCAcO4r2/zUrcu4bVmSA9R3IShfsm6g2uR4PgcgwJFMKWqQJDAKtL+PM0FmHOZr+Wn0aiJtzipbRE5qNXfuH9FMqSifYDY3NHlI2EF8PW7m/ILKvLovf3qNlSfXuvR+KwVAH6XUof798L6rAWrJlnVoHbJq316zbQLSu4VbeILq9oqBMdTRYHNPfjS+l1+nCNKCrt7Nb39W9uDUwMVuE46GY0wkIEWtZqPPOzTDeWZP4iDVv9151ybtEISiqw/UEJQ0XlQVawNqLB0djJ2JF4tupScw73IhKOQgqFvxPchnhyCCQjqQ/4ZpRAYpSL+0VuWhJdxpBC6t5XD0GroUQdYTthzrD1N8DMK/jZTb4e7XNj425Y6coeZH8Uy8JS4Pqd1U+76PA3ILymNyrrv88qUTca+R5Ar1X0F0Bt0iWhmK6FfnMCT+oDjaMMJ3CyooME3Y7Gt6qhtJ/PdJMg3WZ3YCHJ4a1ljrQxvco+Ht5kL7Ee1o++ZaHyUdJh"
 }
