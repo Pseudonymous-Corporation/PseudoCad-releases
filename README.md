@@ -6,15 +6,15 @@ A free first-person shooter for Windows, by PseudoCorp. Play alone against bots 
 
 The launcher is a small download. It installs Pshooter and keeps it up to date.
 
-| The Mall | The Office | The McMansion |
+| The Mall | Pseudo Corp | The McMansion |
 |---|---|---|
-| ![The Mall](pictures/mall.jpg) | ![The Office](pictures/office.jpg) | ![The McMansion](pictures/mcmansion.jpg) |
+| ![The Mall](pictures/mall.jpg) | ![Pseudo Corp](pictures/pseudo_corp.jpg) | ![The McMansion](pictures/mcmansion.jpg) |
 
 ## Install
 
 1. Click the download link above and open `PseudoCorpLauncherSetup.exe`. You don't need to run it as administrator.
 2. Your browser or Windows may warn you, because the file doesn't have a publisher certificate yet. In the browser, choose **Keep**. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**. Only do this for a file you downloaded from this page.
-3. In the launcher, choose a folder for Pshooter and install it. That download is about 620 MB.
+3. In the launcher, choose a folder for Pshooter and install it. That download is about 660 MB.
 4. Click Play.
 
 **You need:** 64-bit Windows, a graphics card that supports DirectX 12, and about 2 GB of free space. We test on Windows 11.
