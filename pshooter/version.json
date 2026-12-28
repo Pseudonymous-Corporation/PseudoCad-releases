@@ -1,11 +1,22 @@
 {
  "name": "Pshooter",
- "version": "0.69",
- "notes": "Real shadows for everybody",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.69/Pshooter-0.69.zip",
- "sha256": "31cb08abd359f74abee425f6315aa122fb67daec372319713edb84b7e249fb81",
- "size": 812099676,
+ "version": "0.70",
+ "notes": "New soldiers",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.70/Pshooter-0.70.zip",
+ "sha256": "bc7dff1fd939aa505136e561f2cfbbe723a0beecbb47bef297334506fb72b9af",
+ "size": 804181942,
  "history": [
+  {
+   "version": "0.70",
+   "changes": [
+    "New soldiers",
+    "Five different outfits",
+    "New camouflage for your side, on your own sleeves too. The enemy still wears dark grey, now from helmet to holster.",
+    "Armbands made of cloth that sit around the sleeve instead of cutting through it.",
+    "Soldiers far away take less work to draw."
+   ],
+   "notes": "### Graphics\n- **New soldiers:** helmets with rails and headsets, plate carriers with magazine pouches and webbing, backpacks, radios, belts, holsters and knee pads, all made for Pshooter and fitted to each soldier.\n- **Five different outfits:** goggles on the helmet, night vision folded up, a cap, a mask with dark glasses, a bare helmet.\n- **New camouflage** for your side, on your own sleeves too. The enemy still wears dark grey, now from helmet to holster.\n- **Armbands made of cloth** that sit around the sleeve instead of cutting through it.\n- Soldiers far away take less work to draw."
+  },
   {
    "version": "0.69",
    "changes": [
@@ -109,19 +120,7 @@
     "Invite friends"
    ],
    "notes": "### Menus\n- **New look for every menu:** big picture cards, blueprint paper behind them, and made-up floor plans on the buttons, in black, white and red.\n- **Maps** shows the real floor plan of every map on its card, with a few facts about the one you picked.\n- **Player cards** in the lobby and the friends list have the profile picture and a blueprint of their own.\n- The way to Play shows where you are: Game Mode, Options, Map, Loadout. The loading screen shows the map.\n\n### Friends\n- **See who's online:** your friends list shows who has Pshooter open and what they're doing: in the menus, in a lobby or in a match.\n- **Invite friends:** click **+** at the top right of the menu, then Invite. They get a card on the right side of their screen and join with one click, no code needed. If you have no party yet, one opens by itself.\n- **Your profile** is at the top right of every menu now: your name and picture, with your party's pictures next to it. Whoever joins slides in.\n- **Friends list** as a drop-down: click the friends icon to see everybody, join them, or say yes to somebody who wants to be your friend.\n- **Profile pictures:** 4 to start with, and 8 more to unlock with achievements that had no reward until now.\n- **Show Me as Online** can be turned off under Psettings > Friends.\n- **Good for streaming:** with Home Wi-Fi your address stays hidden until you click Show. Copy works without showing it.\n- If a friend shows as offline although they're playing, remove each other and click Add Friend again."
-  },
-  {
-   "version": "0.60",
-   "changes": [
-    "Your friends' health is on your screen in Psurvival and Zombies",
-    "Down? Watch your friends until the round is over, from behind their shoulder. Shoot shows you the next one, Aim the one before.",
-    "Kill feed on the right, in every mode",
-    "Psandstorm",
-    "Psandstorm looks lived in and shot at",
-    "The trench"
-   ],
-   "notes": "### Friends\n- **Your friends' health** is on your screen in Psurvival and Zombies: a name and a bar for each, below the mini map.\n- **Down? Watch your friends** until the round is over, from behind their shoulder. Shoot shows you the next one, Aim the one before.\n\n### Combat\n- **Kill feed** on the right, in every mode: who took down whom, with which weapon, and whether it was a headshot. Your own lines have a frame.\n\n### Maps\n- **Psandstorm:** a new map, a town in the desert after a war. A big two-story hall with a hole in its floor and half its roof gone, two homes with flat roofs, two bunkers, ruins, a market street, and a burnt-out truck and a tank to climb on.\n- **Psandstorm looks lived in and shot at:** walls lose their plaster down to the brick, no two alike, with soot over burnt windows; sand with ripples, stones, tire tracks and drifts along the walls; rugs, market cloths in several colors, and palms and power lines outside the town.\n- **The trench:** three ways in, two covered parts, and sandbags in the middle, so nobody can shoot along all of it.\n- **Every mode works on it.** In Team Deathmatch the teams start behind walls at the two ends and can't see each other from there. Zombies come up the stairs, down into the trench and onto the wrecks after you.\n- Dust blows past you, the wrecks still smoke, and far away you hear guns.\n- The World Tour achievement still takes 5 different maps, any 5 of the 6 now.\n\n### Sounds\n- **New footsteps on every surface**, from recordings of real boots: concrete, tiles, wood, carpet, grass, gravel, sand and metal. Metal sounds like steel plates now, without the ringing note.\n- **New reloads for all 8 weapons:** real magazines, slides and bolts.\n- **New hits:** bullets in concrete, metal, wood, soft things and people, melee, and the hit you take yourself.\n- **Shots far away** lose their crack and roll over the land as a deep boom.\n- Landing, sliding and walking through water sound real too, and sliding over grass or sand sounds different from sliding over a floor."
   }
  ],
- "signature": "hFi7ToiLeEyCCZl9rqWAy9XaBHAMuitGB6jfeh/OM9i94LwyyIbBh1/QSF6JPBAdUJwqydU3Os/CZXmRLJDGWLUotogm6lzhXAKzn7sIQsZ0wzJDmamUibo4ssBXAm0lWTZRAJS4UMJyNUo+Zo6GsqwEgMcpBAXzIqPj14zYHce7xLZv/VYMZ8DknZbvWpDrFH4FGr9IfGceDxLACFjQckY1tX0WFRURSmrkYP09u/SvIeenaGfybTxzEjU3ua/vw9PGJbXcGF7QsS9zS1XGtyVOFU+PoRuUJ1FNC7Vm1v1ZqIIWcwbFcU2MqfjSVJwz2XMyRlfnN3aTv/Ys2UwZP4FMb9TFA7Nwsw+yr9IgRxCWN1UJ+Pe7ofqjajkdYJ82nNWEoDiJMDXzdCrlIcuweNaQy0VkbvZdwwBERMhBxSzb0TYz/F9qiNCVtLOAt+JCtYRNTxJeXkzcNKLO2ja0lXczsFJ9HZDXGg6vcNLK7oDgIElWOqjn6ul3q7Y1fYa9"
+ "signature": "FXV6OlcyHMO4UIc8VRkBBZWUhDtjjQ+fLE+Aw569zXCUAK6eyY0p0huho9ltdlKP+QSEGS0THRdu0VTTUuZDMT8XVmoxL0dhei003AppB6gVzdcY7Ew7apOHdWp1CXa+pzn9ZLZIRe7mwbkY3SMTetLQnWD/rwDri/jpCbPImMn1NlATKFN7IHqXun+7OAosOjYQiFwRNP8dk9/bPcGMby82NtATwiBKaGhxtS5NaB2LhPumYaKIO0+/EDInEWiEQIY2KTaMPdfJPL51QD918a+dwbHvCdae2ITtGk6h8Pr1t5n/Q3hTTd52S+KcMZRPH2bpXHd/wC8wyes80jqAIhgtYNZhIv6gxlDCnUed4r3lO1WN4GqDGLeAFiGcf/J9bAXxk8SE5qjtkgZGgHVhAxYiovQafOeYqQs/uIqjOR4P1aRqlN+r1sIUtPARDYsawV0MRqL3G0DaaSgjkKBc4FNSXJpJOcIRjV59ayh29npnYuRIxMu4kBJjA8Bp5Wy/"
 }
