@@ -1,11 +1,23 @@
 {
  "name": "Pshooter",
- "version": "0.70",
- "notes": "New soldiers",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.70/Pshooter-0.70.zip",
- "sha256": "bc7dff1fd939aa505136e561f2cfbbe723a0beecbb47bef297334506fb72b9af",
- "size": 804181942,
+ "version": "0.71",
+ "notes": "The enemy has a patch",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.71/Pshooter-0.71.zip",
+ "sha256": "87d87799667a4b4bbe69025c22dd1824fa42c262335991bf5633f9e57b2c0d0d",
+ "size": 804686136,
  "history": [
+  {
+   "version": "0.71",
+   "changes": [
+    "The enemy has a patch",
+    "Your clothes sound like heavy cloth and gear now, low and soft, instead of the bright swishing of thin trousers. You only hear them now and then, mostly when you sprint; walking you hear your steps alone.",
+    "Landing and sliding use the same new cloth.",
+    "Jump, crouch, slide",
+    "Pshipyard",
+    "No more dark smears behind the names on the containers."
+   ],
+   "notes": "### Graphics\n- **The enemy has a patch:** the hooded figure on a black shield, on both sleeves, the chest and the back of the soldiers in Psurvival and Free Play.\n\n### Sounds\n- **Your clothes sound like heavy cloth and gear** now, low and soft, instead of the bright swishing of thin trousers. You only hear them now and then, mostly when you sprint; walking you hear your steps alone.\n- Landing and sliding use the same new cloth.\n\n### Combat\n- **Jump, crouch, slide:** crouching in the middle of a jump no longer stops you. You keep your speed in the air and land in a slide.\n\n### Maps\n- **Pshipyard:** the PseudoCorp signs on the warehouse are gone. A small hooded figure is printed on some cartons and containers instead.\n- No more dark smears behind the names on the containers.\n\n### Bug Fixes\n- **The M4 has complete iron sights:** a ring to look through at the back, standing up instead of folded flat, and a post between the ears of the front sight."
+  },
   {
    "version": "0.70",
    "changes": [
@@ -108,19 +120,7 @@
     "A pistol as second weapon"
    ],
    "notes": "### Game Modes\n- **Capture the Flag:** a new mode for two teams, with bots and friends, on every map. Take the enemy's flag and bring it to yours. It only counts while your own flag is on its stand.\n- **Go down and you drop it.** Touch your own flag to bring it back, or it goes back by itself after 30 seconds.\n- **With a flag on your back you only have your pistol.** First to 3 captures, or the team ahead after 10 minutes. Both can be changed.\n- Marks on your screen and the mini map show where the flags are. When an enemy has yours, you have to find them yourself.\n- Bots play for the flag: some guard yours, some run for theirs, the rest fight their way there and cover whoever has it.\n\n### New Weapons\n- **A pistol as second weapon:** you carry a main weapon and a pistol now, in every mode. Switch with **1** and **2** or the mouse wheel. Each has its own ammo, and drawing your pistol is faster than any reload.\n- **Schofield Revolver:** 6 rounds that hit harder than any other pistol. It breaks open to reload, and that takes a while.\n- **Five-seveN:** 20 rounds, light, quick and accurate, but each one does little.\n- **Beretta 93R:** three shots with every click.\n- **P38** is the new name of the Pistol. It and the Desert Eagle are second weapons now.\n\n### Menus\n- **Loadout** has two lists: Main Weapon and Pistol. Every design and skin works on both.\n- The keys for switching can be changed under Psettings > Controls and Keybinds.\n- The All-Rounder achievement asks for 25 takedowns with any 8 of the 11 guns.\n\n### Combat\n- Bots draw their pistol when their big gun is empty and you're close.\n- An Ammo Pack has rounds for both of your guns."
-  },
-  {
-   "version": "0.61",
-   "changes": [
-    "New look for every menu",
-    "Maps shows the real floor plan of every map on its card, with a few facts about the one you picked.",
-    "Player cards in the lobby and the friends list have the profile picture and a blueprint of their own.",
-    "The way to Play shows where you are",
-    "See who's online",
-    "Invite friends"
-   ],
-   "notes": "### Menus\n- **New look for every menu:** big picture cards, blueprint paper behind them, and made-up floor plans on the buttons, in black, white and red.\n- **Maps** shows the real floor plan of every map on its card, with a few facts about the one you picked.\n- **Player cards** in the lobby and the friends list have the profile picture and a blueprint of their own.\n- The way to Play shows where you are: Game Mode, Options, Map, Loadout. The loading screen shows the map.\n\n### Friends\n- **See who's online:** your friends list shows who has Pshooter open and what they're doing: in the menus, in a lobby or in a match.\n- **Invite friends:** click **+** at the top right of the menu, then Invite. They get a card on the right side of their screen and join with one click, no code needed. If you have no party yet, one opens by itself.\n- **Your profile** is at the top right of every menu now: your name and picture, with your party's pictures next to it. Whoever joins slides in.\n- **Friends list** as a drop-down: click the friends icon to see everybody, join them, or say yes to somebody who wants to be your friend.\n- **Profile pictures:** 4 to start with, and 8 more to unlock with achievements that had no reward until now.\n- **Show Me as Online** can be turned off under Psettings > Friends.\n- **Good for streaming:** with Home Wi-Fi your address stays hidden until you click Show. Copy works without showing it.\n- If a friend shows as offline although they're playing, remove each other and click Add Friend again."
   }
  ],
- "signature": "FXV6OlcyHMO4UIc8VRkBBZWUhDtjjQ+fLE+Aw569zXCUAK6eyY0p0huho9ltdlKP+QSEGS0THRdu0VTTUuZDMT8XVmoxL0dhei003AppB6gVzdcY7Ew7apOHdWp1CXa+pzn9ZLZIRe7mwbkY3SMTetLQnWD/rwDri/jpCbPImMn1NlATKFN7IHqXun+7OAosOjYQiFwRNP8dk9/bPcGMby82NtATwiBKaGhxtS5NaB2LhPumYaKIO0+/EDInEWiEQIY2KTaMPdfJPL51QD918a+dwbHvCdae2ITtGk6h8Pr1t5n/Q3hTTd52S+KcMZRPH2bpXHd/wC8wyes80jqAIhgtYNZhIv6gxlDCnUed4r3lO1WN4GqDGLeAFiGcf/J9bAXxk8SE5qjtkgZGgHVhAxYiovQafOeYqQs/uIqjOR4P1aRqlN+r1sIUtPARDYsawV0MRqL3G0DaaSgjkKBc4FNSXJpJOcIRjV59ayh29npnYuRIxMu4kBJjA8Bp5Wy/"
+ "signature": "Wd6isY6e/TsrRigBYgFhF/906bqjqyD+o523nFiG6mCsK9zBIsYJxway8EF1pT94mHvkq60DgEcvv5zzVTpP/AtcWB6jE6DnxDm0Zvn0lNeY455tvwIDavoMBQ/c8gaxDKK2j1Dt5g2g6zYUXEK9FJbfQ5H+rFGo57wheIg9SxuBPt3xkQN40yQtbd4SLSvgojMl2O9h0m07XRT2DLmgvp+HOLfZLRMPg8SHFapsJszIFGyMlGnGatSnTkyDvP2D67LAOQjbRRyZ361DCkOiIjtYsX8ZKl/OliJxA0ba9mU2AJ4n+Wkus98BSaQcNLweL5vNE47pMoJGLF6jqhtzAO2bEER/wl8iKSbamPtwxUUTAo92Qfyye5iesSmjOjPOpj31o9lXCfECeFVyw/Es6Y/FmaztQ2QuDo0om1mQo87xld013xBVUxsvSMBEgprH0W2z5NYr3B2d3tlla9I6WRt989D91gYhnYQbpUsBkuYmqkx+E1CWx0JZkkTDkh1F"
 }
