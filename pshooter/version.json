@@ -1,11 +1,23 @@
 {
  "name": "Pshooter",
- "version": "0.71",
- "notes": "The enemy has a patch",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.71/Pshooter-0.71.zip",
- "sha256": "87d87799667a4b4bbe69025c22dd1824fa42c262335991bf5633f9e57b2c0d0d",
- "size": 804686136,
+ "version": "0.72",
+ "notes": "Lean around corners",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.72/Pshooter-0.72.zip",
+ "sha256": "b77244033f2b3a9776ca3faa7ca1df6985ebcd387f531d07862fa6c7d3b9493b",
+ "size": 903477042,
  "history": [
+  {
+   "version": "0.72",
+   "changes": [
+    "Lean around corners",
+    "Both keys can be changed in Psettings > Controls and Keybinds.",
+    "New map",
+    "Upstairs there's an office and hotel rooms, a steel bridge over the street and a fire escape down to each alley.",
+    "A wet street that mirrors the lights, neon signs, lit windows, steam and a sunset between the towers.",
+    "A real city bus, garbage trucks, moving trucks, food trucks, taxis and parked cars."
+   ],
+   "notes": "### Combat\n- **Lean around corners:** hold Q to lean left, E to lean right. Look and shoot past a corner with only your head and gun out. It works standing, crouched and while you walk, not while you sprint. Others see you lean, and what leans out can be hit.\n- Both keys can be changed in Psettings > Controls and Keybinds.\n\n### Maps\n- **New map: Pskyline.** A big city street in the evening, with tall buildings all around. The street is the middle lane, an alley runs along each side of it, and between them you walk right through a diner, a bank, a hotel, a barber, a record shop, a laundromat, a pizza shop and a corner store.\n- Upstairs there's an office and hotel rooms, a steel bridge over the street and a fire escape down to each alley.\n- A wet street that mirrors the lights, neon signs, lit windows, steam and a sunset between the towers.\n- A real city bus, garbage trucks, moving trucks, food trucks, taxis and parked cars.\n- Climb on the bus, the trucks, taxis, dumpsters and newsstands. Zombies climb after you.\n- For every mode, 6 against 6 with bots, six kiosks in Zombies. The flags stand in the diner's kitchen and the corner store's stock room."
+  },
   {
    "version": "0.71",
    "changes": [
@@ -108,19 +120,7 @@
     "MP7"
    ],
    "notes": "### Weapons\n- **Sights for your main weapon:** Iron Sights, Red Dot, Holographic, 4x Scope and Sniper Scope, on every gun that isn't a pistol. The dots give you a clear view, the scopes see farther but take longer to bring up.\n- Each saved loadout has its own sight, your friends see it on your gun, and you can change it at any time without losing ammo.\n- The Bolt-Action Rifle's scope can come off too.\n- **Nine new guns**, 20 altogether. Each has its own sounds, and bots use them too. Every sight fits, but the KRISS Vector and the PSG-1 have no iron sights.\n- **AK-47:** hits harder than the HK416 and kicks harder too. **M4:** fires faster and is quicker to aim, but each round does less.\n- **MP7:** 40 rounds, small, quick and accurate. **KRISS Vector:** no other automatic fires faster, and it hardly kicks.\n- **Benelli M4:** a shotgun that fires with every click, no pumping. Each shell does less than the 12 Gauge's.\n- **SVD Dragunov:** a marksman rifle with its own scope and 10 rounds.\n- **PSG-1:** a sniper rifle that fires with every click. **Swiss K31:** six rounds, the quickest of the bolt-action rifles. **Kar98k:** the slowest, and it hits the hardest.\n- **M14:** less damage. It takes three body shots or two headshots now, one more of each than before.\n- Your hand moves more smoothly while it puts in a new magazine, on every gun.\n\n### Menus\n- **Saved loadouts:** five of your own, each with a main weapon, a pistol, a design for both and a name you pick. One click switches to another one, on the way to a match and under Loadouts in the Esc menu.\n- What you had before is Loadout 1. The other four come with guns in them, change them however you like.\n- **Weapons in categories:** Assault Rifles, SMGs, Shotguns, Marksman Rifles, Sniper Rifles and Pistols. Click one to open it."
-  },
-  {
-   "version": "0.62",
-   "changes": [
-    "Capture the Flag",
-    "Go down and you drop it. Touch your own flag to bring it back, or it goes back by itself after 30 seconds.",
-    "With a flag on your back you only have your pistol. First to 3 captures, or the team ahead after 10 minutes. Both can be changed.",
-    "Marks on your screen and the mini map show where the flags are. When an enemy has yours, you have to find them yourself.",
-    "Bots play for the flag",
-    "A pistol as second weapon"
-   ],
-   "notes": "### Game Modes\n- **Capture the Flag:** a new mode for two teams, with bots and friends, on every map. Take the enemy's flag and bring it to yours. It only counts while your own flag is on its stand.\n- **Go down and you drop it.** Touch your own flag to bring it back, or it goes back by itself after 30 seconds.\n- **With a flag on your back you only have your pistol.** First to 3 captures, or the team ahead after 10 minutes. Both can be changed.\n- Marks on your screen and the mini map show where the flags are. When an enemy has yours, you have to find them yourself.\n- Bots play for the flag: some guard yours, some run for theirs, the rest fight their way there and cover whoever has it.\n\n### New Weapons\n- **A pistol as second weapon:** you carry a main weapon and a pistol now, in every mode. Switch with **1** and **2** or the mouse wheel. Each has its own ammo, and drawing your pistol is faster than any reload.\n- **Schofield Revolver:** 6 rounds that hit harder than any other pistol. It breaks open to reload, and that takes a while.\n- **Five-seveN:** 20 rounds, light, quick and accurate, but each one does little.\n- **Beretta 93R:** three shots with every click.\n- **P38** is the new name of the Pistol. It and the Desert Eagle are second weapons now.\n\n### Menus\n- **Loadout** has two lists: Main Weapon and Pistol. Every design and skin works on both.\n- The keys for switching can be changed under Psettings > Controls and Keybinds.\n- The All-Rounder achievement asks for 25 takedowns with any 8 of the 11 guns.\n\n### Combat\n- Bots draw their pistol when their big gun is empty and you're close.\n- An Ammo Pack has rounds for both of your guns."
   }
  ],
- "signature": "Wd6isY6e/TsrRigBYgFhF/906bqjqyD+o523nFiG6mCsK9zBIsYJxway8EF1pT94mHvkq60DgEcvv5zzVTpP/AtcWB6jE6DnxDm0Zvn0lNeY455tvwIDavoMBQ/c8gaxDKK2j1Dt5g2g6zYUXEK9FJbfQ5H+rFGo57wheIg9SxuBPt3xkQN40yQtbd4SLSvgojMl2O9h0m07XRT2DLmgvp+HOLfZLRMPg8SHFapsJszIFGyMlGnGatSnTkyDvP2D67LAOQjbRRyZ361DCkOiIjtYsX8ZKl/OliJxA0ba9mU2AJ4n+Wkus98BSaQcNLweL5vNE47pMoJGLF6jqhtzAO2bEER/wl8iKSbamPtwxUUTAo92Qfyye5iesSmjOjPOpj31o9lXCfECeFVyw/Es6Y/FmaztQ2QuDo0om1mQo87xld013xBVUxsvSMBEgprH0W2z5NYr3B2d3tlla9I6WRt989D91gYhnYQbpUsBkuYmqkx+E1CWx0JZkkTDkh1F"
+ "signature": "ozngSPD661DWIodF5qM0mteqlhcp+T8j1nHYzxvrIfjTtJ+rTulEJ/e+Q7HCGFnqEaC8+IteGXdhGqt7KLP90iB7wNzJ8EA1+RvrQsWeVwSKwWGLj3kqYiqM2LSnrKUKUInlGP6XWBmw1Y9g2UxObOlCXgiLySsy1sp0jwC9uUqfPdBN8BO9hEU/pbvBddtrOY0vWItSqmp441rW50TQuIn3uvwaC2c4SnPps6y/vzHvo3xDv9P4+EEaeOzGHJjjb6wMWy4In3u+WWWhWRGyqQD3GcpPWb1L0VbnrXr4wISUN9EMV+aca6Fi7JmT2FCYvuWGxJbmxCO+wVKTgcTKDBHAAaPy7ndNT6K2OF9P45Ryd83eOwu/EuT527OVSDqNJtOsMewLgw8MBnTGfKyPqvKPNq8XRfO13H5rba1piQuAAZjiANPB/Ad2jSVguSeFHL5LOdZRbIPFp5MoraN5s3a6HhMpvys8jlcSTHCDdUW333S5PIQ76VaTantTiehL"
 }
