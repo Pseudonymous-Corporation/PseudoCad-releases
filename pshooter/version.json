@@ -1,11 +1,23 @@
 {
  "name": "Pshooter",
- "version": "0.72",
- "notes": "Lean around corners",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.72/Pshooter-0.72.zip",
- "sha256": "b77244033f2b3a9776ca3faa7ca1df6985ebcd387f531d07862fa6c7d3b9493b",
- "size": 903477042,
+ "version": "0.73",
+ "notes": "New map",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.73/Pshooter-0.73.zip",
+ "sha256": "e15538468cabd90a91ebaa1e541d167ccedb498ed18f3274b22596091161ee7d",
+ "size": 980243308,
  "history": [
+  {
+   "version": "0.73",
+   "changes": [
+    "New map",
+    "Walls of plowed snow hide you, balconies on both sides of the lodge look over everything, and you can see your breath in the cold. Zombies climb the snowcat, the gondolas and the snow walls after you.",
+    "Works in every game mode, with six upgrade kiosks for Zombies.",
+    "New trees on Pskyline",
+    "New trees around The McMansion too, in the yard and behind the fences, with sunlight falling through the leaves.",
+    "Pskyline"
+   ],
+   "notes": "### Maps\n- **New map: Pski Resort.** A village in the mountains on a clear winter morning. In the middle stands a big lodge with a ski rental, a two-story hall around an open fire, a restaurant, and guest rooms and a bar upstairs. On one side of it is the ski slope with gondolas gliding overhead, on the other the village street with its shops.\n- Walls of plowed snow hide you, balconies on both sides of the lodge look over everything, and you can see your breath in the cold. Zombies climb the snowcat, the gondolas and the snow walls after you.\n- Works in every game mode, with six upgrade kiosks for Zombies.\n\n### Graphics\n- **New trees on Pskyline:** real branches with sky between the leaves instead of green lumps. The street lamps shine through them, they sway a little in the wind, and each stands in an iron grate.\n- **New trees around The McMansion** too, in the yard and behind the fences, with sunlight falling through the leaves.\n- **Pskyline:** pictures, clocks and screens no longer hang on top of each other in the hotel, the office and the shops.\n\n### Sounds\n- **Enemies talk.** Soldiers shout when they spot you, warn each other of grenades and the train, call out when one of them goes down, and mutter while they look for you. Four voices, 48 lines.\n- What they say is true: \"Up high!\" means you're above them, \"Reloading!\" is your chance. You hear where they are, and they break off in the middle of a word when you take them down.\n- In Team Deathmatch and Capture the Flag you hear the enemy team, reloading, switching to the pistol and throwing grenades too."
+  },
   {
    "version": "0.72",
    "changes": [
@@ -108,19 +120,7 @@
     "Zombies"
    ],
    "notes": "### Combat\n- **Melee hits like it should:** you pull the gun back and slam the stock across, or bring a pistol down with one hand. You feel it when it lands, and it sounds heavier.\n- **Melee does twice the damage:** one hit takes down anybody with normal health. Tougher enemies need more, but from behind one is still enough.\n- You step into a hit when somebody is just out of reach.\n- **3 seconds of protection when you come back:** no player, bot or zombie can hurt you (the express train still can), and you glow a little so others can see it. It ends as soon as you shoot, hit or take a flag. Bots get it too.\n- **Nobody moves before the match starts:** during the countdown you can look around, but everybody stays where they are.\n\n### Game Modes\n- **Zombies: Pseudodollars.** Every point you earn is also a Pseudodollar, and you get a few when a friend takes a zombie down. Press **B** while you play and buy upgrades with **1** to **4**: Damage, Fire Rate, Magazine and Ammo, Reload Speed.\n- Upgrades count for both of your guns, Damage for melee too. You keep them when you go down, and start fresh in the next game.\n- **Capture the Flag: the flags are out of the spawns.** They stand some way off on every map, out of sight of where their team comes in. On Psandstorm they're on the roofs.\n\n### Menus\n- **Maps:** the buttons are pictures of the maps now. The one you pick is still shown big on the right, with its floor plan and size below."
-  },
-  {
-   "version": "0.63",
-   "changes": [
-    "Sights for your main weapon",
-    "Each saved loadout has its own sight, your friends see it on your gun, and you can change it at any time without losing ammo.",
-    "The Bolt-Action Rifle's scope can come off too.",
-    "Nine new guns, 20 altogether. Each has its own sounds, and bots use them too. Every sight fits, but the KRISS Vector and the PSG-1 have no iron sights.",
-    "AK-47",
-    "MP7"
-   ],
-   "notes": "### Weapons\n- **Sights for your main weapon:** Iron Sights, Red Dot, Holographic, 4x Scope and Sniper Scope, on every gun that isn't a pistol. The dots give you a clear view, the scopes see farther but take longer to bring up.\n- Each saved loadout has its own sight, your friends see it on your gun, and you can change it at any time without losing ammo.\n- The Bolt-Action Rifle's scope can come off too.\n- **Nine new guns**, 20 altogether. Each has its own sounds, and bots use them too. Every sight fits, but the KRISS Vector and the PSG-1 have no iron sights.\n- **AK-47:** hits harder than the HK416 and kicks harder too. **M4:** fires faster and is quicker to aim, but each round does less.\n- **MP7:** 40 rounds, small, quick and accurate. **KRISS Vector:** no other automatic fires faster, and it hardly kicks.\n- **Benelli M4:** a shotgun that fires with every click, no pumping. Each shell does less than the 12 Gauge's.\n- **SVD Dragunov:** a marksman rifle with its own scope and 10 rounds.\n- **PSG-1:** a sniper rifle that fires with every click. **Swiss K31:** six rounds, the quickest of the bolt-action rifles. **Kar98k:** the slowest, and it hits the hardest.\n- **M14:** less damage. It takes three body shots or two headshots now, one more of each than before.\n- Your hand moves more smoothly while it puts in a new magazine, on every gun.\n\n### Menus\n- **Saved loadouts:** five of your own, each with a main weapon, a pistol, a design for both and a name you pick. One click switches to another one, on the way to a match and under Loadouts in the Esc menu.\n- What you had before is Loadout 1. The other four come with guns in them, change them however you like.\n- **Weapons in categories:** Assault Rifles, SMGs, Shotguns, Marksman Rifles, Sniper Rifles and Pistols. Click one to open it."
   }
  ],
- "signature": "ozngSPD661DWIodF5qM0mteqlhcp+T8j1nHYzxvrIfjTtJ+rTulEJ/e+Q7HCGFnqEaC8+IteGXdhGqt7KLP90iB7wNzJ8EA1+RvrQsWeVwSKwWGLj3kqYiqM2LSnrKUKUInlGP6XWBmw1Y9g2UxObOlCXgiLySsy1sp0jwC9uUqfPdBN8BO9hEU/pbvBddtrOY0vWItSqmp441rW50TQuIn3uvwaC2c4SnPps6y/vzHvo3xDv9P4+EEaeOzGHJjjb6wMWy4In3u+WWWhWRGyqQD3GcpPWb1L0VbnrXr4wISUN9EMV+aca6Fi7JmT2FCYvuWGxJbmxCO+wVKTgcTKDBHAAaPy7ndNT6K2OF9P45Ryd83eOwu/EuT527OVSDqNJtOsMewLgw8MBnTGfKyPqvKPNq8XRfO13H5rba1piQuAAZjiANPB/Ad2jSVguSeFHL5LOdZRbIPFp5MoraN5s3a6HhMpvys8jlcSTHCDdUW333S5PIQ76VaTantTiehL"
+ "signature": "Cl8oE7QPq5Ly1amsSSuVpvD7VeTRHvUyTsTsbz8j2tLwCQEtGGGgr+PGvQ1CVOuuoAFeXRctQhmnRN9TdkTPijSmvEVMGje8QCHx1NHb79x26MXY1K20GCU6p6XW5b14l5J0/Qf5XxVMWeaHiswbiJlIV77jv2izpR9PvyeKILvlWo3exgAEy8ftyEmGuyrdmWS7XnTxGzWod+5GGZVtqbxHK60G4x5rXkULRxPun8004+2nnxephEepZMF0T5w29DhFvpUAzEMRKFbF+NHS+zyZBvsmiI2GRVFxikytBsmzNw11RTI6KWFQM+DXt0GexDhp5hqYfXeEiC1p/HAoShdK/hvzVtSCCwrWq/YOewy+9Ni3EBJKlJ7ektRA7eziTmvGaVaZFUBsqAsqfOxkyUHQl2fg7JAoGZUGkQXeST5L203ASr4qMgwGTMSGO4xyvWHnsz3hnaUHsN4icjMZhOeKcg7Bf+fMOXTSrjdvNH9DEL56u4lSrQvHxw7SNjrz"
 }
