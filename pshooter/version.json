@@ -1,11 +1,23 @@
 {
  "name": "Pshooter",
- "version": "0.73",
- "notes": "New map",
- "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.73/Pshooter-0.73.zip",
- "sha256": "e15538468cabd90a91ebaa1e541d167ccedb498ed18f3274b22596091161ee7d",
- "size": 980243308,
+ "version": "0.74",
+ "notes": "Characters",
+ "zip": "https://github.com/Pseudonymous-Corporation/PseudoCad-releases/releases/download/pshooter-0.74/Pshooter-0.74.zip",
+ "sha256": "217af98ad80309df712284c1bf07d5a4dd8c697ebf0d69ff564709c7c02e6c1b",
+ "size": 1174500579,
  "history": [
+  {
+   "version": "0.74",
+   "changes": [
+    "Characters",
+    "Unlock Psawyer and Quinn",
+    "New soldiers",
+    "Psawyer and Quinn",
+    "Pski Resort",
+    "Much smoother"
+   ],
+   "notes": "### Menus\n- **Characters:** pick who you are to the others, from the start menu or the Loadout page. Trooper, Breacher, Night Owl and Pscout are everybody's from the start.\n- **Unlock Psawyer and Quinn:** two new achievements. 250 takedowns bring you Psawyer, 15 takedowns from 40 meters or more bring you Quinn. What you've done so far counts.\n\n### Graphics\n- **New soldiers:** everybody with a gun wears a knitted balaclava now, and only the eyes show. Uniforms, gear and eyes are as detailed up close as Psawyer's and Quinn's.\n- **Psawyer and Quinn:** the first two characters with real faces. They blink, narrow their eyes behind the sights, flinch when they're hit, and their mouths move when they shout. Their uniforms have real threads, seams, straps and buckles.\n- **Pski Resort:** the windows under the roofs have real wooden frames, bars and snowy sills, the houses got proper wooden trim, and the walls of snow no longer show faint rings.\n- **Much smoother:** drawing now has a processor core of its own. In our tests that gave 15 to 65% more frames a second, depending on the map. It helps on small processors too. If the game closes unexpectedly twice in a row, it goes back to the old way by itself the next time it starts.\n- **Through a scope,** soldiers far away keep their fingers around the gun too.\n- **Guns at night:** the guns others carry no longer glitter white under the lamps.\n- **Soldiers hold their guns properly:** every finger closes around the gun they carry, with the trigger finger beside the trigger until they aim. Front grips are held like grips.\n- **Slides and crouching:** knees no longer sink into the ground, and in a slide everybody really sits on it.\n- **Leaning while crouched:** to the left, the others see your head where it really is.\n- **Soldiers look more natural when they run:** the gun swings along with their shoulders, and their wrists and forearms aren't thin any more.\n- **Pski Resort:** new pines with drooping branches and thick snow on them, and the walls of snow look like snow a plow has pushed together."
+  },
   {
    "version": "0.73",
    "changes": [
@@ -108,19 +120,7 @@
     "You hold the pistols right"
    ],
    "notes": "### Combat\n- **Your hands move like real ones** on every rifle and submachine gun: reloading, drawing the gun and sprinting. The old magazine drops out, the full one goes in, and your fingers go around it.\n- **After an empty magazine every gun is readied its own way:** a slap on the bolt release on the HK416 or M4, the knob on top of the Uzi, and on the AK-47, M14 and Dragunov you turn the gun over and pull the handle on its side. Reloads take as long as before.\n- **Pistols too:** the old magazine is flicked out, the next one comes from your belt, and your thumb lets the slide snap shut. The revolver gets its next six rounds the same way.\n- **Bolt-action rifles:** your right hand takes hold of the bolt and works it after every shot. The Bolt-Action Rifle gets a new magazine; on the Kar98k and the K31 you press the rounds in from above.\n- **Shotguns:** you turn the gun over and see every shell go in.\n- **You hold the pistols right:** your hands sit lower, below the slide, where they sat too high before.\n\n### Maps\n- **New map: Pseudo Corp,** our company's headquarters. It takes the place of the Office and is more than four times as large: Mission Control, two stories high with a wall of screens, cubicles, meeting rooms, a lab with a rocket engine, a server room, a loading dock, and upstairs a gallery, the boardroom, a rocket on show and more.\n- Two floors with four stairways, wide halls, and at least two ways into every room. Nothing stands in front of a door, and nothing is squeezed in.\n- 6 against 6 in Team Deathmatch and Capture the Flag: one team starts in the lobby, the other at the loading dock.\n- What you've done on the Office for the achievements counts for Pseudo Corp."
-  },
-  {
-   "version": "0.64",
-   "changes": [
-    "Melee hits like it should",
-    "Melee does twice the damage",
-    "You step into a hit when somebody is just out of reach.",
-    "3 seconds of protection when you come back",
-    "Nobody moves before the match starts",
-    "Zombies"
-   ],
-   "notes": "### Combat\n- **Melee hits like it should:** you pull the gun back and slam the stock across, or bring a pistol down with one hand. You feel it when it lands, and it sounds heavier.\n- **Melee does twice the damage:** one hit takes down anybody with normal health. Tougher enemies need more, but from behind one is still enough.\n- You step into a hit when somebody is just out of reach.\n- **3 seconds of protection when you come back:** no player, bot or zombie can hurt you (the express train still can), and you glow a little so others can see it. It ends as soon as you shoot, hit or take a flag. Bots get it too.\n- **Nobody moves before the match starts:** during the countdown you can look around, but everybody stays where they are.\n\n### Game Modes\n- **Zombies: Pseudodollars.** Every point you earn is also a Pseudodollar, and you get a few when a friend takes a zombie down. Press **B** while you play and buy upgrades with **1** to **4**: Damage, Fire Rate, Magazine and Ammo, Reload Speed.\n- Upgrades count for both of your guns, Damage for melee too. You keep them when you go down, and start fresh in the next game.\n- **Capture the Flag: the flags are out of the spawns.** They stand some way off on every map, out of sight of where their team comes in. On Psandstorm they're on the roofs.\n\n### Menus\n- **Maps:** the buttons are pictures of the maps now. The one you pick is still shown big on the right, with its floor plan and size below."
   }
  ],
- "signature": "Cl8oE7QPq5Ly1amsSSuVpvD7VeTRHvUyTsTsbz8j2tLwCQEtGGGgr+PGvQ1CVOuuoAFeXRctQhmnRN9TdkTPijSmvEVMGje8QCHx1NHb79x26MXY1K20GCU6p6XW5b14l5J0/Qf5XxVMWeaHiswbiJlIV77jv2izpR9PvyeKILvlWo3exgAEy8ftyEmGuyrdmWS7XnTxGzWod+5GGZVtqbxHK60G4x5rXkULRxPun8004+2nnxephEepZMF0T5w29DhFvpUAzEMRKFbF+NHS+zyZBvsmiI2GRVFxikytBsmzNw11RTI6KWFQM+DXt0GexDhp5hqYfXeEiC1p/HAoShdK/hvzVtSCCwrWq/YOewy+9Ni3EBJKlJ7ektRA7eziTmvGaVaZFUBsqAsqfOxkyUHQl2fg7JAoGZUGkQXeST5L203ASr4qMgwGTMSGO4xyvWHnsz3hnaUHsN4icjMZhOeKcg7Bf+fMOXTSrjdvNH9DEL56u4lSrQvHxw7SNjrz"
+ "signature": "Zt3c3ehSsBRqtaVrDBbo8xzbS54iTXAkMAUIeiCTzntnQsxzlnyu5ox/UL2vMag9ysLwhTRwO3O1gEZGZ/p7Xa44XRPBfi6Af0ZJwfDoqDrKFxgdt7oKkemEJjWe59lMaTcpL69zCLWgy3nae2q5LhI8MFkj6NzYTN/kW9RpwxT/ggMHEz7dzGFNakg83m/3zq0R06p95MXGaP7uEYOoj6sCkB9EW1hO1afinDXe9t3sqrdIg366AODdgjO7P8dED9L7Ynyai2gSE8I7OG3mNaQ15Ec9CDohQaE9qu6sKfXv+cMe2n6VO5zjFjDB3CxlAb0tdmXuwJqrhPHHRlHO+ufYFCW7VpPPnW7K+Qx0O/wSXBXIAOMK53cA3kREA1UyIedSwDc8PG68cXm85Yd6XpkxPYcIAC8e0JicxlxDz/lSN8upyW4fDKxmRVWeTEtTcnXRaSPa70R/PhEJvvAA4JnCqQuSMzPggiRIluW2HZQTMZHcV87w6lpusx9OpZ6k"
 }
